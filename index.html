@@ -26,8 +26,8 @@
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--display);font-size:15px;line-height:1.5;
-  padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:980px;margin:0 auto;display:grid;gap:16px}
+  padding-block:20px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:14px}
 h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 12px;font-weight:600}
 .home{color:inherit;text-decoration:none;display:inline-block;border-radius:6px}
@@ -45,9 +45,11 @@ h1{line-height:1}
 .theme button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .theme button[data-t="dark"] svg{fill:currentColor;stroke:none}
-@media (max-width:480px){.theme button{width:28px;height:28px}.corner{flex-direction:column;align-items:flex-end;gap:6px}.clock{font-size:.75rem}}
+
 .sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px}
+.grid .wat{grid-column:1/-1}
+
 @media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
 label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
@@ -110,6 +112,34 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--accent-soft)}}
 .fold summary:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){.big,.money{transition:color .2s}}
+@media (min-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)}.grid .wat{grid-column:auto}
+  body{padding-block:16px}
+  .sub{max-width:none;margin-top:6px}
+  .top>div:first-child{flex:1}
+  .card{padding:16px}
+  .stack{gap:12px}
+  .big{font-size:2.8rem}
+  .money{font-size:2rem;margin-top:10px}
+  .kv{gap:3px 12px;margin-top:10px}
+  .note{margin-top:8px}
+  h1 .wordmark{margin-bottom:4px}
+}
+@media (max-width:600px){
+  body{padding-block:12px 20px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .wrap,.grid{gap:10px}
+  .card{padding:14px}
+  .top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"wm theme" "clock clock" "sub sub";align-items:center;gap:4px 10px}
+  .top>div:first-child,.corner{display:contents}
+  .top h1{grid-area:wm}
+  .theme{grid-area:theme}
+  .clock{grid-area:clock;text-align:left;font-size:.75rem}
+  .sub{grid-area:sub;margin-top:4px;font-size:.9rem}
+  h1 .wordmark{height:1.6rem;margin:0}
+  .big{font-size:2.6rem}
+  .money{font-size:1.8rem;margin-top:10px}
+  .kv{gap:4px 12px;margin-top:10px}
+  .stack{gap:12px}
+}
 </style>
 </head>
 <body>
@@ -172,21 +202,21 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       <p class="note" id="margin"></p>
       <p class="note" id="next"></p>
     </section>
+    <section class="card wat" aria-labelledby="h-wat">
+      <h2 id="h-wat">Wat als ik nog doorbel?</h2>
+      <div class="row">
+        <div class="field" style="flex-basis:120px"><label for="xmin">Extra minuten bellen</label><input id="xmin" type="number" inputmode="numeric" min="0" step="1" value="15"></div>
+        <div class="field" style="flex-basis:120px"><label for="xsale">Extra sales (€ per maand)</label><input id="xsale" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
+      </div>
+      <dl class="kv">
+        <dt>Nieuwe factor</dt><dd id="w-f"></dd>
+        <dt>Nieuw uurtarief</dt><dd id="w-r"></dd>
+        <dt>Vergoeding incl. btw</dt><dd id="w-i" class="tot"></dd>
+        <dt>Verschil met nu (incl. btw)</dt><dd id="w-d" class="delta"></dd>
+      </dl>
+    </section>
   </div>
 
-  <section class="card" aria-labelledby="h-wat">
-    <h2 id="h-wat">Wat als ik nog doorbel?</h2>
-    <div class="row">
-      <div class="field" style="flex-basis:160px"><label for="xmin">Extra minuten bellen</label><input id="xmin" type="number" inputmode="numeric" min="0" step="1" value="15"></div>
-      <div class="field" style="flex-basis:160px"><label for="xsale">Extra sales (€ per maand)</label><input id="xsale" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
-    </div>
-    <dl class="kv">
-      <dt>Nieuwe factor</dt><dd id="w-f"></dd>
-      <dt>Nieuw uurtarief</dt><dd id="w-r"></dd>
-      <dt>Vergoeding incl. btw</dt><dd id="w-i" class="tot"></dd>
-      <dt>Verschil met nu (incl. btw)</dt><dd id="w-d" class="delta"></dd>
-    </dl>
-  </section>
 
   <details class="fold">
     <summary><h2 id="h-tab">Tariefschaal 2026</h2></summary>
