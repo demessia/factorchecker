@@ -1,8 +1,8 @@
-# Factorberekenaar
+# Factorchecker
 
 Een rekentool voor beller-factor en vergoeding bij Natuurmonumenten via Kontect.
 
-**Gebruiken:** https://demessia.github.io/factorberekenaar/
+**Gebruiken:** https://demessia.github.io/factorchecker/
 
 ## Wat het doet
 
