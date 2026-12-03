@@ -156,6 +156,25 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .sp button:focus-visible{outline:2px solid var(--accent)}
 .sp svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:600px){.sp{width:38px}}
+@media (min-width:1000px) and (min-height:560px){
+  body{padding-block:clamp(16px,3.2vh,40px)}
+  .wrap{min-height:calc(100vh - 2*clamp(16px,3.2vh,40px));grid-template-rows:auto 1fr auto;gap:clamp(14px,2.4vh,28px)}
+  .grid{gap:clamp(14px,2vh,24px)}
+  .grid>.card{display:flex;flex-direction:column;padding:clamp(18px,3.4vh,40px)}
+  .grid>.card>h2{margin-bottom:clamp(12px,2.6vh,32px)}
+  .grid>.card>.stack{flex:1;display:flex;flex-direction:column;gap:clamp(14px,3.2vh,40px)}
+  .grid>.card>.stack>.note{margin-top:auto!important}
+  .hero{margin-bottom:clamp(0px,1vh,12px)}
+  .big{font-size:clamp(2.8rem,9.5vh,6rem)}
+  .money{font-size:clamp(2rem,6.4vh,4rem);margin-top:clamp(10px,2.4vh,28px)}
+  .grid>.card .kv{margin-top:auto;padding-top:clamp(12px,2.6vh,32px);gap:clamp(5px,1.5vh,16px) 12px}
+  .wat>.row{margin-bottom:clamp(12px,2.6vh,32px)}
+  input{font-size:clamp(1.1rem,2.6vh,1.7rem);padding-block:clamp(9px,1.6vh,16px)}
+  label{font-size:clamp(.85rem,1.7vh,1.05rem)}
+  .kv dt,.kv dd{font-size:clamp(.95rem,2vh,1.25rem)}
+  .fold summary{padding-block:clamp(14px,2.4vh,22px)}
+  .fold summary h2{font-size:clamp(1.05rem,2.2vh,1.35rem)}
+}
 </style>
 </head>
 <body>
