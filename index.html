@@ -75,9 +75,16 @@ th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);whit
 th:first-child,td:first-child{text-align:left}
 th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 td{font-family:var(--mono)}
-tr.on td{font-weight:800;box-shadow:inset 0 2px 0 var(--fg),inset 0 -2px 0 var(--fg)}
-tr.on td:first-child::before{content:'\25B6\00a0'}
-tr.band td{font-family:var(--display);font-size:.85rem;white-space:normal;text-align:left;color:#17211b}
+tr.grp th{text-align:left;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--fg);padding:16px 10px 6px;border-bottom:1px solid var(--line)}
+tr.grp th small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+tbody tr.grp:first-child th{padding-top:4px}
+.barc{width:45%;padding-left:16px;padding-right:16px}
+.barc i{display:block;height:6px;border-radius:99px;background:var(--accent);opacity:.28}
+tr.on .barc i{opacity:1}
+@media (max-width:560px){.barc{display:none}}
+tr.on td{background:var(--accent-soft);color:var(--accent);font-weight:600}
+tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.you{font:600 .7rem var(--display);text-transform:uppercase;letter-spacing:.06em;margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--accent);color:var(--card);vertical-align:1px}
 .fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--accent);color:var(--card);border-radius:10px;padding:14px 18px}
 .fold summary:hover{filter:brightness(1.1)}
 .fold summary::-webkit-details-marker{display:none}
@@ -168,10 +175,10 @@ tr.band td{font-family:var(--display);font-size:.85rem;white-space:normal;text-a
     <summary><h2 id="h-tab">Tariefschaal 2026</h2></summary>
     <div class="card">
     <div class="scroll"><table>
-      <thead><tr><th>Factor</th><th>Per uur</th><th>Bonus</th></tr></thead>
+      <thead><tr><th>Factor</th><th class="barc" aria-hidden="true"></th><th>Uurtarief</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
-    <p class="note">Bonus: vanaf factor 6 is €100 bij de eerste 10 uur, daarna €75 per volgende 10 uur. Vanaf factor 9 is het €100 per 10 uur. Ik reken met volle blokken van 10 uur. De factor is hier sales gedeeld door beluren; Kontect heeft de formule niet schriftelijk bevestigd, dus controleer die en de afronding bij hen.</p>
+    <p class="note">Factor = sales ÷ beluren. Bonus geldt per vol blok van 10 uur. Kontect heeft formule en afronding niet schriftelijk bevestigd; controleer bij hen.</p>
     </div>
   </details>
 </div>
@@ -185,10 +192,12 @@ var num=new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDi
 function tierOf(f){var i=0;for(var k=0;k<TIERS.length;k++){if(f+EPS>=TIERS[k][0])i=k}return i}
 function bonusFor(f,h){var b=Math.floor(h/10+EPS);if(f+EPS<6||b<1)return 0;return f+EPS>=9?100*b:100+75*(b-1)}
 function calc(h,s){var f=h>0?s/h:0,i=tierOf(f),r=TIERS[i][1],bo=bonusFor(f,h),ex=h*r+bo;return{f:f,i:i,r:r,base:h*r,bonus:bo,excl:ex,incl:ex*1.21}}
-function bonusLabel(i){var f=TIERS[i][0];return f<6?"geen":(f>=9?"€100 per 10 uur":"€100, dan €75")}
 function val(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
 function mins(x){var t=Math.round(x*60);var m=Math.floor(t/60),s=t%60;return m+" min"+(s?" "+s+" sec":"")}
-function build(){var h="";TIERS.forEach(function(t,i){var dk=(i===3||i===14||i===15);h+='<tr data-i="'+i+'" style="background:'+t[3]+';color:'+(dk?"#ffffff":"#17211b")+'"><td>'+t[2]+'</td><td>'+eur.format(t[1])+'</td><td>'+bonusLabel(i)+'</td></tr>'});h+='<tr class="band" style="background:#fffd00"><td colspan="3">Vanaf factor 6: €100 bonus bij de eerste 10 uur, daarna €75.</td></tr><tr class="band" style="background:#ffc406"><td colspan="3">Vanaf factor 9: €100 bonus bij elke 10 uur.</td></tr>';$("tbody").innerHTML=h}
+function rng(i){var a=TIERS[i][0],n=TIERS[i+1];return n?num.format(a)+" – "+num.format(n[0]-0.01):num.format(a)+" en hoger"}
+var GROUPS=[[0,"Geen bonus",""],[6,"Bonus €100, daarna €75","eerste 10 uur €100, elke volgende 10 uur €75"],[9,"Bonus €100 per 10 uur","elke 10 uur €100"]];
+function build(){var h="",g=0;TIERS.forEach(function(t,i){if(g<GROUPS.length&&t[0]>=GROUPS[g][0]){h+='<tr class="grp"><th colspan="3">'+GROUPS[g][1]+(GROUPS[g][2]?'<small>'+GROUPS[g][2]+'</small>':'')+'</th></tr>';g++}
+  h+='<tr data-i="'+i+'"><td>'+rng(i)+'</td><td class="barc" aria-hidden="true"><i style="width:'+(t[1]/TIERS[TIERS.length-1][1]*100).toFixed(1)+'%"></i></td><td>'+eur.format(t[1])+'</td></tr>'});$("tbody").innerHTML=h}
 function render(){
   var hrs=val("uu")+Math.min(val("mm"),59)/60+Math.min(val("ss"),59)/3600, s=val("sales");
   var c=calc(hrs,s);
@@ -211,7 +220,7 @@ function render(){
     var nt=TIERS[c.i+1],need=nt[0]*hrs-s;
     nEl.textContent="Voor factor "+num.format(nt[0])+" ("+eur.format(nt[1])+" per uur) heb je bij deze beltijd nog "+eur.format(Math.max(need,0))+" extra aan sales nodig.";
   } else {nEl.textContent=""}
-  var rows=document.querySelectorAll("#tbody tr[data-i]");rows.forEach(function(r){r.className=(+r.getAttribute("data-i")===c.i)?"on":""});
+  var rows=document.querySelectorAll("#tbody tr[data-i]");rows.forEach(function(r){var on=+r.getAttribute("data-i")===c.i;r.className=on?"on":"";var td=r.firstChild,y=td.querySelector(".you");if(on&&!y)td.insertAdjacentHTML("beforeend",'<span class="you">jij</span>');if(!on&&y)y.remove()});
   var w=calc(hrs+val("xmin")/60,s+val("xsale"));
   $("w-f").textContent=num.format(w.f);
   $("w-r").textContent=eur.format(w.r)+" per uur";
