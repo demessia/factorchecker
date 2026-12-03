@@ -326,7 +326,7 @@ function setTheme(t,save){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   window.fitPage=fit;
 })();
-(function(){var up='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg>',dn='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+(function(){var up='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2 6h8"/></svg>',dn='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8"/></svg>';
   ["uu","mm","ss","sales","xmin","xsale"].forEach(function(id){var inp=$(id),w=document.createElement("div");w.className="num";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
     var st=parseFloat(inp.step)||1,nm=(inp.getAttribute("aria-label")||(document.querySelector('label[for="'+id+'"]')||{}).textContent||id).trim();
     var sp=document.createElement("div");sp.className="sp";
