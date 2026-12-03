@@ -178,16 +178,16 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <div>
           <label for="uu">Totale beltijd</label>
           <div class="row">
-            <div class="field"><input id="uu" type="number" inputmode="numeric" min="0" step="1" value="12" aria-label="Uren"><label for="uu" style="margin:4px 0 0">uur</label></div>
+            <div class="field"><input id="uu" type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="Uren"><label for="uu" style="margin:4px 0 0">uur</label></div>
             <div class="field"><input id="mm" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="Minuten"><label for="mm" style="margin:4px 0 0">min</label></div>
             <div class="field"><input id="ss" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="Seconden"><label for="ss" style="margin:4px 0 0">sec</label></div>
           </div>
         </div>
         <div>
           <label for="sales">Totale sales (€ per maand, opgeteld)</label>
-          <input id="sales" type="number" inputmode="decimal" min="0" step="0.5" value="84">
+          <input id="sales" type="number" inputmode="decimal" min="0" step="0.5" value="0">
         </div>
-        <p class="note" style="margin:0">Startwaarden zijn de stand van vandaag (12:00 uur, €84). Pas ze aan.</p>
+        <p class="note" style="margin:0">Je cijfers worden onthouden in deze browser.</p>
       </div>
     </section>
 
@@ -209,7 +209,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
     <section class="card wat" aria-labelledby="h-wat">
       <h2 id="h-wat">Wat als ik nog doorbel?</h2>
       <div class="row">
-        <div class="field" style="flex-basis:120px"><label for="xmin">Extra minuten</label><input id="xmin" type="number" inputmode="numeric" min="0" step="1" value="15"></div>
+        <div class="field" style="flex-basis:120px"><label for="xmin">Extra minuten</label><input id="xmin" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
         <div class="field" style="flex-basis:120px"><label for="xsale">Extra sales (€/mnd)</label><input id="xsale" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
       </div>
       <dl class="kv">
