@@ -30,6 +30,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--display);fo
 .wrap{max-width:980px;margin:0 auto;display:grid;gap:16px}
 h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 12px;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.logo{flex:none;width:40px;height:40px;margin-top:4px}
+@media (max-width:480px){.logo{width:32px;height:32px}}
 .sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px}
 @media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -62,6 +65,13 @@ td{font-family:var(--mono)}
 tr.on td{font-weight:800;box-shadow:inset 0 2px 0 var(--fg),inset 0 -2px 0 var(--fg)}
 tr.on td:first-child::before{content:'\25B6\00a0'}
 tr.band td{font-family:var(--display);font-size:.85rem;white-space:normal;text-align:left;color:#17211b}
+.fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:6px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary h2{margin:0}
+.fold summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0}
+.fold[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+.fold[open] summary{margin-bottom:12px}
+.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media (prefers-reduced-motion:no-preference){.big,.money{transition:color .2s}}
 </style>
 </head>
@@ -69,9 +79,12 @@ tr.band td{font-family:var(--display);font-size:.85rem;white-space:normal;text-a
 
 
 <div class="wrap">
-  <header>
-    <h1>Factorberekenaar</h1>
-    <p class="sub">Vul je beltijd en je sales in. Je ziet direct je factor, uurtarief en vergoeding incl. 21% btw, en hoeveel ruimte je nog hebt voor de volgende drempel.</p>
+  <header class="top">
+    <div>
+      <h1>Factorberekenaar</h1>
+      <p class="sub">Vul je beltijd en je sales in. Je ziet direct je factor, uurtarief en vergoeding incl. 21% btw, en hoeveel ruimte je nog hebt voor de volgende drempel.</p>
+    </div>
+    <img class="logo" src="favicon.svg" alt="" width="40" height="40">
   </header>
 
   <div class="grid">
@@ -127,14 +140,14 @@ tr.band td{font-family:var(--display);font-size:.85rem;white-space:normal;text-a
     </dl>
   </section>
 
-  <section class="card" aria-labelledby="h-tab">
-    <h2 id="h-tab">Tariefschaal 2026</h2>
+  <details class="card fold">
+    <summary><h2 id="h-tab">Tariefschaal 2026</h2></summary>
     <div class="scroll"><table>
       <thead><tr><th>Factor</th><th>Per uur</th><th>Bonus</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
     <p class="note">Bonus: vanaf factor 6 is €100 bij de eerste 10 uur, daarna €75 per volgende 10 uur. Vanaf factor 9 is het €100 per 10 uur. Ik reken met volle blokken van 10 uur. De factor is hier sales gedeeld door beluren; Kontect heeft de formule niet schriftelijk bevestigd, dus controleer die en de afronding bij hen.</p>
-  </section>
+  </details>
 </div>
 
 <script>
