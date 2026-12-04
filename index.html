@@ -213,6 +213,12 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 #wipe{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline;white-space:nowrap}
 #wipe:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #wipe.sure{color:var(--bad)}
+.kv.rows{gap:0!important;padding-top:0!important;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kv.rows dt,.kv.rows dd{padding:clamp(7px,1.3vh,13px) 14px;border-top:1px solid var(--line);display:flex;align-items:center}
+.kv.rows dd{justify-content:flex-end}
+.kv.rows dt:first-of-type,.kv.rows dt:first-of-type+dd{border-top:0}
+.kv.rows dt:nth-of-type(even),.kv.rows dt:nth-of-type(even)+dd{background:var(--bg)}
+.kv.rows dt.t,.kv.rows dt.t+dd{background:var(--accent-soft);color:var(--fg);font-weight:600}
 </style>
 </head>
 <body>
@@ -271,11 +277,11 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <span class="pill" id="tierpill">schaal</span>
       </div>
       <div class="money"><span>Vergoeding incl. 21% btw</span><b id="incl">€0,00</b></div>
-      <dl class="kv">
+      <dl class="kv rows">
         <dt>Uurtarief</dt><dd id="rate"></dd>
         <dt>Uren × tarief</dt><dd id="base"></dd>
         <dt>Bonus</dt><dd id="bonus"></dd>
-        <dt>Totaal excl. btw</dt><dd id="excl" class="tot"></dd>
+        <dt class="t">Totaal excl. btw</dt><dd id="excl" class="tot"></dd>
         <dt>Btw 21%</dt><dd id="vat"></dd>
       </dl>
     </section>
