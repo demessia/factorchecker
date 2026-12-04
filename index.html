@@ -186,6 +186,16 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .cheer span{display:block;font-size:clamp(.9rem,1.9vh,1.05rem);opacity:.92;margin-top:3px}
 .conf{position:fixed;top:0;left:0;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:49;will-change:transform}
 @media (prefers-reduced-motion:reduce){.cheer{transition:none}}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(10px,1.8vh,18px) 14px;display:flex;flex-direction:column;gap:4px}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
+.tile small{font-size:.85rem;color:var(--muted)}
+.tile strong{font:700 clamp(1.25rem,3vh,1.9rem)/1.1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg)}
+.tile.hl{background:var(--accent-soft);border-color:transparent}
+.tile.hl small{color:var(--accent);font-weight:600}
+.tile.hl strong.pos{color:var(--accent)}
+.tile.hl strong.neg{color:var(--bad,#b3261e)}
+@media (min-width:1000px) and (min-height:560px){.wat .tiles{margin-top:auto;gap:clamp(8px,1.4vh,14px)}}
 </style>
 </head>
 <body>
@@ -253,12 +263,12 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <div class="field" style="flex-basis:120px"><label for="xmin">Extra minuten</label><input id="xmin" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
         <div class="field" style="flex-basis:120px"><label for="xsale">Extra sales (€/mnd)</label><input id="xsale" type="number" inputmode="decimal" min="0" step="0.5" value="0"></div>
       </div>
-      <dl class="kv">
-        <dt>Nieuwe factor</dt><dd id="w-f"></dd>
-        <dt>Nieuw uurtarief</dt><dd id="w-r"></dd>
-        <dt>Vergoeding incl. btw</dt><dd id="w-i" class="tot"></dd>
-        <dt>Verschil met nu</dt><dd id="w-d" class="delta"></dd>
-      </dl>
+      <div class="tiles">
+        <div class="tile"><small>Nieuwe factor</small><strong id="w-f"></strong></div>
+        <div class="tile"><small>Nieuw uurtarief</small><strong id="w-r"></strong></div>
+        <div class="tile wide"><small>Vergoeding incl. btw</small><strong id="w-i"></strong></div>
+        <div class="tile wide hl"><small>Verschil met nu</small><strong id="w-d" class="delta"></strong></div>
+      </div>
     </section>
   </div>
 
@@ -306,7 +316,7 @@ function render(){
   var rows=document.querySelectorAll("#tbody tr[data-i]");rows.forEach(function(r){var on=+r.getAttribute("data-i")===c.i;r.className=on?"on":"";var td=r.firstChild,y=td.querySelector(".you");if(on&&!y)td.insertAdjacentHTML("beforeend",'<span class="you">jij</span>');if(!on&&y)y.remove()});
   var w=calc(hrs+val("xmin")/60,s+val("xsale"));
   $("w-f").textContent=num.format(w.f);
-  $("w-r").textContent=eur.format(w.r)+" per uur";
+  $("w-r").textContent=eur.format(w.r);
   $("w-i").textContent=eur.format(w.incl);
   var d=w.incl-c.incl,dEl=$("w-d");dEl.textContent=(d>=0?"+":"-")+eur.format(Math.abs(d));dEl.className="delta "+(d>=0?"pos":"neg");
   try{localStorage.setItem("fr",JSON.stringify({uu:$("uu").value,mm:$("mm").value,ss:$("ss").value,sales:$("sales").value,xmin:$("xmin").value,xsale:$("xsale").value}))}catch(e){}
