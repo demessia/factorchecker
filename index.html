@@ -9,8 +9,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f6b43">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrainsmono.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrainsmono.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* Layout: invoer links, uitkomst rechts, daaronder wat-als en de tariefschaal. Smal scherm: alles onder elkaar. */
 :root{
   --bg:#f3f5f1; --card:#ffffff; --fg:#17211b; --muted:#5b6a60; --line:#d9e0d8;
@@ -207,6 +210,9 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .who-hi b{font-family:var(--display);font-weight:800}
 #nm-edit{all:unset;cursor:pointer;margin-left:8px;font-size:.8rem;color:var(--muted);text-decoration:underline}
 .who[hidden],.who-ask[hidden]{display:none}
+#wipe{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline;white-space:nowrap}
+#wipe:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#wipe.sure{color:var(--bad)}
 </style>
 </head>
 <body>
@@ -254,7 +260,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
           <p class="who-hi" hidden>Hoi <b id="nm-out"></b> 👋 <button type="button" id="nm-edit">wijzig</button></p>
         </form>
         <div class="cheer" id="cheer" role="status" aria-live="polite" hidden><div class="ic" aria-hidden="true">🎉</div><div><b id="cheer-t"></b><span id="cheer-s"></span></div></div>
-        <p class="note" style="margin:0">Je cijfers worden onthouden in deze browser. 🔒</p>
+        <p class="note privacy" style="margin:0">🔒 Je naam en cijfers blijven op dit apparaat. Er wordt niets naar ons verstuurd, alleen jij ziet ze. <button type="button" id="wipe">Wissen</button></p>
       </div>
     </section>
 
@@ -413,6 +419,10 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   inp.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(commit,1500)});
   inp.addEventListener("change",function(){clearTimeout(tm);tm=setTimeout(commit,400)});
 })();
+(function(){var b=$("wipe"),t;b.addEventListener("click",function(){
+  if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Zeker? Klik nogmaals";clearTimeout(t);t=setTimeout(function(){b.classList.remove("sure");b.textContent="Wissen"},4000);return}
+  try{["fr","fr-name","fr-sales-last"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  location.reload()})})();
 render();
 fitPage();
 </script>
