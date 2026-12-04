@@ -221,10 +221,10 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .kv.rows dt.t,.kv.rows dt.t+dd{background:var(--accent-soft);color:var(--fg);font-weight:600}
 @media (max-width:600px){
   .wat{display:none!important}
-  .sub{display:none}
-  .top{grid-template-areas:"wm theme" "clock clock"}
-  body{padding-block:10px}
-  .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 20px);gap:10px}
+  .sub{display:block;margin-top:0}
+  .top{grid-template-areas:"wm theme" "sub sub" "clock clock"}
+  body{padding-block:10px calc(18px + env(safe-area-inset-bottom,0px))}
+  .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 28px - env(safe-area-inset-bottom,0px));gap:10px}
   .wrap>.fold{margin-top:auto}
   .grid{gap:10px}
   .card{padding:12px 14px}
