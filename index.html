@@ -196,6 +196,16 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .tile.hl strong.pos{color:var(--accent)}
 .tile.hl strong.neg{color:var(--bad,#b3261e)}
 @media (min-width:1000px) and (min-height:560px){.wat .tiles{margin-top:auto;gap:clamp(8px,1.4vh,14px)}}
+.who-ask label{display:block;font-weight:600;color:var(--fg);font-size:.9rem;margin-bottom:6px}
+.who-ask label span{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.who-row{display:flex;gap:8px}
+.who-row input{font-family:var(--display);font-weight:600;font-size:1rem;flex:1}
+.who button[type=submit]{all:unset;cursor:pointer;padding:0 16px;border-radius:6px;background:var(--accent);color:var(--card);font-weight:700;font-size:.9rem}
+.who button[type=submit]:focus-visible,#nm-edit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.who-hi{margin:0;font-size:clamp(1rem,2.2vh,1.25rem);color:var(--fg)}
+.who-hi b{font-family:var(--display);font-weight:800}
+#nm-edit{all:unset;cursor:pointer;margin-left:8px;font-size:.8rem;color:var(--muted);text-decoration:underline}
+.who[hidden],.who-ask[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -237,6 +247,11 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
           <label for="sales">Totale sales (€ per maand, opgeteld)</label>
           <input id="sales" type="number" inputmode="decimal" min="0" step="0.5" value="0">
         </div>
+        <form class="who" id="who" autocomplete="on">
+          <div class="who-ask"><label for="nm">Hoe heet je? <span>Dan weten we wie we feliciteren.</span></label>
+            <div class="who-row"><input id="nm" name="given-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Je voornaam"><button type="submit">Opslaan</button></div></div>
+          <p class="who-hi" hidden>Hoi <b id="nm-out"></b> <button type="button" id="nm-edit">wijzig</button></p>
+        </form>
         <div class="cheer" id="cheer" role="status" aria-live="polite" hidden><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 9 7l8 8-13 5z"/><path d="M14 4v2M19 9h2M17.5 5.5 16 7M12 2.5l.5 1.5M21.5 12 20 12.5"/></svg></div><div><b id="cheer-t"></b><span id="cheer-s"></span></div></div>
         <p class="note" style="margin:0">Je cijfers worden onthouden in deze browser.</p>
       </div>
@@ -364,6 +379,13 @@ function setTheme(t,save){
 build();
 try{var sv=JSON.parse(localStorage.getItem("fr")||"null");if(sv)for(var k in sv){if($(k))$(k).value=sv[k]}}catch(e){}
 ["uu","mm","ss","sales","xmin","xsale"].forEach(function(id){$(id).addEventListener("input",render)});
+var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.querySelector(".who-hi"),inp=$("nm");
+  try{NAME=localStorage.getItem("fr-name")||""}catch(e){}
+  function show(){var has=!!NAME;ask.hidden=has;hi.hidden=!has;$("nm-out").textContent=NAME}
+  f.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim().replace(/\s+/g," ").slice(0,30);if(!v){inp.focus();return}
+    NAME=v.charAt(0).toUpperCase()+v.slice(1);try{localStorage.setItem("fr-name",NAME)}catch(e){}show()});
+  $("nm-edit").addEventListener("click",function(){inp.value=NAME;ask.hidden=false;hi.hidden=true;inp.focus();inp.select()});
+  show()})();
 (function(){var QUIET=10*60*1000,K="fr-sales-last",inp=$("sales"),box=$("cheer"),tm,hide;
   var T=["Lekker bezig!","Yes, weer een sale!","Top gedaan!","Daar is ie!","Knap werk!","Zo gaat ie goed!"];
   function load(){try{return JSON.parse(localStorage.getItem(K)||"null")}catch(e){return null}}
@@ -379,7 +401,7 @@ try{var sv=JSON.parse(localStorage.getItem("fr")||"null");if(sv)for(var k in sv)
   function cheer(add,newV){var h=hours(),before=calc(h,newV-add),after=calc(h,newV),sub;
     if(after.i>before.i)sub="Nieuwe schaal: "+eur.format(after.r)+" per uur. Factor "+num.format(after.f)+".";
     else sub="+"+eur.format(add).replace("€ ","€")+" sales · factor nu "+num.format(after.f)+(after.incl>before.incl?" · +"+eur.format(after.incl-before.incl)+" vergoeding":"")+".";
-    $("cheer-t").textContent=T[Math.floor(Math.random()*T.length)];$("cheer-s").textContent=sub;
+    var tt=T[Math.floor(Math.random()*T.length)];$("cheer-t").textContent=NAME?tt.replace(/!$/,", "+NAME+"!"):tt;$("cheer-s").textContent=sub;
     box.hidden=false;requestAnimationFrame(function(){box.classList.add("show");setTimeout(confetti,250)});
     clearTimeout(hide);hide=setTimeout(close,12000)}
   function close(){box.classList.remove("show");setTimeout(function(){if(!box.classList.contains("show"))box.hidden=true},500)}
