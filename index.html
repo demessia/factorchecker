@@ -39,6 +39,7 @@ h1 .wordmark{display:block;height:clamp(1.5rem,4.2vw,2.1rem);width:auto;max-widt
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .corner{flex:none;display:flex;align-items:center;gap:10px;margin-top:4px}
 .clock{font:600 .85rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.clock .ds{display:none}
 .clock b{font-weight:700;color:#17211b;background:#ffd84a;padding:2px 7px;border-radius:5px}
 :root[data-theme="dark"] .clock b{color:#ffd84a;background:transparent;padding:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .clock b{color:#ffd84a;background:transparent;padding:0}}
@@ -223,12 +224,18 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .kv.rows dt:first-of-type,.kv.rows dt:first-of-type+dd{border-top:0}
 .kv.rows dt:nth-of-type(even),.kv.rows dt:nth-of-type(even)+dd{background:var(--bg)}
 .kv.rows dt.t,.kv.rows dt.t+dd{background:var(--accent-soft);color:var(--fg);font-weight:600}
+@media (max-width:340px){.top .clock .ds{display:none}}
 @media (max-width:600px){
   .wat{display:none!important}
   .sub{display:block;margin-top:0;font-size:.82rem;white-space:nowrap}
   .sub .l{display:none}
   .sub .s{display:inline}
-  .top{grid-template-areas:"wm theme" "sub sub" "clock clock"}
+  .top{grid-template-areas:"wm theme" "sub clock";align-items:center}
+  .clock{text-align:right;font-size:.72rem;justify-self:end}
+  .clock b{padding:1px 5px}
+  .theme{justify-self:end}
+  .clock .dl{display:none}
+  .clock .ds{display:inline}
   body{padding-block:10px calc(18px + env(safe-area-inset-bottom,0px))}
   .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 28px - env(safe-area-inset-bottom,0px));gap:10px}
   .wrap>.fold{margin-top:auto}
@@ -391,8 +398,8 @@ function setTheme(t,save){
   bs.forEach(function(b,i){b.addEventListener("click",function(){setTheme(b.getAttribute("data-t"),true)});
     b.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;if(!d)return;e.preventDefault();var n=bs[(i+d+bs.length)%bs.length];setTheme(n.getAttribute("data-t"),true);n.focus()})});
 })();
-(function(){var el=$("clock"),d=new Intl.DateTimeFormat("nl-NL",{weekday:"short",day:"numeric",month:"short",year:"numeric"}),t=new Intl.DateTimeFormat("nl-NL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-  function tick(){var n=new Date();el.dateTime=n.toISOString();el.innerHTML=d.format(n)+" <b>"+t.format(n)+"</b>";setTimeout(tick,1000-n.getMilliseconds())}tick()})();
+(function(){var el=$("clock"),d=new Intl.DateTimeFormat("nl-NL",{weekday:"short",day:"numeric",month:"short",year:"numeric"}),d2=new Intl.DateTimeFormat("nl-NL",{weekday:"short",day:"numeric",month:"short"}),t=new Intl.DateTimeFormat("nl-NL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  function tick(){var n=new Date();el.dateTime=n.toISOString();el.innerHTML='<span class="dl">'+d.format(n)+'</span><span class="ds">'+d2.format(n)+"</span> <b>"+t.format(n)+"</b>";setTimeout(tick,1000-n.getMilliseconds())}tick()})();
 (function(){var mm=matchMedia("(max-width:600px)"),mq=matchMedia("(min-width:1000px)"),wrap=document.querySelector(".wrap"),fold=document.querySelector("details.fold");
   function fit(){
     wrap.style.zoom="";if(!mq.matches&&!mm.matches)return;
