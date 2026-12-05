@@ -311,6 +311,9 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
   .srow label{white-space:nowrap}
   .lg{display:none}.sh{display:inline}
+  .field{position:relative}
+  .field>label:last-child{position:absolute;top:0;right:46px;height:46px;margin:0!important;display:flex;align-items:center;pointer-events:none;font-size:.85rem}
+  .field>.num>input{padding-right:84px}
   .mtm{display:block;min-width:0}
   .mtm-box{display:flex;align-items:center;justify-content:space-between;gap:4px;height:46px;margin-top:0;box-sizing:border-box;padding:0 4px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;transition:border-color .2s,background .2s}
   .mtm[data-s="run"] .mtm-box{border-color:var(--accent)}
