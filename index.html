@@ -506,7 +506,7 @@ build();
 try{var sv=JSON.parse(localStorage.getItem("fr")||"null");if(sv)for(var k in sv){if($(k))$(k).value=(k==="sales"||k==="xsale")?(isFinite(pnum(sv[k]))?fmt2(pnum(sv[k])):"0,00"):sv[k]}}catch(e){}
 ["sales","xsale"].forEach(function(id){var el=$(id);el.addEventListener("input",function(){var v=this.value,c=v.replace(/[^0-9.,]/g,"");if(c!==v)this.value=c});
   el.addEventListener("change",function(){var v=pnum(this.value);this.value=isFinite(v)&&v>0?fmt2(v):"0,00"})});
-["uu","mm","ss","sales","xmin","xsale"].forEach(function(id){$(id).addEventListener("input",function(){if(id==="uu"||id==="mm"||id==="ss"){TM.off=TM.total-TM.rem;if(window.tmSave)tmSave()}TM.peak=null;render()})});
+["uu","mm","ss","sales","xmin","xsale"].forEach(function(id){$(id).addEventListener("input",function(){if(id==="uu"||id==="mm"||id==="ss"){TM.off=TM.total-TM.rem;if(window.tmSave)tmSave()}TM.peak=null;render();if(id==="xmin"&&window.tmSetMin)tmSetMin(pnum($("xmin").value))})});
 var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.querySelector(".who-hi"),inp=$("nm");
   try{NAME=localStorage.getItem("fr-name")||""}catch(e){}
   function show(){var has=!!NAME;ask.hidden=has;hi.hidden=!has;$("nm-out").textContent=NAME;if(window.fitPage)fitPage()}
@@ -552,6 +552,12 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   try{var sv=localStorage.getItem("fr-tmin");if(sv)ti.value=sv}catch(e){}
   function save(){try{localStorage.setItem("fr-timer",JSON.stringify({s:TM.state,total:TM.total,rem:TM.rem,endAt:endAt,off:TM.off}))}catch(e){}}
   window.tmSave=save;
+  window.tmSetMin=function(v){
+    if(TM.state==="run"||TM.state==="pause"||!isFinite(v))return;
+    v=Math.round(v);if(!(v>=1))return;v=Math.min(60,v);
+    ti.value=v;try{localStorage.setItem("fr-tmin",String(v))}catch(e){}
+    TM.total=TM.rem=v*60000;TM.off=0;TM.peak=null;TM.state="idle";paint(true);
+  };
   function mins(){var v=Math.round(pnum(ti.value));return isFinite(v)?Math.min(60,Math.max(1,v)):15}
   function paint(f){
     var sec=Math.ceil(TM.rem/1000),m=Math.floor(sec/60),s=sec%60,t=(m<10?"0":"")+m+":"+(s<10?"0":"")+s,st=TM.state;
