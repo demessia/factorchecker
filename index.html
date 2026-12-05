@@ -227,6 +227,8 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .tm-st[data-l="bad"] b{color:var(--bad)}
 .timer[data-l="warn"]{border-color:var(--warn)}
 .timer[data-l="bad"]{border-color:var(--bad)}
+.timer[data-l="warn"] .tm-clock{color:var(--warn)}
+.timer[data-l="bad"] .tm-clock{color:var(--bad)}
 .timer[data-l="warn"] .tm-bar i{background:var(--warn)}
 .timer[data-l="bad"] .tm-bar i{background:var(--bad)}
 .live{margin:6px 0 0;font:.78rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
@@ -371,7 +373,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       </div>
       <div class="timer" id="timer" data-s="idle">
         <div class="tm-top">
-          <div class="tm-set"><label for="tmin">Timer</label><input id="tmin" type="number" inputmode="numeric" min="1" max="60" step="1" value="15" aria-label="Timer in minuten"><span aria-hidden="true">min</span></div>
+          <div class="tm-set"><label for="tmin">Timer</label><input id="tmin" type="number" inputmode="numeric" min="0" max="60" step="1" value="15" aria-label="Timer in minuten"><span aria-hidden="true">min</span></div>
           <div class="tm-btns"><button type="button" id="tm-go">Start</button><button type="button" class="ghost" id="tm-stop" title="Stop (nogmaals drukken zet de timer terug)">Stop</button></div>
         </div>
         <div class="tm-clock" id="tm-clock" role="timer" aria-live="off">15:00</div>
@@ -415,7 +417,7 @@ function rng(i){var a=TIERS[i][0],n=TIERS[i+1];return n?num.format(a)+" – "+nu
 var GROUPS=[[0,"Geen bonus",""],[6,"Bonus €100, daarna €75","eerste 10 uur €100, elke volgende 10 uur €75"],[9,"Bonus €100 per 10 uur","elke 10 uur €100"]];
 function build(){var h="",g=0;TIERS.forEach(function(t,i){if(g<GROUPS.length&&t[0]>=GROUPS[g][0]){h+='<tr class="grp'+(GROUPS[g][0]>0?' bon':'')+'"><th colspan="3">'+GROUPS[g][1]+(GROUPS[g][2]?'<small>'+GROUPS[g][2]+'</small>':'')+'</th></tr>';g++}
   h+='<tr data-i="'+i+'"><td>'+rng(i)+'</td><td class="barc" aria-hidden="true"><i style="width:'+(t[1]/TIERS[TIERS.length-1][1]*100).toFixed(1)+'%"></i></td><td>'+eur.format(t[1])+'</td></tr>'});$("tbody").innerHTML=h}
-var TM={rem:900000,total:900000,state:"idle",off:0,peak:null,lvl:"ok",lastSec:-1};
+var TM={rem:900000,total:900000,state:"idle",off:0,peak:null,lvl:null,lastSec:-1};
 function liveEl(){return Math.max(0,TM.total-TM.rem-TM.off)/3600000}
 function mmss(sec){sec=Math.max(0,Math.floor(sec));return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2)}
 function hms(h){var t=Math.round(h*3600),a=Math.floor(t/3600),b=Math.floor(t%3600/60),c=t%60;return a+":"+("0"+b).slice(-2)+":"+("0"+c).slice(-2)}
@@ -426,15 +428,16 @@ function renderLive(hrs,s2){
   $("tm-f").textContent=num.format(c.f);$("tm-e").textContent=eur.format(c.incl);
   var thr=TIERS[c.i][0],lvl="ok",msg="",full="",left=null;
   if(thr>0&&hrs>0&&s2>0)left=(s2/thr-hrs)*3600;
+  var eff=Math.ceil(TM.rem/1000),byTimer=true;if(left!==null&&left<eff){eff=Math.max(0,Math.floor(left));byTimer=false}
   if(run&&c.i<TM.peak){lvl="bad";msg="gezakt";full="Onder factor "+num.format(TIERS[TM.peak][0])+" gezakt"}
-  else if(run&&left!==null&&left<=120){lvl="bad";msg="nog "+mmss(left);full="Nog "+mmss(left)+" boven factor "+num.format(thr)}
-  else if(run&&left!==null&&left<=300){lvl="warn";msg="nog "+mmss(left);full="Nog "+mmss(left)+" boven factor "+num.format(thr)}
+  else if(run&&eff<=300){lvl=eff<=120?"bad":"warn";msg="nog "+mmss(eff);full=byTimer?"Timer: nog "+mmss(eff):"Nog "+mmss(eff)+" boven factor "+num.format(thr)}
   else if(TM.state==="done")msg=full="Tijd om";
   else if(left!==null){msg="ruimte "+mmss(left);full="Ruimte boven factor "+num.format(thr)+": "+mmss(left)+" minuten"}
   else if(thr<=0&&hrs>0)msg=full="Laagste schaal";
   st.setAttribute("data-l",lvl);$("timer").setAttribute("data-l",lvl);$("tm-m").textContent=msg;st.title=full;st.setAttribute("aria-label",full?"Factor "+num.format(c.f)+", vergoeding "+eur.format(c.incl)+". "+full:"");
   var rk={ok:0,warn:1,bad:2};
-  if(rk[lvl]>rk[TM.lvl]&&run&&window.tmTone)tmTone(lvl==="bad"?2:1);
+  if(TM.lvl===null)TM.lvl=lvl;
+  if(rk[lvl]>rk[TM.lvl]&&run){if(window.tmTone)tmTone(lvl==="bad"?2:1);if(window.tmNotify)tmNotify(lvl,full+" \u00b7 factor "+num.format(c.f)+" \u00b7 "+eur.format(c.incl))}
   TM.lvl=lvl;
   var lv=$("live"),el=liveEl();lv.hidden=!(el>0);if(el>0)lv.textContent="Beltijd incl. timer: "+hms(hrs);
 }
@@ -552,19 +555,23 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   try{var sv=localStorage.getItem("fr-tmin");if(sv)ti.value=sv}catch(e){}
   function save(){try{localStorage.setItem("fr-timer",JSON.stringify({s:TM.state,total:TM.total,rem:TM.rem,endAt:endAt,off:TM.off}))}catch(e){}}
   window.tmSave=save;
+  window.tmNotify=function(lvl,body){
+    try{if(!("Notification" in window)||Notification.permission!=="granted")return;
+      new Notification(lvl==="bad"?"Factorchecker: bijna tijd":lvl==="done"?"Factorchecker: tijd om":"Factorchecker: let op",{body:body,tag:"fc-"+lvl,renotify:true})}catch(e){}
+  };
   window.tmSetMin=function(v){
     if(TM.state==="run"||TM.state==="pause"||!isFinite(v))return;
-    v=Math.round(v);if(!(v>=1))return;v=Math.min(60,v);
+    v=Math.round(v);if(!(v>=0))return;v=Math.min(60,v);
     ti.value=v;try{localStorage.setItem("fr-tmin",String(v))}catch(e){}
     TM.total=TM.rem=v*60000;TM.off=0;TM.peak=null;TM.state="idle";paint(true);
   };
-  function mins(){var v=Math.round(pnum(ti.value));return isFinite(v)?Math.min(60,Math.max(1,v)):15}
+  function mins(){var v=Math.round(pnum(ti.value));return isFinite(v)?Math.min(60,Math.max(0,v)):0}
   function paint(f){
     var sec=Math.ceil(TM.rem/1000),m=Math.floor(sec/60),s=sec%60,t=(m<10?"0":"")+m+":"+(s<10?"0":"")+s,st=TM.state;
     clk.textContent=t;
     fill.style.transform="scaleX("+(TM.total?TM.rem/TM.total:0).toFixed(4)+")";
     box.setAttribute("data-s",st);
-    document.title=(st==="run"||st==="pause")?t+" \u00b7 "+T0:T0;
+    document.title=(st==="run"||st==="pause")?(st==="run"&&TM.lvl==="bad"?"\ud83d\udd34 ":st==="run"&&TM.lvl==="warn"?"\ud83d\udfe0 ":"")+t+" \u00b7 "+T0:T0;
     if(f||sec!==TM.lastSec){TM.lastSec=sec;render()}
     if(f)save();
   }
@@ -573,10 +580,12 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.25)})(i*.28)}}catch(e){}}
   function beep(){tone(3,880,.25)}
   window.tmTone=function(n){tone(n,n>1?740:988,.18)};
-  function tick(){var left=endAt-Date.now();if(left<=0){TM.rem=0;TM.state="done";clearInterval(iv);iv=0;paint(true);beep();return}TM.rem=left;paint()}
+  function tick(){var left=endAt-Date.now();if(left<=0){TM.rem=0;TM.state="done";clearInterval(iv);iv=0;paint(true);beep();tmNotify("done","Tijd om \u00b7 factor "+$("tm-f").textContent+" \u00b7 "+$("tm-e").textContent);return}TM.rem=left;paint()}
   function start(){
     try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}
+    try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
     if(TM.state==="done"||TM.rem<=0){TM.total=TM.rem=mins()*60000;TM.off=0;TM.peak=null}
+    if(TM.rem<=0){TM.state="idle";paint(true);return}
     endAt=Date.now()+TM.rem;TM.state="run";clearInterval(iv);iv=setInterval(tick,250);paint(true);
   }
   function pause(){clearInterval(iv);iv=0;TM.rem=Math.max(0,endAt-Date.now());TM.state="pause";paint(true)}
@@ -587,7 +596,8 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     if(ti.value.trim()==="")return;
     var v=mins();try{localStorage.setItem("fr-tmin",String(v))}catch(e){}
     TM.total=TM.rem=v*60000;TM.off=0;TM.peak=null;
-    if(TM.state==="run")endAt=Date.now()+TM.rem;else TM.state="idle";
+    if(v===0){clearInterval(iv);iv=0;TM.state="idle"}
+    else if(TM.state==="run")endAt=Date.now()+TM.rem;else TM.state="idle";
     paint(true);
   });
   ti.addEventListener("change",function(){ti.value=mins()});
