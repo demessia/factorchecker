@@ -300,6 +300,35 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .fold summary{padding:13px 16px}
 }
 .measure .wrap{min-height:0!important}
+.mtm,.sh{display:none}
+.mtm[data-l="warn"] .mtm-box{border-color:var(--warn);background:var(--warn-soft)}
+.mtm[data-l="bad"] .mtm-box{border-color:var(--bad);background:var(--bad-soft)}
+@media (max-width:600px){
+  .srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
+  .srow label{white-space:nowrap}
+  .lg{display:none}.sh{display:inline}
+  .mtm{display:block;min-width:0}
+  .mtm-box{display:flex;align-items:center;justify-content:space-between;gap:4px;height:46px;margin-top:0;box-sizing:border-box;padding:0 4px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;transition:border-color .2s,background .2s}
+  .mtm[data-s="run"] .mtm-box{border-color:var(--accent)}
+  .mtm[data-s="done"] .mtm-box{border-color:var(--bad)}
+  .mtm-in{display:flex;align-items:baseline;gap:4px;min-width:0;flex:1}
+  .mtm-in input{all:unset;box-sizing:border-box;width:2.2ch;min-width:0;font:600 1.15rem var(--mono);color:var(--fg);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+  .mtm-in input::-webkit-outer-spin-button,.mtm-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .mtm-in input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .mtm-in i{font:400 .8rem var(--display);color:var(--muted);font-style:normal}
+  .mtm-c{display:none;font:700 1.15rem var(--mono);font-variant-numeric:tabular-nums;color:var(--fg);letter-spacing:-.02em;flex:1}
+  .mtm:not([data-s="idle"]) .mtm-in{display:none}
+  .mtm:not([data-s="idle"]) .mtm-c{display:block}
+  .mtm[data-l="warn"] .mtm-c{color:var(--warn)} .mtm[data-l="bad"] .mtm-c,.mtm[data-s="done"] .mtm-c{color:var(--bad)}
+  .mtm-b{display:flex;gap:4px}
+  .mtm-b button{all:unset;cursor:pointer;box-sizing:border-box;width:34px;height:34px;border-radius:6px;background:var(--accent);color:var(--card);display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .mtm-b button.rs{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+  .mtm-b button svg{width:14px;height:14px;fill:currentColor;stroke:none}
+  .mtm-b button.rs svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:15px;height:15px}
+  .mtm-b button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+  .mtm[data-s="idle"] .rs,.mtm[data-s="run"] .rs{display:none}
+}
+@media (max-width:600px) and (prefers-reduced-motion:no-preference){.mtm[data-l="warn"] .mtm-box{animation:tmwarn 1s ease-in-out 3}.mtm[data-l="bad"] .mtm-box,.mtm[data-s="done"] .mtm-box{animation:tmflash .8s ease-in-out 6}}
 </style>
 </head>
 <body>
@@ -336,9 +365,19 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
             <div class="field"><input id="mm" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="Minuten"><label for="mm" style="margin:4px 0 0">min</label></div>
           </div>
         </div>
-        <div>
-          <label for="sales">Totale sales (€ per maand, opgeteld)</label>
-          <input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,00">
+        <div class="srow">
+          <div>
+            <label for="sales">Totale sales<span class="lg"> (€ per maand, opgeteld)</span><span class="sh"> (€)</span></label>
+            <input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,00">
+          </div>
+          <div class="mtm" id="mtm" data-s="idle" data-l="ok">
+            <label for="mtmin">Timer</label>
+            <div class="mtm-box">
+              <span class="mtm-in"><input id="mtmin" type="number" inputmode="numeric" min="0" max="60" step="1" value="15" aria-label="Timer in minuten"><i aria-hidden="true">min</i></span>
+              <span class="mtm-c" id="mtm-c" role="timer" aria-live="off">15:00</span>
+              <span class="mtm-b"><button type="button" class="rs" id="mtm-rs" aria-label="Timer terugzetten"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3"/></svg></button><button type="button" id="mtm-go" aria-label="Start timer"></button></span>
+            </div>
+          </div>
         </div>
         <form class="who" id="who" autocomplete="on">
           <div class="who-ask"><label for="nm">Hoe heet je? <span>Dan weten we wie we feliciteren. 😉</span></label>
@@ -440,7 +479,8 @@ function renderLive(hrs,s2){
   if(TM.lvl===null)TM.lvl=lvl;
   if(rk[lvl]>rk[TM.lvl]&&run){if(window.tmTone)tmTone(lvl==="bad"?2:1);if(window.tmNotify)tmNotify(lvl,full+" \u00b7 factor "+num.format(c.f)+" \u00b7 "+eur.format(c.incl))}
   TM.lvl=lvl;
-  var lv=$("live"),el=liveEl();lv.hidden=!(el>0);if(el>0)lv.textContent="Beltijd incl. timer: "+hms(hrs);
+  var lv=$("live"),el=liveEl();lv.hidden=!(el>0);if(el>0)lv.textContent="Beltijd incl. timer: "+hms(hrs)+(run&&lvl!=="ok"&&msg?" \u00b7 "+msg:"");
+  if(window.mtmSync)mtmSync();
 }
 function render(){
   var hrs=val("uu")+Math.min(val("mm"),59)/60+liveEl(), s=val("sales");
@@ -574,8 +614,24 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     box.setAttribute("data-s",st);
     document.title=(st==="run"||st==="pause")?(st==="run"&&TM.lvl==="bad"?"\ud83d\udd34 ":st==="run"&&TM.lvl==="warn"?"\ud83d\udfe0 ":"")+t+" \u00b7 "+T0:T0;
     if(f||sec!==TM.lastSec){TM.lastSec=sec;render()}
+    msync();
     if(f)save();
   }
+  var mb=$("mtm"),mi=$("mtmin"),mc=$("mtm-c"),mg=$("mtm-go"),mr=$("mtm-rs");
+  var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg>',PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg>';
+  function msync(){
+    var st=TM.state,run=st==="run";
+    mb.setAttribute("data-s",st);mb.setAttribute("data-l",box.getAttribute("data-l")||"ok");
+    mc.textContent=clk.textContent;
+    if(document.activeElement!==mi)mi.value=ti.value;
+    var h=run?"p":"s";if(mg.getAttribute("data-k")!==h){mg.setAttribute("data-k",h);mg.innerHTML=run?PAUSE:PLAY;mg.setAttribute("aria-label",run?"Stop timer":"Start timer")}
+  }
+  window.mtmSync=msync;
+  mg.addEventListener("click",function(){if(TM.state==="run")rs.click();else go.click()});
+  mr.addEventListener("click",function(){if(TM.state!=="run")rs.click()});
+  mi.addEventListener("input",function(){ti.value=mi.value;ti.dispatchEvent(new Event("input"))});
+  mi.addEventListener("change",function(){ti.value=mins();mi.value=ti.value;ti.dispatchEvent(new Event("change"))});
+  mi.addEventListener("focus",function(){try{mi.select()}catch(e){}});
   function tone(n,hz,vol){try{if(navigator.vibrate)navigator.vibrate(n>1?[200,100,200]:[200])}catch(e){}
     try{if(!ac)return;for(var i=0;i<n;i++){(function(d){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type="sine";o.frequency.value=hz;o.connect(g);g.connect(ac.destination);
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.25)})(i*.28)}}catch(e){}}
