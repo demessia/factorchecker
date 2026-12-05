@@ -419,7 +419,7 @@ var GROUPS=[[0,"Geen bonus",""],[6,"Bonus €100, daarna €75","eerste 10 uur �
 function build(){var h="",g=0;TIERS.forEach(function(t,i){if(g<GROUPS.length&&t[0]>=GROUPS[g][0]){h+='<tr class="grp'+(GROUPS[g][0]>0?' bon':'')+'"><th colspan="3">'+GROUPS[g][1]+(GROUPS[g][2]?'<small>'+GROUPS[g][2]+'</small>':'')+'</th></tr>';g++}
   h+='<tr data-i="'+i+'"><td>'+rng(i)+'</td><td class="barc" aria-hidden="true"><i style="width:'+(t[1]/TIERS[TIERS.length-1][1]*100).toFixed(1)+'%"></i></td><td>'+eur.format(t[1])+'</td></tr>'});$("tbody").innerHTML=h}
 var TM={rem:900000,total:900000,state:"idle",off:0,peak:null,lvl:null,lastSec:-1};
-function liveEl(){return Math.round(Math.max(0,TM.total-TM.rem-TM.off)/60000)/60}
+function liveEl(){return Math.ceil(Math.max(0,TM.total-TM.rem-TM.off)/60000-1e-9)/60}
 function mmss(sec){sec=Math.max(0,Math.floor(sec));return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2)}
 function hms(h){var t=Math.round(h*60);return Math.floor(t/60)+":"+("0"+(t%60)).slice(-2)}
 function renderLive(hrs,s2){
