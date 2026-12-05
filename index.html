@@ -666,6 +666,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   ti.addEventListener("input",function(){
     if(ti.value.trim()==="")return;
     var v=mins();try{localStorage.setItem("fr-tmin",String(v))}catch(e){}
+    $("xmin").value=v;
     TM.total=TM.rem=v*60000;TM.off=0;TM.peak=null;
     if(v===0){clearInterval(iv);iv=0;TM.state="idle"}
     else if(TM.state==="run")endAt=Date.now()+TM.rem;else TM.state="idle";
