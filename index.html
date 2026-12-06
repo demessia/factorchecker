@@ -316,12 +316,13 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .srow label{white-space:nowrap}
   .lg{display:none}.sh{display:inline}
   .fu>label:last-child{right:12px}
-  .field.fu>label:last-child{right:60px}
+  .field.fu>label:last-child{right:68px}
   .num .sp{display:none}
-  .rl{display:block;position:absolute;top:3px;right:3px;bottom:3px;width:52px;border-radius:6px;background:var(--card);overflow:hidden;touch-action:none;cursor:ns-resize;-webkit-user-select:none;user-select:none}
-  .rl .tk{position:absolute;inset:0 12px;background-image:repeating-linear-gradient(to bottom,var(--muted) 0 2px,transparent 2px 14px);opacity:.5;background-position-y:var(--ry,0px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%,#000 62%,transparent 100%)}
-  .rl svg{position:absolute;left:50%;margin-left:-6px;width:12px;height:12px;fill:none;stroke:var(--fg);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-  .rl .u{top:3px}.rl .d{bottom:3px}
+  .rl{display:block;position:absolute;top:3px;right:3px;bottom:3px;width:56px;border-radius:8px;overflow:hidden;touch-action:none;cursor:ns-resize;-webkit-user-select:none;user-select:none;
+    background:linear-gradient(to bottom,rgba(0,0,0,.32) 0,rgba(0,0,0,.10) 18%,rgba(255,255,255,.20) 42%,rgba(255,255,255,.20) 58%,rgba(0,0,0,.10) 82%,rgba(0,0,0,.32) 100%),var(--card);
+    box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.18)}
+  .rl svg{position:absolute;inset:0;width:100%;height:100%;display:block;color:var(--fg)}
+  .rl:active{filter:brightness(1.06)}
   .sp{width:38px}
   .mtm{display:block;min-width:0}
   #live{display:none!important}
@@ -604,17 +605,21 @@ function setTheme(t,save){
   function wheel(inp){
     var host=inp.closest(".num"),rl=document.createElement("div"),y0=null,last=0,on=false,id=null,ry=0,base=0;
     rl.className="rl";rl.setAttribute("role","spinbutton");rl.setAttribute("aria-label",(document.querySelector('label[for="'+inp.id+'"]')||{}).textContent||inp.id);
-    rl.innerHTML='<div class="tk"></div><svg class="u" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 8L6 4.5 9.5 8"/></svg><svg class="d" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4L6 7.5 9.5 4"/></svg>';
-    host.appendChild(rl);
+    rl.innerHTML='<svg viewBox="0 0 56 40" preserveAspectRatio="none" aria-hidden="true"><g></g></svg>';
+    host.appendChild(rl);var g=rl.querySelector("g"),NR=14,STEP=2*Math.PI/NR,rot=0;
+    function draw(){var h="";for(var k=0;k<NR;k++){var t=rot+k*STEP,c=Math.cos(t);if(c<=0.02)continue;var y=20+17.5*Math.sin(t);
+      h+='<line x1="7" x2="49" y1="'+y.toFixed(2)+'" y2="'+y.toFixed(2)+'" stroke="currentColor" stroke-width="'+(1+1.6*c).toFixed(2)+'" stroke-linecap="round" opacity="'+(.12+.7*c*c).toFixed(2)+'"/>'}
+      g.innerHTML=h}
+    draw();
     function go(d){var v=pnum(inp.value);if(!isFinite(v))v=0;v=Math.round(v+d);
       var a=inp.getAttribute("min"),b=inp.getAttribute("max");v=Math.min(b!==null&&b!==""?+b:Infinity,Math.max(a!==null&&a!==""?+a:-Infinity,v));
       if(String(v)===String(pnum(inp.value)))return;inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));try{if(navigator.vibrate)navigator.vibrate(4)}catch(e){}}
-    function roll(px){ry=px;rl.style.setProperty("--ry",px+"px")}
+    function roll(px){ry=px;rot=-px/16*STEP;draw()}
     rl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;y0=e.clientY;last=0;on=false;id=e.pointerId;base=ry;try{rl.setPointerCapture(id)}catch(x){}});
     rl.addEventListener("pointermove",function(e){if(y0===null||e.pointerId!==id)return;var dy=y0-e.clientY;if(!on){if(Math.abs(dy)<8)return;on=true;inp.blur()}
       roll(base-dy);var n=Math.trunc(dy/16),d=n-last;if(d){last=n;go(d)}});
     ["pointerup","pointercancel"].forEach(function(ev){rl.addEventListener(ev,function(e){
-      if(ev==="pointerup"&&y0!==null&&!on){var r=rl.getBoundingClientRect(),up=e.clientY<r.top+r.height/2;go(up?1:-1);roll(ry+(up?-14:14))}
+      if(ev==="pointerup"&&y0!==null&&!on){var r=rl.getBoundingClientRect(),up=e.clientY<r.top+r.height/2;go(up?1:-1);roll(ry+(up?-16:16))}
       y0=null;on=false})});
   }
   wheel($("uu"));wheel($("mm"));
