@@ -701,10 +701,10 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   }
   function nsync(){
     var n=$("nstat"),k,t;
-    if(!("Notification" in window)){k="na";t="Geen meldingen hier \u00b7 wel kleur en piep."}
+    if(!("Notification" in window)){k="na";t="Meldingen werken niet in deze browser. Gebruik Chrome op Android of computer, of zet naast deze timer ook de timer van je telefoon aan."}
     else if(Notification.permission==="granted"){k="on";t="\ud83d\udd14 Meldingen staan aan."}
-    else if(Notification.permission==="denied"){k="off";t="\ud83d\udd15 Meldingen geblokkeerd \u00b7 zet aan in browserinstellingen."}
-    else{k="ask";t="Bij Start vraagt je browser om meldingen."}
+    else if(Notification.permission==="denied"){k="off";t="\ud83d\udd15 Meldingen geblokkeerd. Tik op het slotje naast het adres \u203a Meldingen \u203a Toestaan en ververs de pagina."}
+    else{k="ask";t="Tik op Start en kies \u201cToestaan\u201d om meldingen te krijgen."}
     n.setAttribute("data-k",k);n.textContent=t;
   }
   nsync();
