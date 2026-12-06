@@ -556,8 +556,10 @@ function setTheme(t,save){
   var wm=document.querySelector("h1 .wordmark"),sb=document.querySelector(".sub"),sl=document.querySelector(".sub .l");
   function hdr(){
     var card=document.querySelector(".grid>.card"),on=mq.matches&&innerHeight>=560&&card;
-    if(!on){wm.style.width=wm.style.height=wm.style.maxWidth=sb.style.fontSize=sb.style.whiteSpace=sb.style.maxWidth="";return}
-    var w=card.offsetWidth;
+    var tp=document.querySelector(".top");
+    if(!on){tp.style.paddingInline=wm.style.width=wm.style.height=wm.style.maxWidth=sb.style.fontSize=sb.style.whiteSpace=sb.style.maxWidth="";return}
+    var pd=parseFloat(getComputedStyle(card).paddingLeft)||0;tp.style.paddingInline=pd+"px";
+    var w=card.offsetWidth-2*pd;
     wm.style.width=w+"px";wm.style.height="auto";wm.style.maxWidth="none";
     sb.style.whiteSpace="nowrap";sb.style.maxWidth="none";sb.style.fontSize="20px";
     var tw=sl.getBoundingClientRect().width;if(tw>0)sb.style.fontSize=Math.max(12,Math.min(24,20*w/tw*.995)).toFixed(2)+"px";
