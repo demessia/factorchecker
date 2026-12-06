@@ -331,11 +331,12 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .mtm-box{display:flex;align-items:center;justify-content:space-between;gap:4px;height:46px;margin-top:0;box-sizing:border-box;padding:0 4px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;transition:border-color .2s,background .2s}
   .mtm[data-s="run"] .mtm-box{border-color:var(--accent)}
   .mtm[data-s="done"] .mtm-box{border-color:var(--bad)}
-  .mtm-in{display:flex;align-items:baseline;justify-content:space-between;gap:4px;min-width:0;flex:1;padding-right:4px}
+  .mtm-in{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;flex:1;padding-right:4px}
   .mtm-in input{all:unset;box-sizing:border-box;width:2.2ch;min-width:0;font:600 1.15rem var(--mono);color:var(--fg);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
   .mtm-in input::-webkit-outer-spin-button,.mtm-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .mtm-in input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
-  .mtm-in i{font:400 .8rem var(--display);color:var(--muted);font-style:normal}
+  .mtm-in i{font:400 .85rem/1 var(--display);color:var(--muted);font-style:normal}
+  .mtm[data-s="idle"] #mtm-go{width:48px}
   .mtm-c{display:none;font:700 1.15rem var(--mono);font-variant-numeric:tabular-nums;color:var(--fg);letter-spacing:-.02em;flex:1}
   .mtm:not([data-s="idle"]) .mtm-in{display:none}
   .mtm:not([data-s="idle"]) .mtm-c{display:block}
