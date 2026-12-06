@@ -626,7 +626,7 @@ function setTheme(t,save){
 })();
 build();
 (function(){
-  function bound(){var d=new Date(),b=new Date(d);b.setHours(10,0,0,0);b.setDate(b.getDate()-(d.getDay()+6)%7);if(b>d)b.setDate(b.getDate()-7);return b.getTime()}
+  function bound(){var d=new Date(),b=new Date(d);b.setHours(8,0,0,0);b.setDate(b.getDate()-(d.getDay()+6)%7);if(b>d)b.setDate(b.getDate()-7);return b.getTime()}
   var KEYS=["fr","fr-sales-last","fr-timer","fr-tmin"];
   function check(live){
     var b=bound(),w=null;try{w=+localStorage.getItem("fr-week")||0}catch(e){return}
