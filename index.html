@@ -301,7 +301,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 }
 .measure .wrap{min-height:0!important}
 .fu{position:relative}
-.fu>label{position:absolute;top:0;bottom:0;right:44px;margin:0!important;display:flex;align-items:center;pointer-events:none;font-size:.85rem}
+.fu>label:last-child{position:absolute;top:0;bottom:0;right:44px;margin:0!important;display:flex;align-items:center;pointer-events:none;font-size:.85rem}
 .fu>.num>input{padding-right:84px}
 .mtm,.sh,.sum,.need{display:none}
 .need div[hidden]{display:none}
@@ -315,7 +315,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
   .srow label{white-space:nowrap}
   .lg{display:none}.sh{display:inline}
-  .fu>label{right:60px}
+  .fu>label:last-child{right:60px}
   .fu>.num>input{padding-right:100px}
   .sp{width:52px}
   .num,.mtm-in{touch-action:none}
@@ -389,8 +389,8 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         </div>
         <div class="srow">
           <div>
-            <label for="sales">Totale sales<span class="lg"> (€ per maand, opgeteld)</span><span class="sh"> (€)</span></label>
-            <input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,00">
+            <label for="sales">Totale sales<span class="lg"> (per maand, opgeteld)</span></label>
+            <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,00"><label for="sales" aria-hidden="true">€</label></div>
           </div>
           <div class="mtm" id="mtm" data-s="idle" data-l="ok">
             <label for="mtmin">Extra beltijd (timer)</label>
