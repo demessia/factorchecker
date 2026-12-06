@@ -616,10 +616,10 @@ function setTheme(t,save){
       if(String(v)===String(pnum(inp.value)))return;inp.value=dec?fmt2(v):v;inp.dispatchEvent(new Event("input",{bubbles:true}));try{if(navigator.vibrate)navigator.vibrate(4)}catch(e){}}
     function roll(px){ry=px;rot=-px/14*STEP;draw()}
     rl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;y0=e.clientY;last=0;on=false;id=e.pointerId;base=ry;try{rl.setPointerCapture(id)}catch(x){}});
-    rl.addEventListener("pointermove",function(e){if(y0===null||e.pointerId!==id)return;var dy=y0-e.clientY;if(!on){if(Math.abs(dy)<8)return;on=true;inp.blur()}
+    rl.addEventListener("pointermove",function(e){if(y0===null||e.pointerId!==id)return;var dy=e.clientY-y0;if(!on){if(Math.abs(dy)<8)return;on=true;inp.blur()}
       roll(base-dy);var n=Math.trunc(dy/14),d=n-last;if(d){last=n;go(d)}});
     ["pointerup","pointercancel"].forEach(function(ev){rl.addEventListener(ev,function(e){
-      if(ev==="pointerup"&&y0!==null&&!on){var r=rl.getBoundingClientRect(),up=e.clientY<r.top+r.height/2;go(up?1:-1);roll(ry+(up?-14:14))}
+      if(ev==="pointerup"&&y0!==null&&!on){var r=rl.getBoundingClientRect(),up=e.clientY<r.top+r.height/2;go(up?-1:1);roll(ry+(up?14:-14))}
       y0=null;on=false})});
   }
   wheel($("uu"),1,false);wheel($("mm"),1,false);wheel($("sales"),.5,true);
