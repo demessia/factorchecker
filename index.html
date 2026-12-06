@@ -315,8 +315,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
   .srow label{white-space:nowrap}
   .lg{display:none}.sh{display:inline}
-  .fu>label:last-child{right:12px}
-  .field.fu>label:last-child{right:58px}
+  .fu>label:last-child{right:58px}
   .num .sp{display:none}
   .rl{display:block;position:absolute;top:7px;right:7px;bottom:7px;width:40px;border-radius:7px;overflow:hidden;touch-action:none;cursor:ns-resize;-webkit-user-select:none;user-select:none;
     background:linear-gradient(to bottom,rgba(0,0,0,.26) 0,rgba(0,0,0,.06) 22%,rgba(255,255,255,.18) 45%,rgba(255,255,255,.18) 55%,rgba(0,0,0,.06) 78%,rgba(0,0,0,.26) 100%),var(--card);
@@ -602,7 +601,7 @@ function setTheme(t,save){
   });
 })();
 (function(){
-  function wheel(inp){
+  function wheel(inp,st,dec){
     var host=inp.closest(".num"),rl=document.createElement("div"),y0=null,last=0,on=false,id=null,ry=0,base=0;
     rl.className="rl";rl.setAttribute("role","spinbutton");rl.setAttribute("aria-label",(document.querySelector('label[for="'+inp.id+'"]')||{}).textContent||inp.id);
     rl.innerHTML='<svg viewBox="0 0 40 32" preserveAspectRatio="none" aria-hidden="true"><g></g></svg>';
@@ -611,9 +610,9 @@ function setTheme(t,save){
       h+='<line x1="7" x2="33" y1="'+y.toFixed(2)+'" y2="'+y.toFixed(2)+'" stroke="currentColor" stroke-width="'+(.8+1.1*c).toFixed(2)+'" stroke-linecap="round" opacity="'+(.12+.7*c*c).toFixed(2)+'"/>'}
       g.innerHTML=h}
     draw();
-    function go(d){var v=pnum(inp.value);if(!isFinite(v))v=0;v=Math.round(v+d);
+    function go(d){var v=pnum(inp.value);if(!isFinite(v))v=0;v=Math.round((v+d*st)*100)/100;
       var a=inp.getAttribute("min"),b=inp.getAttribute("max");v=Math.min(b!==null&&b!==""?+b:Infinity,Math.max(a!==null&&a!==""?+a:-Infinity,v));
-      if(String(v)===String(pnum(inp.value)))return;inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));try{if(navigator.vibrate)navigator.vibrate(4)}catch(e){}}
+      if(String(v)===String(pnum(inp.value)))return;inp.value=dec?fmt2(v):v;inp.dispatchEvent(new Event("input",{bubbles:true}));try{if(navigator.vibrate)navigator.vibrate(4)}catch(e){}}
     function roll(px){ry=px;rot=-px/14*STEP;draw()}
     rl.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse")return;y0=e.clientY;last=0;on=false;id=e.pointerId;base=ry;try{rl.setPointerCapture(id)}catch(x){}});
     rl.addEventListener("pointermove",function(e){if(y0===null||e.pointerId!==id)return;var dy=y0-e.clientY;if(!on){if(Math.abs(dy)<8)return;on=true;inp.blur()}
@@ -622,7 +621,7 @@ function setTheme(t,save){
       if(ev==="pointerup"&&y0!==null&&!on){var r=rl.getBoundingClientRect(),up=e.clientY<r.top+r.height/2;go(up?1:-1);roll(ry+(up?-14:14))}
       y0=null;on=false})});
   }
-  wheel($("uu"));wheel($("mm"));
+  wheel($("uu"),1,false);wheel($("mm"),1,false);wheel($("sales"),.5,true);
 })();
 build();
 try{var sv=JSON.parse(localStorage.getItem("fr")||"null");if(sv)for(var k in sv){if($(k))$(k).value=(k==="sales"||k==="xsale")?(isFinite(pnum(sv[k]))?fmt2(pnum(sv[k])):"0,00"):sv[k]}}catch(e){}
