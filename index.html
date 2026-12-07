@@ -548,7 +548,7 @@ function render(){
   var left=thr>0&&s>0?(s/thr-hrs)*60:null;
   pill.className="pill";
   if(left!==null){if(left<1)pill.className="pill bad";else if(left<10)pill.className="pill warn";}
-  var rows=document.querySelectorAll("#tbody tr[data-i]");rows.forEach(function(r){var on=+r.getAttribute("data-i")===c.i;r.className=on?"on":"";var td=r.firstChild,y=td.querySelector(".you");if(on&&!y)td.insertAdjacentHTML("beforeend",'<span class="you">jij</span>');if(!on&&y)y.remove()});
+  var rows=document.querySelectorAll("#tbody tr[data-i]");rows.forEach(function(r){var on=+r.getAttribute("data-i")===c.i;r.className=on?"on":"";var td=r.firstChild,y=td.querySelector(".you");if(on&&!y)td.insertAdjacentHTML("beforeend",'<span class="you">huidige factor</span>');if(!on&&y)y.remove()});
   var w=calc(hrs+val("xmin")/60,s+val("xsale"));
   $("w-f").textContent=num.format(w.f);
   $("w-r").textContent=eur.format(w.r);
