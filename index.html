@@ -103,6 +103,7 @@ tr.grp.bon th::before{content:'€';position:absolute;left:10px;top:50%;transfor
 tbody tr.grp.bon th{border-top:12px solid var(--card)}
 tr.on td{background:var(--accent-soft);color:var(--accent);font-weight:600}
 tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.nxt{font:600 .7rem var(--display);letter-spacing:.02em;margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--warn-soft);color:var(--warn);vertical-align:1px;white-space:nowrap}
 .you{font:600 .7rem var(--display);text-transform:uppercase;letter-spacing:.06em;margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--accent);color:var(--card);vertical-align:1px}
 .fold summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--accent);color:var(--card);border-radius:10px;padding:14px 18px}
 .fold summary:hover{filter:brightness(1.1)}
@@ -530,6 +531,9 @@ function renderLive(hrs,s2){
     }
     nr("n-h","Factor "+num.format(thr)+" houden",thr,function(m){return m>0?"bad":""});
     var nx=TIERS[c.i+1];nr("n-n",nx?"Factor "+num.format(nx[0])+" halen":"",nx?nx[0]:0,function(){return "up"});
+    document.querySelectorAll("#tbody .nxt").forEach(function(x){x.remove()});
+    if(nx&&proj>0&&nx[0]>0){var nr2=document.querySelector('#tbody tr[data-i="'+(c.i+1)+'"]');
+      if(nr2){var nd=Math.max(0,Math.ceil(nx[0]*proj*100-1e-9)/100-s2);nr2.firstChild.insertAdjacentHTML("beforeend",'<span class="nxt">'+(nd>0?"nog "+eur.format(nd).replace(/\s+/g,"")+" nodig":"gehaald")+'</span>')}}
   }
   if(window.fitPage&&matchMedia("(max-width:600px)").matches)fitPage();
   if(window.mtmSync)mtmSync();
