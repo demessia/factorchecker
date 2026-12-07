@@ -686,7 +686,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
 })();
 (function(){var b=$("wipe"),t;b.addEventListener("click",function(){
   if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Zeker? Klik nogmaals";clearTimeout(t);t=setTimeout(function(){b.classList.remove("sure");b.textContent="Wissen"},4000);return}
-  try{["fr","fr-name","fr-sales-last","fr-timer","fr-tmin","fr-work"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  try{["fr","fr-sales-last","fr-timer","fr-tmin","fr-work"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
   location.reload()})})();
 (function(){
   var go=$("tm-go"),rs=$("tm-stop"),ti=$("tmin"),clk=$("tm-clock"),fill=$("tm-fill"),box=$("timer");
