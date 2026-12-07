@@ -691,7 +691,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
 (function(){
   var go=$("tm-go"),rs=$("tm-stop"),ti=$("tmin"),clk=$("tm-clock"),fill=$("tm-fill"),box=$("timer");
   var endAt=0,iv=0,ac=null,T0=document.title;
-  window.setTitle=function(){document.title=(window.__tp||"")+(window.__stat?window.__stat+" \u00b7 ":"")+T0};
+  window.setTitle=function(){document.title=(window.__tw||"")+(window.__tp||"")+(window.__stat?window.__stat+" \u00b7 ":"")+T0};
   try{var sv=localStorage.getItem("fr-tmin");if(sv)ti.value=sv}catch(e){}
   function save(){try{localStorage.setItem("fr-timer",JSON.stringify({s:TM.state,total:TM.total,rem:TM.rem,endAt:endAt,off:TM.off}))}catch(e){}}
   window.tmSave=save;
@@ -792,7 +792,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   function el(){return W.start?Date.now()-W.start:0}
   function save(){if(window.__frReset)return;try{localStorage.setItem("fr-work",JSON.stringify(W))}catch(e){}}
   function clock(){var s=Math.floor(el()/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
-    c.textContent=W.start?h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x:""}
+    c.textContent=W.start?h+":"+(m<10?"0":"")+m+":"+(x<10?"0":"")+x:"";window.__tw=W.start?"\u23f1 "+c.textContent+" \u00b7 ":"";if(window.setTitle)setTitle()}
   function fields(){
     var m=Math.floor((W.base+el())/60000);
     if(document.activeElement!==$("uu"))$("uu").value=Math.floor(m/60);
