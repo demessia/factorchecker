@@ -536,6 +536,8 @@ function render(){
   $("excl").textContent=eur.format(c.excl);
   $("vat").textContent=eur.format(c.incl-c.excl);
   $("incl").textContent=eur.format(c.incl);
+  window.__stat=num.format(c.f)+" \u00b7 "+eur.format(c.r).replace(/\s+/g,"")+"/u \u00b7 "+eur.format(c.incl).replace(/\s+/g,"");
+  if(window.setTitle)setTitle();
   var pill=$("tierpill");pill.textContent="schaal "+TIERS[c.i][2];
   var thr=TIERS[c.i][0];
   var left=thr>0&&s>0?(s/thr-hrs)*60:null;
@@ -684,6 +686,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
 (function(){
   var go=$("tm-go"),rs=$("tm-stop"),ti=$("tmin"),clk=$("tm-clock"),fill=$("tm-fill"),box=$("timer");
   var endAt=0,iv=0,ac=null,T0=document.title;
+  window.setTitle=function(){document.title=(window.__tp||"")+(window.__stat?window.__stat+" \u00b7 ":"")+T0};
   try{var sv=localStorage.getItem("fr-tmin");if(sv)ti.value=sv}catch(e){}
   function save(){try{localStorage.setItem("fr-timer",JSON.stringify({s:TM.state,total:TM.total,rem:TM.rem,endAt:endAt,off:TM.off}))}catch(e){}}
   window.tmSave=save;
@@ -708,7 +711,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     clk.textContent=t;
     fill.style.transform="scaleX("+(TM.total?TM.rem/TM.total:0).toFixed(4)+")";
     box.setAttribute("data-s",st);rs.textContent=st==="run"?"Stop":"Reset";rs.title=st==="run"?"Stop de timer":"Zet de timer terug";
-    document.title=(st==="run"||st==="pause")?(st==="run"&&TM.lvl==="bad"?"\ud83d\udd34 ":st==="run"&&TM.lvl==="warn"?"\ud83d\udfe0 ":"")+t+" \u00b7 "+T0:T0;
+    window.__tp=(st==="run"||st==="pause")?(st==="run"&&TM.lvl==="bad"?"\ud83d\udd34 ":st==="run"&&TM.lvl==="warn"?"\ud83d\udfe0 ":"")+t+" \u00b7 ":"";setTitle();
     if(f||sec!==TM.lastSec){TM.lastSec=sec;render()}
     msync();
     if(f)save();
