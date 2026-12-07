@@ -652,7 +652,7 @@ try{var sv=JSON.parse(localStorage.getItem("fr")||"null");if(sv)for(var k in sv)
 var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.querySelector(".who-hi"),inp=$("nm");
   try{NAME=localStorage.getItem("fr-name")||""}catch(e){}
   function show(){var has=!!NAME;ask.hidden=has;hi.hidden=!has;$("nm-out").textContent=NAME;if(window.fitPage)fitPage()}
-  f.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim().replace(/\s+/g," ").slice(0,30);if(!v){inp.focus();return}
+  f.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim().replace(/\s+/g," ").slice(0,30);if(!v){NAME="";try{localStorage.removeItem("fr-name")}catch(e){}inp.value="";show();inp.focus();return}
     NAME=v.charAt(0).toUpperCase()+v.slice(1);try{localStorage.setItem("fr-name",NAME)}catch(e){}show()});
   $("nm-edit").addEventListener("click",function(){inp.value=NAME;ask.hidden=false;hi.hidden=true;inp.focus();inp.select()});
   show()})();
