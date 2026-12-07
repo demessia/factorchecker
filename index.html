@@ -821,7 +821,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   function go(){
     if(cdIv){cdStop();return}
     if(W.start){W.base+=el();W.start=0;clearInterval(iv);clearInterval(sv);iv=sv=0;fields();save();paint();return}
-    cd=Date.now()+5000;cdTick();cdIv=setInterval(cdTick,250);
+    cd=Date.now()+10000;cdTick();cdIv=setInterval(cdTick,250);
   }
   b.addEventListener("click",go);
   ["uu","mm"].forEach(function(id){$(id).addEventListener("input",function(){W.base=tot()-Math.floor(el()/60000)*60000;save()})});
