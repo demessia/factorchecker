@@ -209,7 +209,8 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .tile.hl strong.pos{color:var(--accent)}
 .tile.hl strong.neg{color:var(--bad,#b3261e)}
 @media (min-width:1000px) and (min-height:560px){.wat .tiles{margin-top:auto;gap:clamp(8px,1.4vh,14px)}}
-.no10 .mtm,.timer.no10{display:none!important}
+.no10 .mtm,.timer.no10,.wat.no10{display:none!important}
+@media (min-width:1000px){.grid.no10{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 .timer{margin-top:12px;display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:border-color .2s;min-width:0}
 .timer[data-s="run"]{border-color:var(--accent)}
 .timer[data-s="done"]{border-color:var(--bad)}
@@ -557,7 +558,7 @@ function render(){
   $("w-i").textContent=eur.format(w.incl);
   var d=w.incl-c.incl,dEl=$("w-d");dEl.textContent=(d>=0?"+":"-")+eur.format(Math.abs(d));dEl.className="delta "+(d>=0?"pos":"neg");
   var ok10=hrs>=10-1e-9||TM.state!=="idle",tmr=$("timer"),sr=document.querySelector(".srow");
-  if(sr.classList.contains("no10")===ok10){sr.classList.toggle("no10",!ok10);tmr.classList.toggle("no10",!ok10);if(window.fitPage)fitPage()}
+  if(sr.classList.contains("no10")===ok10){sr.classList.toggle("no10",!ok10);tmr.classList.toggle("no10",!ok10);document.querySelector(".wat").classList.toggle("no10",!ok10);document.querySelector(".grid").classList.toggle("no10",!ok10);if(window.fitPage)fitPage()}
   renderLive(hrs,s+val("xsale"));
   if(!window.__frReset)try{localStorage.setItem("fr",JSON.stringify({uu:$("uu").value,mm:$("mm").value,sales:$("sales").value,xmin:$("xmin").value,xsale:$("xsale").value}))}catch(e){}
 }
