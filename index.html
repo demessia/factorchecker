@@ -531,7 +531,7 @@ function renderLive(hrs,s2){
     function nr(id,lab,thr,cls){
       var d=$(id),ok=thr>0&&proj>0;d.hidden=!ok;if(!ok)return;
       var need=Math.ceil(thr*proj*100-1e-9)/100,more=Math.max(0,need-s2);
-      d.children[0].textContent=lab;d.children[1].textContent="min. "+eur.format(need)+" \u00b7 nog "+eur.format(more);
+      d.children[0].textContent=lab;d.children[1].textContent="nog "+eur.format(more);
       d.className=cls(more);
     }
     nr("n-h","Factor "+num.format(thr)+" houden",thr,function(m){return m>0?"bad":""});
