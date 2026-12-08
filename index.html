@@ -386,6 +386,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 
 /* >=10 uur, desktop: bedragen onder Totale sales, werkknoppen onder elkaar, kolom 3 opgeruimd */
 @media (min-width:1000px){
+.grid:not(.no10) .srow.dsk:not(.no10)>div:first-child>.fu{grid-column:1/-1}
 .grid:not(.no10) .srow.dsk:not(.no10)>div:first-child>.chips{grid-column:1/-1;margin-top:8px;align-self:auto}
 .grid:not(.no10) .srow.dsk:not(.no10) .chips button{height:38px}
 .grid:not(.no10) .wkrow{flex-direction:column;gap:8px}
