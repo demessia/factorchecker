@@ -514,7 +514,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
           <div>
             <label for="sales">Totale sales<span class="lg"> (per week, opgeteld)</span></label>
             <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,00"><label for="sales" aria-hidden="true">€</label></div>
-            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="5.5">+ € 5,50</button><button type="button" data-a="8">+ € 8,-</button><button type="button" data-a="10">+ € 10,-</button></div>
+            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="5.5">+€5,50</button><button type="button" data-a="8">+€8</button><button type="button" data-a="10">+€10</button></div>
           </div>
           <div class="mtm" id="mtm" data-s="idle" data-l="ok">
             <label for="mtmin">Extra beltijd (timer)</label>
@@ -791,10 +791,11 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
       (function step(){t++;vy+=BIG?.22:.32;vx*=.985;x+=vx;y+=vy;rot+=vr;d.style.transform="translate("+x+"px,"+y+"px) rotate("+rot+"deg)";d.style.opacity=t>life*.7?Math.max(0,1-(t-life*.7)/(life*.3)):1;
         if(t<life&&y<innerHeight+30)requestAnimationFrame(step);else d.remove()})()})()}}
   function flash(){if(!ORG||matchMedia("(prefers-reduced-motion:reduce)").matches)return;var f=document.createElement("div");f.className="flash";f.style.background="radial-gradient(circle at "+ORG.x+"px "+ORG.y+"px,"+ORG.c+" 0,transparent 70%)";document.body.appendChild(f);setTimeout(function(){f.remove()},800)}
+  function amt(x){return "+ € "+(Number.isInteger(x)?x+",-":x.toFixed(2).replace(".",","))}
   function cheer(add,newV){var h=hours(),before=calc(h,newV-add),after=calc(h,newV),sub;
     var e=function(x){return eur.format(x).replace(/\s/g,"")};
     if(after.i>before.i)sub="Nieuwe schaal: "+e(after.r)+" per uur";
-    else sub="+"+e(add)+" · factor "+num.format(after.f)+(after.incl>before.incl?" · +"+e(after.incl-before.incl):"");
+    else sub=amt(add)+" · factor "+num.format(after.f)+(after.incl>before.incl?" · +"+e(after.incl-before.incl):"");
     var tt=T[Math.floor(Math.random()*T.length)];$("cheer-t").textContent=NAME?tt.replace(/!( \S+)?$/,", "+NAME+"!$1"):tt;$("cheer-s").textContent=sub;
     reveal()}
   function reveal(){box.classList.toggle("big",BIG);
@@ -804,7 +805,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   function close(){box.classList.remove("show");if(bg)bg.classList.remove("on");setTimeout(function(){if(!box.classList.contains("show")){box.hidden=true;box.classList.remove("big")}},500)}
   window.saleCheer=function(add,extra,btn){var e=function(x){return eur.format(x).replace(/\s/g,"")};BIG=true;
     if(btn){var r=btn.getBoundingClientRect();ORG={x:r.left+r.width/2,y:r.top+r.height/2,c:getComputedStyle(btn).color}}
-    if(extra){var tt=T[Math.floor(Math.random()*T.length)];$("cheer-t").textContent=NAME?tt.replace(/!( \S+)?$/,", "+NAME+"!$1"):tt;$("cheer-s").textContent="+"+e(add)+" extra sales";reveal();BIG=false;return}
+    if(extra){var tt=T[Math.floor(Math.random()*T.length)];$("cheer-t").textContent=NAME?tt.replace(/!( \S+)?$/,", "+NAME+"!$1"):tt;$("cheer-s").textContent=amt(add)+" extra sales";reveal();BIG=false;return}
     var v=val("sales");cheer(add,v);BIG=false;store(v,Date.now())};
   box.addEventListener("click",close);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
