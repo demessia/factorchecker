@@ -394,12 +394,12 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .grid:not(.no10) .wkrow{flex-direction:column;gap:8px}
 .grid:not(.no10) .wkrow .wk{width:100%;flex:none}
 .wat>.row{gap:12px;align-items:stretch}
-.wat .field>label{margin-top:auto;line-height:1.25}
+.wat .field>label{margin-top:auto}
 .wat .timer{margin-top:14px;margin-bottom:14px;padding:12px}
-.wat .tm-top{gap:10px}.wat .tm-set{gap:6px}.wat .tm-set input{width:56px}
-.wat .tm-btns{gap:6px}.wat .tm-btns button{height:34px;padding:0 12px}
+.wat .tm-set{display:none}
+.wat .tm-top{display:block}
+.wat .tm-btns{gap:8px;width:100%}.wat .tm-btns button{flex:1 1 0;height:38px;padding:0 10px;min-width:0}
 .wat .tm-clock{font-size:clamp(1.9rem,5vh,2.6rem)}
-@media (max-width:1179px){.wat .tm-set span{display:none}.wat .tm-set input{width:46px}.wat .tm-btns button{padding:0 7px;min-width:30px}.wat .tm-btns{gap:4px}.wat .tm-top{gap:4px}}
 .wat .timer{grid-template-columns:minmax(0,1fr)}.wat .tm-st{display:none}
 @keyframes tmstripe{to{background-position:28px 0}}
 .wat .tm-bar{height:14px;border-radius:99px}
@@ -428,14 +428,27 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 @media (prefers-reduced-motion:reduce){.chips button,.wk,.tm-btns button{transition:none}.chips button:hover,.wk:hover,.tm-btns button:hover{transform:none}}
 /* wist je datjes (alleen ruime desktop) */
 .wist{display:none}
-@media (min-width:1000px) and (min-height:780px){
-.wist{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;width:100%;margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);border-left:4px solid var(--accent);cursor:pointer;transition:background-color .2s,transform .18s}
+@media (min-width:1000px) and (min-height:600px){
+.wist{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;width:100%;margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--accent-soft);border-left:4px solid var(--accent);cursor:pointer;transition:background-color .2s,transform .18s}
 .wist small{font:700 .68rem var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
-.wist span{font:500 .92rem/1.4 var(--display);color:var(--fg);transition:opacity .28s ease,transform .28s ease}
+.wist span{font:500 .86rem/1.35 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--fg);transition:opacity .28s ease,transform .28s ease}
 .wist.sw span{opacity:0;transform:translateY(4px)}
 .wist:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (hover:hover){.wist:hover{transform:translateY(-1px)}}
 }
+/* hover: aardbeving; klik: knal */
+@keyframes quake{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-2px,1px) rotate(-1.4deg)}20%{transform:translate(2px,-1px) rotate(1.2deg)}30%{transform:translate(-1px,-2px) rotate(-.8deg)}40%{transform:translate(2px,1px) rotate(1.4deg)}50%{transform:translate(-2px,-1px) rotate(-1deg)}60%{transform:translate(1px,2px) rotate(.8deg)}70%{transform:translate(-2px,1px) rotate(-1.2deg)}80%{transform:translate(2px,-2px) rotate(1deg)}90%{transform:translate(-1px,1px) rotate(-.6deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes boom{0%{transform:scale(1);filter:brightness(1)}30%{transform:scale(1.45);filter:brightness(1.4)}55%{transform:scale(1.7);opacity:0}78%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.shard{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:99;will-change:transform}
+.wat .chips{margin-top:8px}
+.wat>.row{margin-bottom:0!important}
+.grid .wat>.row:has(+.chips){margin-bottom:0!important}
+.wat .chips button{height:44px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.chips button:hover{animation:quake .38s linear infinite;transform:none}}
+@media (prefers-reduced-motion:no-preference){.chips button.boom{animation:boom .62s cubic-bezier(.2,.8,.3,1)!important;pointer-events:none}}
+.cheer{position:fixed;left:50%;bottom:22px;width:min(440px,calc(100vw - 24px));z-index:90;transform:translate(-50%,16px) scale(.96);box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
+.cheer.show{transform:translate(-50%,0) scale(1)}
+.cheer{transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.3,1)}
 </style>
 </head>
 <body>
@@ -759,6 +772,10 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     box.hidden=false;requestAnimationFrame(function(){box.classList.add("show");setTimeout(confetti,250)});
     clearTimeout(hide);hide=setTimeout(close,8000)}
   function close(){box.classList.remove("show");setTimeout(function(){if(!box.classList.contains("show"))box.hidden=true},500)}
+  window.saleCheer=function(add,extra){var e=function(x){return eur.format(x).replace(/\s/g,"")};
+    if(extra){var tt=T[Math.floor(Math.random()*T.length)];$("cheer-t").textContent=NAME?tt.replace(/!( \S+)?$/,", "+NAME+"!$1"):tt;$("cheer-s").textContent="+"+e(add)+" extra sales";
+      box.hidden=false;requestAnimationFrame(function(){box.classList.add("show");setTimeout(confetti,250)});clearTimeout(hide);hide=setTimeout(close,8000);return}
+    var v=val("sales");cheer(add,v);store(v,Date.now())};
   box.addEventListener("click",close);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
   function commit(){var r=load()||{v:0,at:0},v=val("sales"),now=Date.now();if(v===r.v)return;
@@ -917,7 +934,22 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   paint();
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&W.start){fields();clock()}});
 })();
-(function(){document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){var i=$("sales"),v=pnum(i.value);if(!isFinite(v))v=0;i.value=fmt2(Math.round((v+parseFloat(b.getAttribute("data-a")))*100)/100);i.dispatchEvent(new Event("input",{bubbles:true}))})})})();
+(function(){var rm=matchMedia("(prefers-reduced-motion:reduce)");
+  function burst(b){if(rm.matches)return;var r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,col=getComputedStyle(b).color;
+    for(var k=0;k<26;k++){(function(){var d=document.createElement("i");d.className="shard";d.style.cssText="left:"+cx+"px;top:"+cy+"px;background:"+(k%3?col:"#fff");document.body.appendChild(d);
+      var a=Math.random()*Math.PI*2,sp=3+Math.random()*7,vx=Math.cos(a)*sp,vy=Math.sin(a)*sp,x=0,y=0,rot=0,vr=(Math.random()-.5)*30,t=0;
+      (function st(){t++;vy+=.28;x+=vx;y+=vy;rot+=vr;d.style.transform="translate("+x+"px,"+y+"px) rotate("+rot+"deg) scale("+Math.max(0,1-t/46)+")";if(t<46)requestAnimationFrame(st);else d.remove()})()})()}}
+  document.querySelectorAll(".chips button").forEach(function(b){b.addEventListener("click",function(){
+    var a=parseFloat(b.getAttribute("data-a")),ex=!!b.closest(".wat"),i=$(ex?"xsale":"sales"),v=pnum(i.value);if(!isFinite(v))v=0;
+    i.value=fmt2(Math.round((v+a)*100)/100);i.dispatchEvent(new Event("input",{bubbles:true}));
+    b.classList.remove("boom");void b.offsetWidth;b.classList.add("boom");burst(b);setTimeout(function(){b.classList.remove("boom")},700);
+    if(window.saleCheer)window.saleCheer(a,ex)})});
+  // vanaf 10 uur (kolom 'Wat als ik nog doorbel' zichtbaar): bedragen onder Extra sales
+  var ch=document.querySelector(".chips"),sr=document.querySelector(".srow"),home=ch.parentNode,anchor=ch.nextSibling,wat=document.querySelector(".wat>.row");
+  function place(){var want=!sr.classList.contains("no10"),inW=ch.parentNode===wat.parentNode;
+    if(want&&!inW){wat.parentNode.insertBefore(ch,wat.nextSibling)}else if(!want&&inW){home.insertBefore(ch,anchor)}
+    if(window.fitChips)setTimeout(window.fitChips,0);if(window.fitPage)setTimeout(window.fitPage,0)}
+  new MutationObserver(place).observe(sr,{attributes:true,attributeFilter:["class"]});place()})();
 (function(){var w=$("xsale").parentNode;if(w&&w.classList.contains("num"))w.insertAdjacentHTML("beforeend",'<span class="eu2" aria-hidden="true">\u20ac</span>')})();
 (function(){var f=document.querySelector("details.fold,.fold"),sm=f&&f.querySelector("summary");if(!sm)return;var busy=0,rm=matchMedia("(prefers-reduced-motion:reduce)");
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
@@ -947,15 +979,23 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
 
 (function(){var b=$("wist"),t=$("wist-t");if(!b)return;
   var STAT=["Wist je dat Natuurmonumenten al sinds 22 april 1905 bestaat? Opgericht door Jac. P. Thijsse en Eli Heimans.",
-  "Wist je dat het eerste gebied dat Natuurmonumenten kocht het Naardermeer was, in 1905? Daarmee is het meer gered van een einde als vuilstortplaats.",
+  "Wist je dat Natuurmonumenten in 1905 het Naardermeer kocht? Dat was het eerste gebied.",
   "Wist je dat Natuurmonumenten in 2007 voor het eerst over de 100.000 hectare natuur kwam?",
-  "Wist je dat er tussen 1927 en 1936 elf provinciale landschappen zijn opgericht, vanuit het idee van Natuurmonumenten?",
+  "Wist je dat er tussen 1927 en 1936 elf provinciale landschappen zijn opgericht?",
+  "Wist je dat de canon van Natuurmonumenten 50 historische momenten telt, van 1905 tot Marker Wadden?",
+  "Wist je dat Natuurmonumenten gedragen wordt door ruim 700.000 leden?",
   "Wist je dat een glimlach hoorbaar is aan de telefoon? Lach even voordat je opneemt.",
   "Wist je dat staand bellen je stem vaak vollediger en zekerder laat klinken?",
-  "Wist je dat een kort slokje water tussen twee gesprekken je stem helpt?",
+  "Wist je dat een slokje water tussen twee gesprekken je stem helpt?",
   "Wist je dat een rustige pauze na een vraag de ander ruimte geeft om te antwoorden?",
   "Wist je dat een gesprek dat begint met een compliment vaak makkelijker loopt?",
-  "Wist je dat je naam noemen in het begin van een gesprek vertrouwen geeft?"];
+  "Wist je dat je naam noemen aan het begin van een gesprek vertrouwen geeft?",
+  "Wist je dat een vraag stellen meestal meer oplevert dan een verhaal afsteken?",
+  "Wist je dat een nee vaak alleen betekent: nu niet? Blijf vriendelijk, dan staat de deur open.",
+  "Wist je dat langzamer praten je zekerder en rustiger laat klinken?",
+  "Wist je dat een korte wandeling tussen twee blokken je concentratie weer oppept?",
+  "Wist je dat goed ademhalen voor je belt je stem rustiger maakt?",
+  "Wist je dat een klein succesje vieren je meteen weer energie geeft voor het volgende gesprek?"];
   function eur(n){return new Intl.NumberFormat("nl-NL",{style:"currency",currency:"EUR"}).format(n).replace(/\s+/g," ")}
   function mine(){var o=[],h=(+$("uu").value||0)+(+$("mm").value||0)/60,sv=pnum($("sales").value);if(!(h>0)||!(sv>0))return o;
     var c=calc(h,sv),nx=TIERS[c.i+1],n=document.querySelector("#tbody .nxt");
@@ -964,12 +1004,28 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     if(n&&nx)o.push("Wist je dat je "+n.textContent.replace(/^nog\s*/,"").replace(/\s*nodig$/,"")+" aan sales verwijderd bent van factor "+nx[0]+"?");
     return o}
   var last="";try{last=localStorage.getItem("fr-wist")||""}catch(e){}
-  function pick(){var m=mine(),all=STAT.concat(m,m,m),c=all.filter(function(x){return x!==last});if(!c.length)c=all;return c[Math.floor(Math.random()*c.length)]}
+  var seen=[];try{seen=JSON.parse(localStorage.getItem("fr-wseen")||"[]")}catch(e){}
+  function pick(){var m=mine(),pool=STAT.filter(function(x){return seen.indexOf(x)<0});if(!pool.length){seen=[];pool=STAT.slice()}
+    var all=pool.concat(m),c=all.filter(function(x){return x!==last});if(!c.length)c=all;var x=c[Math.floor(Math.random()*c.length)];
+    if(STAT.indexOf(x)>=0){seen.push(x);try{localStorage.setItem("fr-wseen",JSON.stringify(seen))}catch(e){}}return x}
   function show(f){var x=pick();last=x;try{localStorage.setItem("fr-wist",x)}catch(e){}
     if(f){t.textContent=x;return}b.classList.add("sw");setTimeout(function(){t.textContent=x;b.classList.remove("sw")},280)}
   b.addEventListener("click",function(){show(false)});show(true);
 })();
 
+/* 3 kolommen: rijen over de kolommen op elkaar afstemmen */
+(function(){var wrap=document.querySelector(".wrap"),grid=document.querySelector(".grid"),mq=matchMedia("(min-width:1000px) and (min-height:560px)");
+  function al(){var tm=document.getElementById("timer"),tl=document.querySelector(".wat .tiles"),kv=document.querySelector(".kv"),lab=document.querySelector(".srow>div:first-child>label");
+    if(!tm||!tl||!kv||!lab)return;tm.style.marginTop="";tl.style.height="";tl.style.gridTemplateRows="";tl.style.marginTop="";
+    if(!mq.matches||grid.classList.contains("no10")||!tm.offsetParent)return;
+    var z=parseFloat(wrap.style.zoom)||1,ck=document.querySelector(".wat .chips");
+    var dy=(lab.getBoundingClientRect().top-tm.getBoundingClientRect().top)/z;if(dy>0)tm.style.marginTop=(14+dy)+"px";
+    var tr=tm.getBoundingClientRect(),tt=tl.getBoundingClientRect(),kt=kv.getBoundingClientRect(),gap=(kt.top-tr.bottom)/z;
+    if(gap>=14){tl.style.gridTemplateRows="repeat(3,minmax(0,1fr))";
+      for(var k=0;k<3;k++){var r=tl.getBoundingClientRect(),d=(r.top-kv.getBoundingClientRect().top)/z;if(Math.abs(d)<.4)break;tl.style.height=(r.height/z+d)+"px"}}}
+  window.alignCols=al;var o=window.fitPage;if(o){window.fitPage=function(){o();al()}}
+  new MutationObserver(function(){setTimeout(al,0)}).observe(grid,{attributes:true,attributeFilter:["class"]});
+  addEventListener("resize",function(){setTimeout(al,100)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(al)})();
 render();
 fitPage();
 </script>
