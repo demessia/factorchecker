@@ -262,7 +262,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .tm-btns button{all:unset;cursor:pointer;box-sizing:border-box;min-width:36px;height:36px;padding:0 14px;border-radius:8px;background:var(--accent);color:var(--card);font:700 .88rem var(--display);display:grid;place-items:center;touch-action:manipulation}
 .tm-btns button.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line)}
 .timer[data-s="run"] #tm-go{opacity:.45;cursor:default}
-.tm-btns button:hover{filter:brightness(1.1)}
+.tm-btns button{white-space:nowrap}.tm-btns button:hover{filter:brightness(1.1)}
 .tm-btns button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .tm-bar{height:4px;border-radius:99px;background:var(--line);overflow:hidden}
 .tm-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transition:transform .25s linear}
@@ -397,6 +397,8 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wat .tm-top{gap:10px}.wat .tm-set{gap:6px}.wat .tm-set input{width:56px}
 .wat .tm-btns{gap:6px}.wat .tm-btns button{height:34px;padding:0 12px}
 .wat .tm-clock{font-size:clamp(1.9rem,5vh,2.6rem)}
+@media (max-width:1179px){.wat .tm-set span{display:none}.wat .tm-set input{width:46px}.wat .tm-btns button{padding:0 7px;min-width:30px}.wat .tm-btns{gap:4px}.wat .tm-top{gap:4px}}
+.wat .timer{grid-template-columns:minmax(0,1fr)}.wat .tm-st{display:none}
 .wat .tile small{white-space:nowrap}
 .wat .tile strong{font-size:clamp(1.1rem,2.6vh,1.5rem)}
 .wat .tile.wide{align-items:center}
@@ -809,7 +811,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   function reset(){clearInterval(iv);iv=0;TM.total=TM.rem=mins()*60000;TM.off=0;TM.peak=null;TM.state="idle";$("xmin").value=mins();paint(true)}
   var cdIv=0,cdEnd=0,cdN=0;
   function cdStop(){clearInterval(cdIv);cdIv=0;go.textContent="Start";rs.textContent=TM.state==="run"?"Stop":"Reset";window.__tp=(TM.state==="run"||TM.state==="pause")?clk.textContent+" \u00b7 ":"";setTitle();msync()}
-  function cdTick(){cdN=Math.ceil((cdEnd-Date.now()-1)/1000);if(cdN<=0){cdStop();start();return}go.textContent="Start in "+cdN+" s";rs.textContent="Annuleer";window.__tp="\u23f3 "+cdN+" \u00b7 ";setTitle();msync()}
+  function cdTick(){cdN=Math.ceil((cdEnd-Date.now()-1)/1000);if(cdN<=0){cdStop();start();return}go.textContent=cdN+" s";rs.textContent="Annuleer";window.__tp="\u23f3 "+cdN+" \u00b7 ";setTitle();msync()}
   go.addEventListener("click",function(){if(cdIv){cdStop();return}if(TM.state!=="run"){cdEnd=Date.now()+10000;cdIv=setInterval(cdTick,250);cdTick()}});
   rs.addEventListener("click",function(){if(cdIv){cdStop();return}if(TM.state==="run")pause();else reset()});
   ti.addEventListener("input",function(){
