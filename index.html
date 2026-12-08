@@ -871,13 +871,14 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
 (function(){var sr=document.querySelector(".srow"),mq=matchMedia("(min-width:601px)");function f(){sr.classList.toggle("dsk",mq.matches)}f();mq.addEventListener?mq.addEventListener("change",f):mq.addListener(f)})();
 (function(){function sync(){["sales","xsale"].forEach(function(id){var i=$(id),l=id==="sales"?document.querySelector('label[for="sales"][aria-hidden]'):document.querySelector(".eu2");if(i&&l&&i.offsetParent)l.style.fontSize=getComputedStyle(i).fontSize});}
   sync();addEventListener("resize",function(){setTimeout(sync,80)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sync);window.syncEuro=sync})();
-(function(){var cs=document.querySelectorAll(".chips button");if(!cs.length)return;
-  function fit(){var par=cs[0].parentNode;if(!par.offsetParent)return;var lo=8,hi=26,i;
-    function ok(px){for(i=0;i<cs.length;i++){cs[i].style.fontSize=px+"px";if(cs[i].scrollWidth>cs[i].clientWidth)return false}return true}
-    for(var k=0;k<7;k++){var mid=(lo+hi)/2;if(ok(mid))lo=mid;else hi=mid}
-    for(i=0;i<cs.length;i++)cs[i].style.fontSize=(Math.floor(lo*.86*10)/10)+"px"}
+(function(){var cs=[].slice.call(document.querySelectorAll(".chips button"));if(!cs.length)return;
+  function best(b,cap){var lo=8,hi=cap;b.style.fontSize=hi+"px";if(b.scrollWidth<=b.clientWidth)return hi;for(var k=0;k<7;k++){var m=(lo+hi)/2;b.style.fontSize=m+"px";if(b.scrollWidth>b.clientWidth)hi=m;else lo=m}return lo}
+  function fit(){if(!cs[0].parentNode.offsetParent)return;var cap=parseFloat(getComputedStyle($("sales")).fontSize)||18;
+    var fs=cs.map(function(b){return best(b,cap)}),mo=1e9;cs.forEach(function(b,i){if(b.getAttribute("data-a")!=="5.5")mo=Math.min(mo,fs[i]*.9)});
+    cs.forEach(function(b,i){b.style.fontSize=(Math.floor((b.getAttribute("data-a")==="5.5"?fs[i]*.74:mo)*10)/10)+"px"})}
   window.fitChips=fit;fit();addEventListener("resize",function(){setTimeout(fit,90)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   var o=window.fitPage;if(o){window.fitPage=function(){o();fit()}}})();
+
 render();
 fitPage();
 </script>
