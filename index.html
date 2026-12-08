@@ -875,7 +875,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   function fit(){var par=cs[0].parentNode;if(!par.offsetParent)return;var lo=8,hi=26,i;
     function ok(px){for(i=0;i<cs.length;i++){cs[i].style.fontSize=px+"px";if(cs[i].scrollWidth>cs[i].clientWidth)return false}return true}
     for(var k=0;k<7;k++){var mid=(lo+hi)/2;if(ok(mid))lo=mid;else hi=mid}
-    for(i=0;i<cs.length;i++)cs[i].style.fontSize=(Math.floor(lo*10)/10)+"px"}
+    for(i=0;i<cs.length;i++)cs[i].style.fontSize=(Math.floor(lo*.86*10)/10)+"px"}
   window.fitChips=fit;fit();addEventListener("resize",function(){setTimeout(fit,90)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   var o=window.fitPage;if(o){window.fitPage=function(){o();fit()}}})();
 render();
