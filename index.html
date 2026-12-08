@@ -539,7 +539,7 @@ function renderLive(hrs,s2){
     var nx=TIERS[c.i+1];nr("n-n",nx?"\u2191 Factor "+num.format(nx[0]):"",nx?nx[0]:0,function(){return "up"});
     document.querySelectorAll("#tbody .nxt").forEach(function(x){x.remove()});
     if(nx&&proj>0&&nx[0]>0){var nr2=document.querySelector('#tbody tr[data-i="'+(c.i+1)+'"]');
-      if(nr2){var nd=Math.max(0,Math.ceil(nx[0]*proj*100-1e-9)/100-s2);nr2.firstChild.insertAdjacentHTML("beforeend",'<span class="nxt">'+(nd>0?"nog "+eur.format(nd).replace(/\s+/g,"")+" nodig":"gehaald")+'</span>')}}
+      if(nr2){var nd=Math.max(0,Math.ceil(nx[0]*proj*100-1e-9)/100-s2);if(nd>0)nr2.firstChild.insertAdjacentHTML("beforeend",'<span class="nxt">nog '+eur.format(nd).replace(/\s+/g,"")+' nodig</span>')}}
   }
   if(window.fitPage)fitPage();
   if(window.mtmSync)mtmSync();
