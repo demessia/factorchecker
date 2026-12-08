@@ -437,14 +437,14 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 @media (hover:hover){.wist:hover{transform:translateY(-1px)}}
 }
 /* hover: aardbeving; klik: knal */
-@keyframes quake{0%{transform:translate(0,0) rotate(0)}10%{transform:translate(-2px,1px) rotate(-1.4deg)}20%{transform:translate(2px,-1px) rotate(1.2deg)}30%{transform:translate(-1px,-2px) rotate(-.8deg)}40%{transform:translate(2px,1px) rotate(1.4deg)}50%{transform:translate(-2px,-1px) rotate(-1deg)}60%{transform:translate(1px,2px) rotate(.8deg)}70%{transform:translate(-2px,1px) rotate(-1.2deg)}80%{transform:translate(2px,-2px) rotate(1deg)}90%{transform:translate(-1px,1px) rotate(-.6deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes quake{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-.8px,.4px) rotate(-.4deg)}40%{transform:translate(.8px,-.4px) rotate(.4deg)}60%{transform:translate(-.6px,-.4px) rotate(-.3deg)}80%{transform:translate(.6px,.4px) rotate(.3deg)}}
 @keyframes boom{0%{transform:scale(1);filter:brightness(1)}30%{transform:scale(1.45);filter:brightness(1.4)}55%{transform:scale(1.7);opacity:0}78%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .shard{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:99;will-change:transform}
 .wat .chips{margin-top:8px}
 .wat>.row{margin-bottom:0!important}
 .grid .wat>.row:has(+.chips){margin-bottom:0!important}
 .wat .chips button{height:44px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.chips button:hover{animation:quake .38s linear infinite;transform:none}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.chips button:hover{animation:quake .6s ease-in-out infinite;transform:none}}
 @media (prefers-reduced-motion:no-preference){.chips button.boom{animation:boom .62s cubic-bezier(.2,.8,.3,1)!important;pointer-events:none}}
 .cheer{position:fixed;left:50%;bottom:22px;width:min(440px,calc(100vw - 24px));z-index:90;transform:translate(-50%,16px) scale(.96);box-shadow:0 14px 34px -10px rgba(0,0,0,.45)}
 .cheer.show{transform:translate(-50%,0) scale(1)}
