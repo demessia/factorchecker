@@ -314,6 +314,15 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .fu>.num>input{padding-right:84px}
 .mtm,.sh,.sum,.need,.rl{display:none}
 .need div[hidden]{display:none}
+@media (min-width:601px){
+  .need{display:grid;gap:6px;margin:6px 0 12px;font-size:.88rem}
+  .need div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+  .need div[hidden]{display:none}
+  .need span{color:var(--muted)}
+  .need b{font:700 .95rem var(--mono);font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap}
+  .need .bad{background:var(--bad-soft);border-color:transparent}.need .bad span,.need .bad b{color:var(--bad)}
+  .need .up{background:var(--accent-soft);border-color:transparent}.need .up span,.need .up b{color:var(--accent)}
+}
 .nstat[hidden]{display:none!important}
 .nstat{margin:-6px 0 0;font-size:.78rem;color:var(--muted);line-height:1.3}
 .nstat[data-k="on"]{color:var(--accent)}
@@ -537,7 +546,7 @@ function renderLive(hrs,s2){
     if(nx&&proj>0&&nx[0]>0){var nr2=document.querySelector('#tbody tr[data-i="'+(c.i+1)+'"]');
       if(nr2){var nd=Math.max(0,Math.ceil(nx[0]*proj*100-1e-9)/100-s2);nr2.firstChild.insertAdjacentHTML("beforeend",'<span class="nxt">'+(nd>0?"nog "+eur.format(nd).replace(/\s+/g,"")+" nodig":"gehaald")+'</span>')}}
   }
-  if(window.fitPage&&matchMedia("(max-width:600px)").matches)fitPage();
+  if(window.fitPage)fitPage();
   if(window.mtmSync)mtmSync();
 }
 function render(){
