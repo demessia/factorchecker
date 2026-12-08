@@ -513,7 +513,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
         <div class="srow">
           <div>
             <label for="sales">Totale sales<span class="lg"> (per week, opgeteld)</span></label>
-            <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,00"><label for="sales" aria-hidden="true">€</label></div>
+            <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
             <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="5.5">+€5,50</button><button type="button" data-a="8">+€8</button><button type="button" data-a="10">+€10</button></div>
           </div>
           <div class="mtm" id="mtm" data-s="idle" data-l="ok">
@@ -559,7 +559,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       <h2 id="h-wat">Wat als ik nog doorbel?</h2>
       <div class="row">
         <div class="field" style="flex-basis:120px"><label for="xmin">Extra minuten</label><input id="xmin" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
-        <div class="field" style="flex-basis:120px"><label for="xsale">Extra sales</label><input id="xsale" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,00"></div>
+        <div class="field" style="flex-basis:120px"><label for="xsale">Extra sales</label><input id="xsale" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"></div>
       </div>
       <div class="timer" id="timer" data-s="idle">
         <div class="tm-top">
@@ -600,7 +600,7 @@ var num=new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDi
 function tierOf(f){var i=0;for(var k=0;k<TIERS.length;k++){if(f+EPS>=TIERS[k][0])i=k}return i}
 function bonusFor(f,h){var b=Math.floor(h/10+EPS);if(f+EPS<6||b<1)return 0;return f+EPS>=9?100*b:100+75*(b-1)}
 function calc(h,s){var f=h>0?s/h:0,i=tierOf(f),r=TIERS[i][1],bo=bonusFor(f,h),ex=h*r+bo;return{f:f,i:i,r:r,base:h*r,bonus:bo,excl:ex,incl:ex*1.21}}
-function fmt2(v){return v.toFixed(2).replace(".",",")}
+function fmt2(v){var t=v.toFixed(2);return t.slice(-3)===".00"?t.slice(0,-3)+",-":t.replace(".",",")}
 function pnum(v){var x=parseFloat(String(v).trim().replace(",","."));return isFinite(x)?x:NaN}
 function val(id){var v=pnum($(id).value);return isFinite(v)&&v>0?v:0}
 function rng(i){var a=TIERS[i][0],n=TIERS[i+1];return n?num.format(a)+" – "+num.format(n[0]-0.01):num.format(a)+" en hoger"}
@@ -765,9 +765,9 @@ build();
   setInterval(function(){check(true)},20000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)check(true)});
 })();
-try{var sv=JSON.parse(localStorage.getItem("fr")||"null");if(sv)for(var k in sv){if($(k))$(k).value=(k==="sales"||k==="xsale")?(isFinite(pnum(sv[k]))?fmt2(pnum(sv[k])):"0,00"):sv[k]}}catch(e){}
-["sales","xsale"].forEach(function(id){var el=$(id);el.addEventListener("input",function(){var v=this.value,c=v.replace(/[^0-9.,]/g,"");if(c!==v)this.value=c});
-  el.addEventListener("change",function(){var v=pnum(this.value);this.value=isFinite(v)&&v>0?fmt2(v):"0,00"})});
+try{var sv=JSON.parse(localStorage.getItem("fr")||"null");if(sv)for(var k in sv){if($(k))$(k).value=(k==="sales"||k==="xsale")?(isFinite(pnum(sv[k]))?fmt2(pnum(sv[k])):"0,-"):sv[k]}}catch(e){}
+["sales","xsale"].forEach(function(id){var el=$(id);el.addEventListener("input",function(){var v=this.value,c=v.replace(/[^0-9.,]/g,"");if(/[,.]-$/.test(v))c+="-";if(c!==v)this.value=c});
+  el.addEventListener("change",function(){var v=pnum(this.value);this.value=isFinite(v)&&v>0?fmt2(v):"0,-"})});
 ["uu","mm","sales","xmin","xsale"].forEach(function(id){$(id).addEventListener("input",function(){if(id==="uu"||id==="mm"){TM.off=TM.total-TM.rem;if(window.tmSave)tmSave()}TM.peak=null;render();if(id==="xmin"&&window.tmSetMin)tmSetMin(pnum($("xmin").value))})});
 var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.querySelector(".who-hi"),inp=$("nm");
   try{NAME=localStorage.getItem("fr-name")||""}catch(e){}
