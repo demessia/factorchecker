@@ -383,6 +383,23 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .mtm[data-s="idle"] .rs,.mtm[data-s="run"] .rs{display:none}
 }
 @media (max-width:600px) and (prefers-reduced-motion:no-preference){.mtm[data-l="warn"] .mtm-box{animation:tmwarn 1s ease-in-out 3}.mtm[data-l="bad"] .mtm-box,.mtm[data-s="done"] .mtm-box{animation:tmflash .8s ease-in-out 6}}
+
+/* >=10 uur, desktop: bedragen onder Totale sales, werkknoppen onder elkaar, kolom 3 opgeruimd */
+@media (min-width:1000px){
+.grid:not(.no10) .srow.dsk:not(.no10)>div:first-child>.chips{grid-column:1/-1;margin-top:8px;align-self:auto}
+.grid:not(.no10) .srow.dsk:not(.no10) .chips button{height:38px}
+.grid:not(.no10) .wkrow{flex-direction:column;gap:8px}
+.grid:not(.no10) .wkrow .wk{width:100%;flex:none}
+.wat>.row{gap:12px;align-items:stretch}
+.wat .field>label{margin-top:auto;line-height:1.25}
+.wat .timer{margin-top:14px;margin-bottom:14px;padding:12px}
+.wat .tm-top{gap:10px}.wat .tm-set{gap:6px}.wat .tm-set input{width:56px}
+.wat .tm-btns{gap:6px}.wat .tm-btns button{height:34px;padding:0 12px}
+.wat .tm-clock{font-size:clamp(1.9rem,5vh,2.6rem)}
+.wat .tile small{white-space:nowrap}
+.wat .tile strong{font-size:clamp(1.1rem,2.6vh,1.5rem)}
+.wat .tile.wide{align-items:center}
+}
 </style>
 </head>
 <body>
