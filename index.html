@@ -506,6 +506,10 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wk[data-s="run"]{background:color-mix(in srgb,#e8b53a 16%,var(--card));color:var(--warn)}
 .wk[data-s="run"] b{color:inherit}
 @media (hover:hover){.wk[data-s="run"]:hover{background:#d99a1c;color:#fff;box-shadow:0 8px 16px -8px #d99a1c;filter:none}}
+/* knoptekst: label en tijd op één baseline, zelfde grootte/kleur, gecentreerd */
+.wk{flex-wrap:wrap;align-content:center;align-items:baseline;line-height:1}
+.wk b{font-size:inherit;font-weight:700;opacity:1;line-height:1}
+.wk span,.wk b{text-box:trim-both cap alphabetic}
 </style>
 </head>
 <body>
