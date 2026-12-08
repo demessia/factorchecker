@@ -582,7 +582,6 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
       </div>
       <div class="money"><span>Vergoeding incl. 21% btw</span><b id="incl">€0,00</b></div>
       <p class="live" id="live" hidden></p>
-      <p class="live sum" id="sum"></p>
       <div class="need" id="need"><div id="n-h" hidden><span></span><b></b></div><div id="n-n" hidden><span></span><b></b></div></div>
       <dl class="kv rows">
         <dt>Uurtarief</dt><dd id="rate"></dd>
@@ -667,10 +666,8 @@ function renderLive(hrs,s2){
   if(rk[lvl]>rk[TM.lvl]&&run){if(window.tmTone)tmTone(lvl==="bad"?2:1);if(window.tmNotify)tmNotify(lvl,full+" \u00b7 factor "+num.format(c.f)+" \u00b7 "+eur.format(c.incl))}
   TM.lvl=lvl;
   var lv=$("live"),el=liveEl();lv.hidden=!(el>0);if(el>0)lv.textContent="Beltijd incl. timer: "+hms(hrs)+(run&&lvl!=="ok"&&msg?" \u00b7 "+msg:"");
-  var sm=$("sum");
-  if(sm){
-    var x=val("xmin"),proj=hrs+x/60;
-    sm.textContent="Beltijd "+hms(hrs)+(x>0?" + "+x+" min extra = "+hms(proj):"");
+  {
+    var proj=hrs+($("timer").classList.contains("no10")?0:val("xmin")/60);
     function nr(id,lab,thr,cls){
       var d=$(id),ok=thr>0&&proj>0;d.hidden=!ok;if(!ok)return;
       var need=Math.ceil(thr*proj*100-1e-9)/100,more=Math.max(0,need-s2);
@@ -711,7 +708,7 @@ function render(){
   var d=w.incl-c.incl,dEl=$("w-d");dEl.textContent=(d>=0?"+":"-")+eur.format(Math.abs(d));dEl.className="delta "+(d>=0?"pos":"neg");
   var ok10=hrs>=10-1e-9||TM.state!=="idle",tmr=$("timer"),sr=document.querySelector(".srow");
   if(sr.classList.contains("no10")===ok10){sr.classList.toggle("no10",!ok10);tmr.classList.toggle("no10",!ok10);document.querySelector(".wat").classList.toggle("no10",!ok10);document.querySelector(".grid").classList.toggle("no10",!ok10);if(window.fitPage)fitPage()}
-  renderLive(hrs,s+val("xsale"));
+  renderLive(hrs,s+(ok10?val("xsale"):0));
   if(!window.__frReset)try{localStorage.setItem("fr",JSON.stringify({uu:$("uu").value,mm:$("mm").value,sales:$("sales").value,xmin:$("xmin").value,xsale:$("xsale").value}))}catch(e){}
 }
 function setTheme(t,save){
