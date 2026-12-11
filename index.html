@@ -327,6 +327,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .fold summary{padding:13px 16px}
 }
 .measure .wrap{min-height:0!important}
+.measure .fold .card{display:none}.measure .fold[open] summary{margin-bottom:0}
 .fu{position:relative}
 .fu>label:last-child{position:absolute;top:0;bottom:0;right:44px;width:34px;justify-content:center;margin:0!important;display:flex;align-items:center;pointer-events:none;font-size:.85rem}
 .fu>.num>input{padding-right:84px}
@@ -737,11 +738,11 @@ function setTheme(t,save){
   }
   function fit(){
     wrap.style.zoom="";hdr();if(!mq.matches&&!mm.matches)return;
-    var open=fold.open;if(open)fold.open=false;document.documentElement.classList.add("measure");
+    var sy=scrollY;document.documentElement.classList.add("measure");
     var cs=getComputedStyle(document.body),pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight);
     var r=wrap.getBoundingClientRect(),z=Math.min((innerHeight-pt-pb-2)/r.height,(innerWidth-pl-pr)/r.width);
-    document.documentElement.classList.remove("measure");if(open)fold.open=true;
-    z=Math.max(.7,Math.min(1,z));wrap.style.zoom=z.toFixed(3);
+    document.documentElement.classList.remove("measure");
+    z=Math.max(.7,Math.min(1,z));wrap.style.zoom=z.toFixed(3);if(fold.open&&Math.abs(scrollY-sy)>1)scrollTo({top:sy,behavior:"instant"});
   }
   var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,60)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
