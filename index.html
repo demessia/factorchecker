@@ -534,7 +534,8 @@ html.wp-on{overflow:hidden}
 .wp-row.now{background:var(--accent-soft);border-color:transparent}
 .wp-w{display:flex;flex-direction:column;gap:3px;min-width:0}.wp-w b{font-size:.95rem}.wp-m{color:var(--muted);font:500 .8rem var(--mono);font-variant-numeric:tabular-nums}
 .wp-r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.wp-r strong{font:700 1rem var(--mono);font-variant-numeric:tabular-nums}.wp-r small{color:var(--muted);font-size:.72rem}
-.wp-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
+.wp-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.wp-m{display:flex;flex-wrap:wrap;gap:2px 12px}.wp-m span{white-space:nowrap}.wp-fc{color:var(--accent);font-weight:700}.wp-m2{font-size:.76rem}.wp-paid{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}.wp-paid input{width:17px;height:17px;accent-color:var(--accent)}.wp-row.paid{opacity:.8}.wp-row.paid .wp-paid{color:var(--accent)}
+.wp-wait{color:var(--muted);font-size:.75rem;max-width:190px;text-align:right;line-height:1.3}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
 .wp-b,.wp-send{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:10px;background:var(--accent);color:var(--card);font:700 .85rem var(--display);white-space:nowrap;transition:filter .18s,transform .18s}
 .wp-b.ghost{background:var(--accent-soft);color:var(--accent)}
 .wp-b:hover,.wp-send:hover{filter:brightness(1.1);transform:translateY(-1px)}.wp-b:focus-visible,.wp-send:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
@@ -542,6 +543,7 @@ html.wp-on{overflow:hidden}
 .wp-back{all:unset;cursor:pointer;color:var(--accent);font-weight:700;font-size:.9rem}.wp-back:hover{text-decoration:underline}
 .wp-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.wp-f label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
 .wp-f input{box-sizing:border-box;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);padding:0 12px;font:600 1rem var(--mono);width:100%}.wp-f input:focus{outline:2px solid var(--accent);outline-offset:0}
+.wp-vf{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.9rem;font-weight:600;cursor:pointer}.wp-vf input{width:18px;height:18px;accent-color:var(--accent)}
 .wp-msg{margin:10px 0 0;min-height:1.2em;font-size:.9rem;color:var(--muted)}.wp-msg.bad{color:var(--bad);font-weight:600}
 .inv{background:#fff;color:#444;border:1px solid #C5D6D2;border-radius:6px;padding:14px 16px;font:400 .8rem/1.4 Helvetica,Arial,sans-serif}
 .inv-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}.inv-brand{color:#2F7A6E;font-size:1.3rem}.inv-meta{display:flex;flex-direction:column;align-items:flex-end;font-size:.72rem}.inv-t{color:#2F7A6E;font-size:1.6rem;line-height:1.1}
@@ -830,7 +832,7 @@ function setTheme(t,save){
 build();
 (function(){
   function bound(){var d=new Date(),b=new Date(d);b.setHours(8,0,0,0);b.setDate(b.getDate()-(d.getDay()+6)%7);if(b>d)b.setDate(b.getDate()-7);return b.getTime()}
-  var KEYS=["fr","fr-sales-last","fr-timer","fr-tmin","fr-work"];
+  var KEYS=["fr","fr-sales-last","fr-timer","fr-tmin","fr-work","fr-cnt"];
   function check(live){
     var b=bound(),w=null;try{w=+localStorage.getItem("fr-week")||0}catch(e){return}
     if(w>=b)return;
@@ -897,7 +899,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
 })();
 (function(){var b=$("wipe"),t;b.addEventListener("click",function(){
   if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Zeker? Klik nogmaals";clearTimeout(t);t=setTimeout(function(){b.classList.remove("sure");b.textContent="Wissen"},4000);return}
-  try{["fr","fr-sales-last","fr-timer","fr-tmin","fr-work"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  try{["fr","fr-sales-last","fr-timer","fr-tmin","fr-work","fr-cnt"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
   location.reload()})})();
 (function(){
   var go=$("tm-go"),rs=$("tm-stop"),ti=$("tmin"),clk=$("tm-clock"),fill=$("tm-fill"),box=$("timer");
@@ -1229,14 +1231,15 @@ function buildInvoicePdf(d){
 }
 function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bin,"binary").toString("base64")}
 
-/* Weken & factuur — alleen actief voor de eigenaar in de Claude-artifact (db + user + mcp). Zonder die rechten blijft de app zoals hij was. */
+/* Weken: voor iedereen zichtbaar (opslag op dit apparaat). Eigenaar in de Claude-artifact: opslag in eigen account + factuur maken/versturen. */
 (function(){
-  if(!window.claude||typeof claude.use!=="function")return;
-  var DB=null,MCP=null,SETT=null,WEEKS={},ready=false,loaded=false,view="list",pick=null,sending=false,ST={};
+  var CLOUD=false,DB=null,MCP=null,SETT=null,WEEKS={},ready=true,loaded=false,view="list",pick=null,sending=false,ST={};
   function pad(n){return("0"+n).slice(-2)}
   function wkey(){var d=new Date(),b=new Date(d);b.setHours(8,0,0,0);b.setDate(b.getDate()-(d.getDay()+6)%7);if(b>d)b.setDate(b.getDate()-7);return b.getFullYear()+"-"+pad(b.getMonth()+1)+"-"+pad(b.getDate())}
   function pk(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
   var dfs=new Intl.DateTimeFormat("nl-NL",{day:"numeric",month:"short"});
+  function availAt(k){var d=pk(k);d.setDate(d.getDate()+11);return d}
+  var dfl=new Intl.DateTimeFormat("nl-NL",{weekday:"long",day:"numeric",month:"long"});
   function range(k){var a=pk(k),b=new Date(a);b.setDate(b.getDate()+6);return dfs.format(a)+" – "+dfs.format(b)+" "+b.getFullYear()}
   var nf=new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2});
   function money(x){return"€ "+nf.format(x)}
@@ -1248,17 +1251,22 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
 
   /* ---------- opslaan van de lopende week ---------- */
   var lastJ="",tmr=0,busyW=false;
+  function cnt(){var c=null;try{c=JSON.parse(localStorage.getItem("fr-cnt")||"null")}catch(e){}return c&&isFinite(c.n)?c:{n:0,a:{}}}
+  var sc0=window.saleCheer;
+  if(typeof sc0==="function")window.saleCheer=function(add){try{if(!window.__frReset){var c=cnt(),k=String(add);c.n++;c.a[k]=(c.a[k]||0)+1;localStorage.setItem("fr-cnt",JSON.stringify(c));queue()}}catch(e){}return sc0.apply(this,arguments)};
   function snap(){
     var hrs=val("uu")+Math.min(val("mm"),59)/60+liveEl(),no=document.querySelector(".srow").classList.contains("no10"),s=val("sales")+(no?0:val("xsale")),c=calc(hrs,s);
-    return{start:wkey(),uren:Math.round(hrs*1000)/1000,sales:r2(s),factor:r2(c.f),tarief:c.r,bonus:c.bonus,excl:r2(c.excl),incl:r2(c.incl)}
+    var cn=cnt();return{start:wkey(),uren:Math.round(hrs*1000)/1000,verkopen:cn.n,soort:cn.a,sales:r2(s),factor:r2(c.f),tarief:c.r,bonus:c.bonus,excl:r2(c.excl),incl:r2(c.incl)}
   }
+  async function put(k,doc){WEEKS[k]=doc;if(CLOUD)await DB.doc("weeks/"+k).set(doc);else{try{localStorage.setItem("fr-weeks",JSON.stringify(WEEKS))}catch(e){}}}
+  try{WEEKS=JSON.parse(localStorage.getItem("fr-weeks")||"{}")||{}}catch(e){WEEKS={}}
   function queue(){if(!ready)return;clearTimeout(tmr);tmr=setTimeout(flush,2500)}
   async function flush(){
     if(!ready)return;if(busyW){queue();return}
     var s=snap();if(!(s.uren>0||s.sales>0))return;
     var j=JSON.stringify(s);if(j===lastJ)return;
     busyW=true;
-    try{var doc=Object.assign({},WEEKS[s.start]||{},s,{updated:Date.now()});await DB.doc("weeks/"+s.start).set(doc);WEEKS[s.start]=doc;lastJ=j}
+    try{var doc=Object.assign({},WEEKS[s.start]||{},s,{updated:Date.now()});await put(s.start,doc);lastJ=j}
     catch(e){}
     busyW=false;
     if(JSON.stringify(snap())!==lastJ)queue();
@@ -1276,28 +1284,34 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     P.addEventListener("click",function(e){if(e.target===P)close()});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!P.hidden)close()});
   }
-  function open(){if(!P)build();view="list";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
+  function open(){if(!P)build();$("wp-h").textContent=CLOUD?"Weken & factuur":"Mijn weken";view="list";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
   function close(){if(P){P.hidden=true;document.documentElement.classList.remove("wp-on")}var o=$("wp-open");if(o)o.focus()}
   function sortedKeys(){var k=Object.keys(WEEKS);if(k.indexOf(wkey())<0)k.push(wkey());return k.sort().reverse()}
   function paint(){
     if(!body)return;body.textContent="";
     if(view==="inv"){paintInv();return}
     var cur=wkey(),keys=sortedKeys(),list=el("div","wp-list");
-    if(!SETT)body.appendChild(el("p","wp-warn","Factuurgegevens ontbreken nog. Vraag Claude ze in te stellen."));
-    var last=SETT&&SETT.lastNmWeek?SETT.lastNmWeek:null;
-    body.appendChild(el("p","wp-sub","Elke week wordt automatisch bijgehouden. "+(last?"Laatste factuur: week "+last+".":"")));
+    if(CLOUD&&!SETT)body.appendChild(el("p","wp-warn","Factuurgegevens ontbreken nog. Vraag Claude ze in te stellen."));
+    var last=CLOUD&&SETT&&SETT.lastNmWeek?SETT.lastNmWeek:null;
+    body.appendChild(el("p","wp-sub","Elke week wordt automatisch bijgehouden"+(CLOUD?". ":" op dit apparaat. ")+(last?"Laatste factuur: week "+last+".":"")));
     keys.forEach(function(k){
       var w=k===cur?Object.assign({start:k,uren:0,sales:0,factor:0,incl:0},WEEKS[k]||{},snap()):WEEKS[k]||{start:k,uren:0,sales:0,factor:0,incl:0};
       var row=el("div","wp-row"+(k===cur?" now":"")),a=el("div","wp-w");
       a.appendChild(el("b",null,(k===cur?"Deze week · ":"")+range(k)));
-      var m=el("span","wp-m",hms(w.uren)+" uur · sales "+money(w.sales).replace(/,00$/,",-")+" · factor "+nf.format(w.factor));a.appendChild(m);
+      function chips(cl,arr){var c=el("div","wp-m "+cl);arr.forEach(function(t,j){var sp=el("span",null,t);if(t.indexOf("Factor")===0)sp.className="wp-fc";c.appendChild(sp)});return c}
+      a.appendChild(chips("",["Factor "+nf.format(w.factor),hms(w.uren)+" uur gewerkt","sales "+money(w.sales).replace(/,00$/,",-")+(w.verkopen>0?" ("+w.verkopen+(w.verkopen===1?" sale)":" sales)"):"")]));
+      if(w.uren>0||w.sales>0)a.appendChild(chips("wp-m2",["uurtarief "+money(w.tarief||0),"bonus "+money(w.bonus||0),"excl. btw "+money(w.excl||0)]));
       row.appendChild(a);
       var r=el("div","wp-r");r.appendChild(el("strong",null,money(w.incl)));r.appendChild(el("small",null,"incl. btw"));row.appendChild(r);
       var act=el("div","wp-a");
       if(w.invoice){act.appendChild(el("span","wp-ok","✓ week "+w.invoice.nmWeek+" verstuurd"))}
-      var b=btn(w.invoice?"Opnieuw":"Factuur maken","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});
-      if(!(w.uren>0||w.sales>0)&&!w.invoice)b.textContent="Factuur maken";
-      act.appendChild(b);row.appendChild(act);list.appendChild(row)});
+      if(k!==cur){var pl=el("label","wp-paid"),pc=el("input");pc.type="checkbox";pc.checked=!!w.paid;pl.appendChild(pc);pl.appendChild(document.createTextNode(" Betaald"));
+        pc.addEventListener("change",function(){var d0=Object.assign({},WEEKS[k]||w,{paid:pc.checked,paidAt:pc.checked?Date.now():null,updated:Date.now()});put(k,d0).then(function(){if(!sending)paint()},function(){pc.checked=!pc.checked});});
+        act.appendChild(pl);row.classList.toggle("paid",!!w.paid)}
+      if(!CLOUD){}
+      else if(new Date()<availAt(k)){act.appendChild(el("span","wp-wait","Factuur kan vanaf "+dfl.format(availAt(k))+" (bedrag wordt eerst geverifieerd)"))}
+      else{var b=btn(w.invoice?"Opnieuw":"Factuur maken","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});act.appendChild(b)}
+      row.appendChild(act);list.appendChild(row)});
     body.appendChild(list);
   }
   function nextWeek(){return(SETT&&+SETT.lastNmWeek>0?+SETT.lastNmWeek:0)+1}
@@ -1310,6 +1324,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     return{nummer:invNumber(now),datum:dmy(now),verval:dmy(vd),week:week,totaal:tot,excl:ex,btw:bt,fmt:moneyPdf,van:SETT.van,aan:SETT.aan,iban:SETT.iban,btwid:SETT.btwid,kvk:SETT.kvk}
   }
   function paintInv(){
+    if(new Date()<availAt(pick)){view="list";paint();return}
     var k=pick,w=k===wkey()?Object.assign({},WEEKS[k]||{},snap()):(WEEKS[k]||{});
     if(ST.week==null)ST.week=nextWeek();
     if(ST.amount==null)ST.amount=w.incl>0?fmt2(r2(w.incl)).replace(/,-$/,",00"):"";
@@ -1319,11 +1334,12 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var f=el("div","wp-f"),l1=el("label",null,"Weeknummer"),i1=el("input");i1.type="number";i1.min="1";i1.inputMode="numeric";i1.value=ST.week;
     var l2=el("label",null,"Bedrag incl. btw (€)"),i2=el("input");i2.type="text";i2.inputMode="decimal";i2.value=ST.amount;
     l1.appendChild(i1);l2.appendChild(i2);f.appendChild(l1);f.appendChild(l2);body.appendChild(f);
+    var vl=el("label","wp-vf"),vc=el("input");vc.type="checkbox";vc.checked=!!ST.ver;vl.appendChild(vc);vl.appendChild(document.createTextNode(" Ik heb dit bedrag geverifieerd"));body.appendChild(vl);
     var pv=el("div","wp-pv");body.appendChild(pv);
     var msg=el("p","wp-msg");msg.setAttribute("role","status");
     var send=btn("Versturen naar "+SETT.mailTo,"wp-send",doSend);
     function pvPaint(){
-      pv.textContent="";var d=data(),ok=d.totaal>0&&d.week>0;send.disabled=!ok||sending;
+      pv.textContent="";var d=data(),ok=d.totaal>0&&d.week>0&&ST.ver;send.disabled=!ok||sending;
       var inv=el("div","inv");
       var hd=el("div","inv-hd");hd.appendChild(el("b","inv-brand","Messian Tree"));
       var mt=el("div","inv-meta");mt.appendChild(el("strong","inv-t","FACTUUR"));["Factuurdatum: "+d.datum,"Factuurnummer: "+d.nummer,"Vervaldatum: "+d.verval].forEach(function(t){mt.appendChild(el("span",null,t))});hd.appendChild(mt);inv.appendChild(hd);
@@ -1334,25 +1350,26 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       inv.appendChild(el("p","inv-pay","Het totaalbedrag van "+money(d.totaal)+" ontvangen wij graag uiterlijk "+d.verval+" op IBAN "+d.iban+", onder vermelding van factuurnummer "+d.nummer+"."));
       pv.appendChild(inv);
     }
+    vc.addEventListener("change",function(){ST.ver=vc.checked;pvPaint()});
     i1.addEventListener("input",function(){ST.week=i1.value;pvPaint()});
     i2.addEventListener("input",function(){ST.amount=i2.value;pvPaint()});
     pvPaint();body.appendChild(msg);body.appendChild(send);
     function say(t,c){msg.textContent=t;msg.className="wp-msg "+(c||"")}
     async function doSend(){
-      if(sending)return;var d=data();if(!(d.totaal>0&&d.week>0))return;
-      sending=true;send.disabled=true;i1.disabled=i2.disabled=true;say("Versturen…");
+      if(sending)return;var d=data();if(!(d.totaal>0&&d.week>0&&ST.ver))return;
+      sending=true;send.disabled=true;i1.disabled=i2.disabled=vc.disabled=true;say("Versturen…");
       try{
         var b64=invBase64(buildInvoicePdf(d));
         await MCP.callTool("Gmail","send_message",{to:[SETT.mailTo],subject:"Factuur "+d.nummer,body:"Beste,\n\nBijgevoegd vindt u de factuur voor week "+d.week+".",includeSignature:true,attachments:[{content:b64,filename:"factuur_NM_week"+d.week+".pdf",mimeType:"application/pdf"}]});
       }catch(e){
-        sending=false;i1.disabled=i2.disabled=false;send.disabled=false;
+        sending=false;i1.disabled=i2.disabled=vc.disabled=false;send.disabled=false;
         var c=e&&e.code,m={needs_reauth:"Gmail moet opnieuw verbonden worden (Claude → Instellingen → Connectors).",server_not_connected:"Gmail is niet verbonden (Claude → Instellingen → Connectors).",approval_required:"Je moet het versturen eerst goedkeuren in Claude.",not_in_manifest:"Versturen is niet toegestaan voor deze pagina.",blocked_by_policy:"Versturen via Gmail is niet beschikbaar.",consent_required:"Je moet Gmail eerst toestaan voor deze pagina."};
         if(c==="server_unavailable"||c==="upstream_error"||c==="cancelled")say("Onzeker of de mail is verstuurd. Controleer eerst je map Verzonden in Gmail voordat je opnieuw verstuurt.","bad");
         else say(m[c]||"Versturen mislukt"+(e&&e.message?": "+e.message:"")+".","bad");
         return}
       try{
         var wk=WEEKS[k]||Object.assign({},snap(),{start:k}),rec={nr:d.nummer,nmWeek:d.week,bedrag:d.totaal,datum:d.datum,sentAt:Date.now()};
-        var doc=Object.assign({},wk,{invoice:rec,updated:Date.now()});WEEKS[k]=doc;await DB.doc("weeks/"+k).set(doc);
+        var doc=Object.assign({},wk,{invoice:rec,updated:Date.now()});await put(k,doc);
         SETT=Object.assign({},SETT,{lastNmWeek:Math.max(+SETT.lastNmWeek||0,d.week)});await DB.doc("settings/invoice").set(SETT);
       }catch(e){}
       sending=false;view="list";paint();var ok=el("p","wp-okmsg","✓ Factuur "+d.nummer+" (week "+d.week+", "+money(d.totaal)+") is verstuurd naar "+SETT.mailTo+".");body.insertBefore(ok,body.firstChild);
@@ -1367,10 +1384,11 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var m=Math.round(w.uren*60);$("uu").value=Math.floor(m/60);$("mm").value=m%60;$("sales").value=fmt2(w.sales);
     $("uu").dispatchEvent(new Event("input",{bubbles:true}));
   }
-  Promise.all([claude.use("db"),claude.use("user"),claude.use("mcp")]).then(async function(r){
+  var ob=$("wp-open");ob.hidden=false;document.querySelector(".top").classList.add("has-wk");ob.addEventListener("click",open);if(window.fitPage)fitPage();
+  if(window.claude&&typeof claude.use==="function")Promise.all([claude.use("db"),claude.use("user"),claude.use("mcp")]).then(async function(r){
     var db=r[0],user=r[1],mcp=r[2];if(!db||!user||!mcp)return;
     var own=false;try{own=await user.isOwner()}catch(e){}if(!own)return;
-    DB=db;MCP=mcp;
+    DB=db;MCP=mcp;CLOUD=true;ready=false;WEEKS={};lastJ="";
     try{var s=await db.doc("settings/invoice").get();if(s.exists)SETT=s.data()}catch(e){}
     var first=true;
     db.collection("weeks").onSnapshot(function(sn){
@@ -1381,7 +1399,6 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       else if(first){ready=false}
       if(P&&!P.hidden&&view==="list"&&!sending)paint();
     },function(){});
-    var b=$("wp-open");b.hidden=false;document.querySelector(".top").classList.add("has-wk");b.addEventListener("click",open);
     var pr=document.querySelector(".privacy");if(pr&&pr.firstChild&&pr.firstChild.nodeType===3){pr.firstChild.nodeValue="🔒 Je naam en cijfers blijven bij jou.";var lg=pr.querySelector(".long");if(lg)lg.textContent=" Je weken staan veilig in je eigen Claude-account."}
     if(window.fitPage)fitPage();
   }).catch(function(){});
