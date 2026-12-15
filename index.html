@@ -195,7 +195,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .grid{gap:clamp(14px,2vh,24px)}
   .grid>.card{display:flex;flex-direction:column;padding:clamp(18px,3.4vh,40px)}
   .grid>.card>h2{margin-bottom:clamp(12px,2.6vh,32px)}
-  .grid>.card>.stack{flex:1;display:flex;flex-direction:column;gap:clamp(14px,3.2vh,40px)}
+  .grid>.card>.stack{flex:1;display:flex;flex-direction:column;gap:clamp(8px,2.1vh,28px)}
   .grid>.card>.stack>.note{margin-top:auto!important}
   .hero{margin-bottom:clamp(0px,1vh,12px)}
   .big{font-size:clamp(2.8rem,9.5vh,6rem)}
@@ -514,6 +514,16 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wk span,.wk b{text-box:trim-both cap alphabetic}
 </style>
 <style>
+.scnt{display:flex;align-items:center;gap:12px;height:48px;padding:0 8px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.sc-l{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sc-bar{flex:1;display:flex;gap:4px;min-width:0}.sc-bar i{flex:1;height:10px;border-radius:3px;background:var(--line);transition:background-color .3s,transform .3s}
+.sc-bar i.on{background:var(--accent)}.sc-bar i.pop{animation:scpop .45s cubic-bezier(.22,1,.36,1)}.scnt[data-f="1"] .sc-bar i.on{background:#e8b53a}
+@keyframes scpop{0%{transform:scaleY(.4)}60%{transform:scaleY(1.7)}100%{transform:scaleY(1)}}
+.sc-c{display:flex;align-items:center;gap:2px}.sc-n{min-width:2.2ch;text-align:center;font:700 1.15rem var(--mono);font-variant-numeric:tabular-nums}
+.sc-b{all:unset;box-sizing:border-box;cursor:pointer;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;color:var(--muted);font:700 1.1rem var(--display);line-height:1;transition:background-color .18s,color .18s}
+.sc-b:hover{background:var(--accent-soft);color:var(--accent)}.sc-b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:600px){.scnt{height:40px;padding-left:12px}.sc-b{width:28px;height:28px}}
+@media (prefers-reduced-motion:reduce){.sc-bar i,.sc-b{transition:none}.sc-bar i.pop{animation:none}}
 .wkopen{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--accent);font:700 .85rem var(--display);white-space:nowrap;transition:background-color .18s,box-shadow .18s,transform .18s}
 .wkopen[hidden]{display:none}
 .wkopen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -612,6 +622,7 @@ html.wp-on{overflow:hidden}
             <div class="who-row"><input id="nm" name="given-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Wat is je naam? 😉" aria-label="Wat is je naam?"><button type="submit">Opslaan</button></div></div>
           <p class="who-hi" hidden>Hoi <b id="nm-out"></b> 👋 <button type="button" id="nm-edit">wijzig</button></p>
         </form>
+        <div class="scnt" id="scnt"><span class="sc-l">Sales</span><div class="sc-bar" id="sc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc-c"><button type="button" class="sc-b" id="sc-m" aria-label="Een sale minder">−</button><output class="sc-n" id="sc-n" aria-live="polite" title="Aantal sales deze week">0</output><button type="button" class="sc-b" id="sc-p" aria-label="Een sale erbij">+</button></div></div>
         <div class="cheer" id="cheer" role="status" aria-live="polite" hidden><div class="ic" aria-hidden="true">🎉</div><div class="tx"><b id="cheer-t"></b><span id="cheer-s"></span><span id="cheer-tot"></span></div><button type="button" class="x" id="cheer-x" aria-label="Sluiten"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
         <button type="button" class="wist" id="wist" aria-live="polite" title="Klik voor een volgende"><small>💡 Weetje</small><span id="wist-t"></span></button>
         <p class="note privacy" style="margin:0">🔒 Je naam en cijfers blijven op dit apparaat.<span class="long"> Er wordt niets naar ons verstuurd, alleen jij ziet ze.</span> <button type="button" id="wipe">Wissen</button></p>
@@ -1150,6 +1161,26 @@ render();
 fitPage();
 </script>
 <script>
+(function(){
+  var KEY="fr-cnt",bar=document.querySelectorAll("#sc-bar i"),out=$("sc-n"),box=$("scnt"),prev=-1;
+  function get(){var c=null;try{c=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}return c&&isFinite(c.n)?c:{n:0,a:{}}}
+  function paint(){var n=get().n;out.textContent=n;box.setAttribute("data-f",n>=10?"1":"0");
+    bar.forEach(function(b,i){b.classList.toggle("on",i<n);b.classList.remove("pop")});
+    if(prev>=0&&n>prev&&n<=10){var b=bar[n-1];void b.offsetWidth;b.classList.add("pop")}prev=n}
+  function put(c){if(window.__frReset)return;try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}paint();if(window.render)render()}
+  function add(d,k){var c=get();c.n=Math.max(0,Math.min(999,c.n+d));if(k){c.a[k]=Math.max(0,(c.a[k]||0)+d)}put(c)}
+  var sc0=window.saleCheer;
+  if(typeof sc0==="function")window.saleCheer=function(a){add(1,String(a));return sc0.apply(this,arguments)};
+  ["sales","xsale"].forEach(function(id){var inp=$(id),w=inp.parentNode,pb=w&&w.querySelector(".sp button"),last=pnum(inp.value)||0;
+    if(pb)pb.addEventListener("pointerdown",function(){add(1)});
+    inp.addEventListener("focus",function(){last=pnum(inp.value)||0});
+    inp.addEventListener("change",function(){var v=pnum(inp.value)||0;if(v>last+1e-9)add(1);last=v})});
+  $("sc-p").addEventListener("click",function(){add(1)});
+  $("sc-m").addEventListener("click",function(){add(-1)});
+  paint();
+})();
+</script>
+<script>
 /* Factuur-pdf zonder externe bibliotheek (Helvetica, A4). */
 var INV_W={
  r:[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
@@ -1252,8 +1283,6 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   /* ---------- opslaan van de lopende week ---------- */
   var lastJ="",tmr=0,busyW=false;
   function cnt(){var c=null;try{c=JSON.parse(localStorage.getItem("fr-cnt")||"null")}catch(e){}return c&&isFinite(c.n)?c:{n:0,a:{}}}
-  var sc0=window.saleCheer;
-  if(typeof sc0==="function")window.saleCheer=function(add){try{if(!window.__frReset){var c=cnt(),k=String(add);c.n++;c.a[k]=(c.a[k]||0)+1;localStorage.setItem("fr-cnt",JSON.stringify(c));queue()}}catch(e){}return sc0.apply(this,arguments)};
   function snap(){
     var hrs=val("uu")+Math.min(val("mm"),59)/60+liveEl(),no=document.querySelector(".srow").classList.contains("no10"),s=val("sales")+(no?0:val("xsale")),c=calc(hrs,s);
     var cn=cnt();return{start:wkey(),uren:Math.round(hrs*1000)/1000,verkopen:cn.n,soort:cn.a,sales:r2(s),factor:r2(c.f),tarief:c.r,bonus:c.bonus,excl:r2(c.excl),incl:r2(c.incl)}
