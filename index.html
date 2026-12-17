@@ -544,7 +544,7 @@ html.wp-on{overflow:hidden}
 .wp-list{display:flex;flex-direction:column;gap:8px}
 .wp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
 .wp-row.now{background:var(--accent-soft);border-color:transparent}
-.wp-w{display:flex;flex-direction:column;gap:3px;min-width:0}.wp-w b{font-size:.95rem}.wp-m{color:var(--muted);font:500 .8rem var(--mono);font-variant-numeric:tabular-nums}
+.wp-w{display:flex;flex-direction:column;gap:3px;min-width:0}.wp-w b{font-size:1.05rem}.wp-dr{color:var(--muted);font-size:.8rem}.wp-m{color:var(--muted);font:500 .8rem var(--mono);font-variant-numeric:tabular-nums}
 .wp-r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.wp-r strong{font:700 1rem var(--mono);font-variant-numeric:tabular-nums}.wp-r small{color:var(--muted);font-size:.72rem}
 .wp-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.wp-m{display:flex;flex-wrap:wrap;gap:2px 12px}.wp-m span{white-space:nowrap}.wp-fc{color:var(--accent);font-weight:700}.wp-m2{font-size:.76rem}.wp-paid{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}.wp-paid input{width:17px;height:17px;accent-color:var(--accent)}.wp-row.paid{opacity:.8}.wp-row.paid .wp-paid{color:var(--accent)}
 .wp-wait{color:var(--muted);font-size:.75rem;max-width:190px;text-align:right;line-height:1.3}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
@@ -1351,6 +1351,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   var dfs=new Intl.DateTimeFormat("nl-NL",{day:"numeric",month:"short"});
   function availAt(k){var d=pk(k);d.setDate(d.getDate()+11);return d}
   var dfl=new Intl.DateTimeFormat("nl-NL",{weekday:"long",day:"numeric",month:"long"});
+  function isoWk(k){var d=pk(k);d.setHours(12,0,0,0);d.setDate(d.getDate()+3);var y=d.getFullYear(),j=new Date(y,0,4,12);return 1+Math.round(((d-j)/864e5-3+(j.getDay()+6)%7)/7)}
   function range(k){var a=pk(k),b=new Date(a);b.setDate(b.getDate()+6);return dfs.format(a)+" – "+dfs.format(b)+" "+b.getFullYear()}
   var nf=new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2});
   function money(x){return"€ "+nf.format(x)}
@@ -1406,7 +1407,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     keys.forEach(function(k){
       var w=k===cur?Object.assign({start:k,uren:0,sales:0,factor:0,incl:0},WEEKS[k]||{},snap()):WEEKS[k]||{start:k,uren:0,sales:0,factor:0,incl:0};
       var row=el("div","wp-row"+(k===cur?" now":"")),a=el("div","wp-w");
-      a.appendChild(el("b",null,(k===cur?"Deze week · ":"")+range(k)));
+      var tt=el("b",null,"Week "+isoWk(k)+(k===cur?" \u00b7 deze week":""));a.appendChild(tt);a.appendChild(el("span","wp-dr",range(k)));
       function chips(cl,arr){var c=el("div","wp-m "+cl);arr.forEach(function(t,j){var sp=el("span",null,t);if(t.indexOf("Factor")===0)sp.className="wp-fc";c.appendChild(sp)});return c}
       a.appendChild(chips("",["Factor "+nf.format(w.factor),hms(w.uren)+" uur gewerkt","sales "+money(w.sales).replace(/,00$/,",-")+(w.verkopen>0?" ("+w.verkopen+(w.verkopen===1?" sale)":" sales)"):"")]));
       if(w.uren>0||w.sales>0)a.appendChild(chips("wp-m2",["uurtarief "+money(w.tarief||0),"bonus "+money(w.bonus||0),"excl. btw "+money(w.excl||0)]));
