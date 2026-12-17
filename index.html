@@ -1252,8 +1252,8 @@ fitPage();
   function ui(){
     var p=box(),c=document.createElement("div");c.className="fi-c sb-c";p.textContent="";
     var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent="Scoreboard overnemen";var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",shut);h.appendChild(t);h.appendChild(x);c.appendChild(h);
-    var sub=document.createElement("p");sub.className="fi-ex";sub.textContent="Op het scoreboard staat hoeveel sales jij hebt. Zo zet je dat getal in de Factorchecker, zonder het zelf over te typen.";c.appendChild(sub);
-    var ol=document.createElement("ol");ol.className="sb-ol";["Eenmalig: druk op \u201cKopieer bladwijzer-code\u201d en maak in je browser een bladwijzer met die code als webadres.","Open het scoreboard en klik op die bladwijzer. De pagina wordt gekopieerd.","Kom terug hier, klik in het vak hieronder en plak met Ctrl/Cmd+V.","Je ziet je sales van vandaag en deze week. Druk op \u201cTeller zetten\u201d om ze over te nemen."].forEach(function(s){var li=document.createElement("li");li.textContent=s;ol.appendChild(li)});c.appendChild(ol);
+    var sub=document.createElement("p");sub.className="fi-ex";sub.textContent="Neem je sales over van het scoreboard.";c.appendChild(sub);
+    var ol=document.createElement("ol");ol.className="sb-ol";["Eenmalig: kopieer de code en maak er een bladwijzer van.","Open het scoreboard en klik op die bladwijzer.","Kom terug en plak hieronder (Ctrl/Cmd+V)."].forEach(function(s){var li=document.createElement("li");li.textContent=s;ol.appendChild(li)});c.appendChild(ol);
     var m=document.createElement("p");m.className="wp-msg";
     var b=document.createElement("button");b.type="button";b.className="wp-b ghost";b.textContent="Kopieer bladwijzer-code";
     function ok(){m.className="wp-msg";m.textContent="Gekopieerd."}
