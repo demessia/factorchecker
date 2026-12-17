@@ -1403,7 +1403,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var cur=wkey(),keys=sortedKeys(),list=el("div","wp-list");
     if(CLOUD&&!SETT)body.appendChild(el("p","wp-warn","Factuurgegevens ontbreken nog. Vraag Claude ze in te stellen."));
     var last=CLOUD&&SETT&&SETT.lastNmWeek?SETT.lastNmWeek:null;
-    body.appendChild(el("p","wp-sub","Elke week wordt automatisch bijgehouden"+(CLOUD?". ":" op dit apparaat. ")+(last?"Laatste factuur: week "+last+".":"")));
+    body.appendChild(el("p","wp-sub","Elke week wordt automatisch bijgehouden"+(CLOUD?". ":" op dit apparaat. ")+(last?"Laatst verstuurde factuur: week "+last+".":"")));
     keys.forEach(function(k){
       var w=k===cur?Object.assign({start:k,uren:0,sales:0,factor:0,incl:0},WEEKS[k]||{},snap()):WEEKS[k]||{start:k,uren:0,sales:0,factor:0,incl:0};
       var row=el("div","wp-row"+(k===cur?" now":"")),a=el("div","wp-w");
