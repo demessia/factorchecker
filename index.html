@@ -1208,15 +1208,15 @@ fitPage();
 <script>
 /* Scoreboard overnemen: plak de scoreboardtekst (Ctrl/Cmd+V) -> eigen sales (hits) voor dag en week worden herkend. */
 (function(){
-  var SKIP=/^(\d+(st|nd|rd|th)|[\d:]+|:|\d+\s*(days?|hrs?|mins?|secs?)|time remaining\s*:?|target per agent.*|scores (dag|week).*)$/i,HIT=/^(\d+)\s*\(\s*(\d+)\s*%\s*\)$/;
+  var SKIP=/^(\d+(st|nd|rd|th)|[\d:]+|:|\d+\s*(days?|hrs?|mins?|secs?)|time remaining\s*:?|(target|doel) per agent.*|resterende tijd\s*:?|\d+\s*(dagen|uur|min|sec)|scores (dag|week).*)$/i,HIT=/^(\d+)\s*\(\s*(\d+)\s*%\s*\)$/;
   function parse(t){
-    var L=t.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),sec=null,out={dag:[],week:[],target:{}},last=null;
+    var L=t.replace(/[\u00a0\u200b]/g," ").replace(/\t+/g,"\n").replace(/^(.*\S)[ ]+(\d+\s*\(\s*\d+\s*%\s*\))\s*$/gm,"$1\n$2").split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),sec=null,out={dag:[],week:[],target:{}},last=null;
     L.forEach(function(l){
       var m;
-      if(/^scores dag/i.test(l)){sec="dag";last=null;return}
-      if(/^scores week/i.test(l)){sec="week";last=null;return}
+      if(/^scores\s+dag/i.test(l)){sec="dag";last=null;return}
+      if(/^scores\s+week/i.test(l)){sec="week";last=null;return}
       if(!sec)return;
-      if((m=/^target per agent\s*:?\s*(\d+)/i.exec(l))){out.target[sec]=+m[1];return}
+      if((m=/^(?:target|doel) per agent\s*:?\s*(\d+)/i.exec(l))){out.target[sec]=+m[1];return}
       if((m=HIT.exec(l))){if(last)out[sec].push({name:last,hits:+m[1],pct:+m[2],rank:out[sec].length+1});last=null;return}
       if(SKIP.test(l)||!/[a-z]/i.test(l))return;
       last=l});
@@ -1234,7 +1234,7 @@ fitPage();
     p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on");(act?c.querySelector(".wp-send"):x).focus()}
   function handle(text){
     var d=parse(text),nm="";try{nm=(JSON.parse(localStorage.getItem("fr-name")||'""')||"").toString().trim()}catch(e){nm=(localStorage.getItem("fr-name")||"").trim()}
-    if(!d.dag.length&&!d.week.length){say("Dit is niet het scoreboard",[/^\s*https?:\/\//i.test(text)?"Dit is een link. Kopieer de hele pagina van het scoreboard: Ctrl+A, daarna Ctrl+C.":"Ik zie geen scores in deze tekst. Kopieer de hele pagina van het scoreboard: Ctrl+A, daarna Ctrl+C."]);return}
+    if(!d.dag.length&&!d.week.length){say("Dit is niet het scoreboard",[/^\s*https?:\/\//i.test(text)?"Dit is een link. Kopieer de hele pagina van het scoreboard: Ctrl+A, daarna Ctrl+C.":"Ik zie geen scores in deze tekst. Kopieer de hele pagina van het scoreboard: Ctrl+A, daarna Ctrl+C.\nOntvangen: \u201c"+text.trim().slice(0,60).replace(/\s+/g," ")+"\u201d"]);return}
     if(!nm){say("Naam ontbreekt",["Vul eerst je naam in bij Jouw stand, dan weet ik welke regel van het scoreboard van jou is."]);return}
     var w=mine(d.week,nm),dg=mine(d.dag,nm);
     if(!w&&!dg){say("Jouw naam niet gevonden",["Ik zoek op \u201c"+nm+"\u201d in de top 10 van dag en week en vind je niet."]);return}
@@ -1246,7 +1246,7 @@ fitPage();
     var cur=window.frGetSales?window.frGetSales():0;lines.push("Teller in de Factorchecker nu: "+cur+".");
     say("Scoreboard gevonden",lines,w?{label:"Teller zetten op "+w.hits,fn:function(){if(window.frSetSales)frSetSales(w.hits)}}:null)}
   document.addEventListener("paste",function(e){
-    var t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/scores (dag|week)/i.test(t))return;
+    var t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/scores\s+(dag|week)/i.test(t))return;
     e.preventDefault();handle(t)});
   function ui(){
     var p=box(),c=document.createElement("div");c.className="fi-c sb-c";p.textContent="";
