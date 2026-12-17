@@ -1248,21 +1248,14 @@ fitPage();
   document.addEventListener("paste",function(e){
     var t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/scores (dag|week)/i.test(t))return;
     e.preventDefault();handle(t)});
-  var BM="javascript:(function(){var t=document.body.innerText;function f(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')},f)}else f()})()";
   function ui(){
     var p=box(),c=document.createElement("div");c.className="fi-c sb-c";p.textContent="";
     var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent="Scoreboard overnemen";var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",shut);h.appendChild(t);h.appendChild(x);c.appendChild(h);
     var sub=document.createElement("p");sub.className="fi-ex";sub.textContent="Neem je sales over van het scoreboard.";c.appendChild(sub);
-    var ol=document.createElement("ol");ol.className="sb-ol";["Eenmalig: kopieer de code en maak er een bladwijzer van.","Open het scoreboard en klik op die bladwijzer.","Kom terug en plak hieronder (Ctrl/Cmd+V)."].forEach(function(s){var li=document.createElement("li");li.textContent=s;ol.appendChild(li)});c.appendChild(ol);
-    var m=document.createElement("p");m.className="wp-msg";
-    var b=document.createElement("button");b.type="button";b.className="wp-b ghost";b.textContent="Kopieer bladwijzer-code";
-    function ok(){m.className="wp-msg";m.textContent="Gekopieerd."}
-    function no(){var q=document.createElement("textarea");q.value=BM;document.body.appendChild(q);q.select();try{document.execCommand("copy");ok()}catch(e){m.className="wp-msg bad";m.textContent="Kopi\u00ebren lukte niet."}q.remove()}
-    b.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(BM).then(ok,no);else no()});
-    c.appendChild(b);
+    var ol=document.createElement("ol");ol.className="sb-ol";["Open het scoreboard. Druk op Ctrl+A en daarna Ctrl+C (Mac: Cmd).","Kom terug en plak hieronder met Ctrl+V."].forEach(function(s){var li=document.createElement("li");li.textContent=s;ol.appendChild(li)});c.appendChild(ol);
     var ta=document.createElement("textarea");ta.className="wp-ta";ta.rows=3;ta.placeholder="Plak hier de scoreboardtekst";ta.setAttribute("aria-label","Scoreboardtekst plakken");
     ta.addEventListener("input",function(){var v=ta.value;if(/scores (dag|week)/i.test(v)){ta.value="";handle(v)}});
-    c.appendChild(ta);c.appendChild(m);p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on");b.focus()}
+    c.appendChild(ta);p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on");ta.focus()}
   var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",ui);
   window.frScoreboard={parse:parse,handle:handle};
 })();
