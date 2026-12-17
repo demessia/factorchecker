@@ -548,6 +548,7 @@ html.wp-on{overflow:hidden}
 .wp-r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.wp-r strong{font:700 1rem var(--mono);font-variant-numeric:tabular-nums}.wp-r small{color:var(--muted);font-size:.72rem}
 .wp-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.wp-m{display:flex;flex-wrap:wrap;gap:2px 12px}.wp-m span{white-space:nowrap}.wp-fc{color:var(--accent);font-weight:700}.wp-m2{font-size:.76rem}.wp-paid{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}.wp-paid input{width:17px;height:17px;accent-color:var(--accent)}.wp-row.paid{opacity:.8}.wp-row.paid .wp-paid{color:var(--accent)}
 .wp-wait{color:var(--muted);font-size:.75rem;max-width:190px;text-align:right;line-height:1.3}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
+.wp-sb{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.85rem}.wp-sb summary{cursor:pointer;font-weight:700;color:var(--accent)}.wp-sb ol{margin:8px 0 10px;padding-left:20px;color:var(--muted);line-height:1.4}.wp-sb .wp-b{margin-bottom:8px}.wp-ta{box-sizing:border-box;display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);padding:8px 10px;font:500 .85rem var(--mono);resize:vertical}
 .wp-b,.wp-send{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:10px;background:var(--accent);color:var(--card);font:700 .85rem var(--display);white-space:nowrap;transition:filter .18s,transform .18s}
 .wp-b.ghost{background:var(--accent-soft);color:var(--accent)}
 .wp-b:hover,.wp-send:hover{filter:brightness(1.1);transform:translateY(-1px)}.wp-b:focus-visible,.wp-send:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
@@ -1411,7 +1412,21 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       else{var b=btn(w.invoice?"Opnieuw":"Factuur maken","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});act.appendChild(b)}
       row.appendChild(act);list.appendChild(row)});
     body.appendChild(list);
+    body.appendChild(sbBox());
   }
+  var BM="javascript:(function(){var t=document.body.innerText;function f(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')},f)}else f()})()";
+  function sbBox(){
+    var d=el("details","wp-sb"),sm=el("summary",null,"Scoreboard overnemen (sales)");d.appendChild(sm);
+    var ol=el("ol");["Druk hieronder op \u201cKopieer bladwijzer-code\u201d.","Maak een bladwijzer in je browser en plak de code als webadres (URL).","Open het scoreboard en klik op die bladwijzer.","Kom terug en druk op Ctrl/Cmd+V, of plak in het vak hieronder."].forEach(function(t){ol.appendChild(el("li",null,t))});d.appendChild(ol);
+    var m=el("p","wp-msg");
+    var b=btn("Kopieer bladwijzer-code","wp-b ghost",function(){
+      function ok(){m.className="wp-msg";m.textContent="Gekopieerd."}
+      function no(){var ta=el("textarea");ta.value=BM;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){m.className="wp-msg bad";m.textContent="Kopi\u00ebren lukte niet."}ta.remove()}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(BM).then(ok,no);else no()});
+    d.appendChild(b);
+    var ta=el("textarea","wp-ta");ta.placeholder="Plak hier de scoreboardtekst";ta.rows=3;ta.setAttribute("aria-label","Scoreboardtekst plakken");
+    ta.addEventListener("input",function(){var v=ta.value;if(/scores (dag|week)/i.test(v)){ta.value="";if(window.frScoreboard)window.frScoreboard.handle(v)}});
+    d.appendChild(ta);d.appendChild(m);return d}
   function nextWeek(){return(SETT&&+SETT.lastNmWeek>0?+SETT.lastNmWeek:0)+1}
   function invNumber(date){
     var base="MT-"+date.getFullYear()+"-"+pad(date.getMonth()+1)+pad(date.getDate())+"-",used={};
