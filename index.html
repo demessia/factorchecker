@@ -620,7 +620,7 @@ html.wp-on{overflow:hidden}
         <p class="nstat" id="nstat" role="status" hidden></p>
         <form class="who" id="who" autocomplete="on">
           <div class="who-ask"><label for="nm">Hoe heet je? <span>Dan weten we wie we feliciteren. 😉</span></label>
-            <div class="who-row"><input id="nm" name="given-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Wat is je naam? 😉" aria-label="Wat is je naam?"><button type="submit">Opslaan</button></div></div>
+            <div class="who-row"><input id="nm" name="given-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Wat is je naam?" aria-label="Wat is je naam?"><button type="submit">Opslaan</button></div></div>
           <p class="who-hi" hidden>Hoi <b id="nm-out"></b> 👋 <button type="button" id="nm-edit">wijzig</button></p>
         </form>
         <div class="scnt" id="scnt"><span class="sc-l">Sales</span><div class="sc-bar" id="sc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc-c"><button type="button" class="sc-b" id="sc-m" aria-label="Een sale minder">−</button><output class="sc-n" id="sc-n" aria-live="polite" title="Aantal sales deze week">0</output><button type="button" class="sc-b" id="sc-p" aria-label="Een sale erbij">+</button></div></div>
@@ -1197,9 +1197,56 @@ fitPage();
     if(pb)pb.addEventListener("pointerdown",function(){add(1)});
     inp.addEventListener("focus",function(){last=pnum(inp.value)||0});
     inp.addEventListener("change",function(){var v=pnum(inp.value)||0;if(v>last+1e-9)add(1);last=v})});
+  window.frSetSales=function(n){var c=get();c.n=Math.max(0,Math.min(999,Math.floor(+n)||0));put(c)};window.frGetSales=function(){return get().n};
   $("sc-p").addEventListener("click",function(){add(1)});
   $("sc-m").addEventListener("click",function(){add(-1)});
   paint();
+})();
+</script>
+<script>
+/* Scoreboard overnemen: plak de scoreboardtekst (Ctrl/Cmd+V) -> eigen sales (hits) voor dag en week worden herkend. */
+(function(){
+  var SKIP=/^(\d+(st|nd|rd|th)|[\d:]+|:|\d+\s*(days?|hrs?|mins?|secs?)|time remaining\s*:?|target per agent.*|scores (dag|week).*)$/i,HIT=/^(\d+)\s*\(\s*(\d+)\s*%\s*\)$/;
+  function parse(t){
+    var L=t.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),sec=null,out={dag:[],week:[],target:{}},last=null;
+    L.forEach(function(l){
+      var m;
+      if(/^scores dag/i.test(l)){sec="dag";last=null;return}
+      if(/^scores week/i.test(l)){sec="week";last=null;return}
+      if(!sec)return;
+      if((m=/^target per agent\s*:?\s*(\d+)/i.exec(l))){out.target[sec]=+m[1];return}
+      if((m=HIT.exec(l))){if(last)out[sec].push({name:last,hits:+m[1],pct:+m[2],rank:out[sec].length+1});last=null;return}
+      if(SKIP.test(l)||!/[a-z]/i.test(l))return;
+      last=l});
+    return out}
+  function mine(list,nm){nm=nm.toLowerCase();for(var i=0;i<list.length;i++){var n=list[i].name.toLowerCase();if(n.indexOf(nm)===0||n.indexOf(" "+nm)>=0)return list[i]}return null}
+  var P=null;
+  function box(){if(P)return P;P=document.createElement("div");P.className="fi";P.hidden=true;P.setAttribute("role","dialog");P.setAttribute("aria-modal","true");document.body.appendChild(P);
+    P.addEventListener("click",function(e){if(e.target===P)shut()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!P.hidden)shut()});return P}
+  function shut(){P.hidden=true;document.documentElement.classList.remove("fi-on")}
+  function say(title,lines,act){
+    var p=box(),c=document.createElement("div");c.className="fi-c";p.textContent="";
+    var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent=title;var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",shut);h.appendChild(t);h.appendChild(x);c.appendChild(h);
+    lines.forEach(function(s){var q=document.createElement("p");q.className="fi-ex";q.style.margin="0 0 8px";q.textContent=s;c.appendChild(q)});
+    if(act){var b=document.createElement("button");b.type="button";b.className="wp-send";b.textContent=act.label;b.addEventListener("click",function(){act.fn();shut()});c.appendChild(b)}
+    p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on");(act?c.querySelector(".wp-send"):x).focus()}
+  function handle(text){
+    var d=parse(text),nm="";try{nm=(JSON.parse(localStorage.getItem("fr-name")||'""')||"").toString().trim()}catch(e){nm=(localStorage.getItem("fr-name")||"").trim()}
+    if(!d.dag.length&&!d.week.length){say("Scoreboard niet herkend",["Ik zie geen \u201cScores Dag\u201d of \u201cScores Week\u201d in de tekst."]);return}
+    if(!nm){say("Naam ontbreekt",["Vul eerst je naam in bij Jouw stand, dan weet ik welke regel van het scoreboard van jou is."]);return}
+    var w=mine(d.week,nm),dg=mine(d.dag,nm);
+    if(!w&&!dg){say("Jouw naam niet gevonden",["Ik zoek op \u201c"+nm+"\u201d in de top 10 van dag en week en vind je niet."]);return}
+    var lines=["Gevonden: "+(w||dg).name];
+    if(w)lines.push("Deze week: "+w.hits+(w.hits===1?" sale":" sales")+" (plek "+w.rank+" van "+d.week.length+(d.target.week?", doel "+d.target.week:"")+")");
+    else lines.push("Deze week: je staat niet in de top 10.");
+    if(dg)lines.push("Vandaag: "+dg.hits+(dg.hits===1?" sale":" sales")+" (plek "+dg.rank+(d.target.dag?", doel "+d.target.dag:"")+")");
+    else lines.push("Vandaag: je staat niet in de top 10.");
+    var cur=window.frGetSales?window.frGetSales():0;lines.push("Teller in de Factorchecker nu: "+cur+".");
+    say("Scoreboard gevonden",lines,w?{label:"Teller zetten op "+w.hits,fn:function(){if(window.frSetSales)frSetSales(w.hits)}}:null)}
+  document.addEventListener("paste",function(e){
+    var t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/scores (dag|week)/i.test(t))return;
+    e.preventDefault();handle(t)});
+  window.frScoreboard={parse:parse,handle:handle};
 })();
 </script>
 <script>
