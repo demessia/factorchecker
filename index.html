@@ -48,7 +48,7 @@ h1{line-height:1}
 .theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .theme button[data-t="dark"] svg{fill:currentColor;stroke:none}
 
-.sub{color:var(--muted);margin:4px 0 0;max-width:62ch}
+.sub{color:var(--muted);margin:4px 0 0;max-width:62ch;font-size:.85rem}
 .sub .s{display:none}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px}
 .grid .wat{grid-column:1/-1}
@@ -165,7 +165,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .top>div:first-child,.corner{display:contents}
   .top h1{grid-area:wm}
   .theme{grid-area:theme}
-  .sub{grid-area:sub;margin-top:4px;font-size:.9rem}
+  .sub{grid-area:sub;margin-top:4px;font-size:.85rem}
   h1 .wordmark{height:1.4rem;margin:0}
   .big{font-size:2.6rem}
   .money{font-size:1.8rem;margin-top:10px}
@@ -289,7 +289,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .kv.rows dt.t,.kv.rows dt.t+dd{background:var(--accent-soft);color:var(--fg);font-weight:600}
 @media (max-width:600px){
   .wat{display:none!important}
-  .sub{display:block;margin-top:0;font-size:.73rem;white-space:nowrap}
+  .sub{display:block;margin-top:0;font-size:.68rem;white-space:nowrap}
   .sub .l{display:none}
   .sub .s{display:inline}
   .top{grid-template-areas:"wm theme" "sub sub";align-items:center}
@@ -529,7 +529,7 @@ html.fi-on{overflow:hidden}
 .wkopen[hidden]{display:none}
 .wkopen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wkopen:hover{background:var(--accent-soft)}.wkopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:600px){.top.has-wk{grid-template-columns:1fr auto auto;grid-template-areas:"wm wk theme" "sub sub sub"}.wkopen{grid-area:wk;width:42px;height:42px;padding:0;justify-content:center}.wkopen span{display:none}}
+@media (max-width:600px){.top{grid-template-columns:1fr auto auto!important;grid-template-areas:"wm sb theme" "sub sub sub"!important}.top.has-wk{grid-template-columns:1fr auto auto auto!important;grid-template-areas:"wm wk sb theme" "sub sub sub sub"!important}.wkopen{width:42px;height:42px;padding:0;justify-content:center}#wp-open{grid-area:wk}#sb-open{grid-area:sb}.wkopen span{display:none}}
 @media (max-width:340px){.theme{min-width:65.2px}}
 html.wp-on{overflow:hidden}
 .wp{position:fixed;inset:0;z-index:60;background:rgba(10,20,15,.5);display:grid;place-items:center;padding:16px;overscroll-behavior:contain}
@@ -548,7 +548,7 @@ html.wp-on{overflow:hidden}
 .wp-r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.wp-r strong{font:700 1rem var(--mono);font-variant-numeric:tabular-nums}.wp-r small{color:var(--muted);font-size:.72rem}
 .wp-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.wp-m{display:flex;flex-wrap:wrap;gap:2px 12px}.wp-m span{white-space:nowrap}.wp-fc{color:var(--accent);font-weight:700}.wp-m2{font-size:.76rem}.wp-paid{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}.wp-paid input{width:17px;height:17px;accent-color:var(--accent)}.wp-row.paid{opacity:.8}.wp-row.paid .wp-paid{color:var(--accent)}
 .wp-wait{color:var(--muted);font-size:.75rem;max-width:190px;text-align:right;line-height:1.3}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
-.wp-sb{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.85rem}.wp-sb summary{cursor:pointer;font-weight:700;color:var(--accent)}.wp-sb ol{margin:8px 0 10px;padding-left:20px;color:var(--muted);line-height:1.4}.wp-sb .wp-b{margin-bottom:8px}.wp-ta{box-sizing:border-box;display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);padding:8px 10px;font:500 .85rem var(--mono);resize:vertical}
+.sb-ol{margin:4px 0 12px;padding-left:20px;color:var(--muted);font-size:.9rem;line-height:1.45}.sb-c .wp-b{margin-bottom:10px}.sbopen{background:var(--warn);color:var(--card);border-color:transparent}.sbopen:hover{background:var(--warn);filter:brightness(1.08)}.wp-ta{box-sizing:border-box;display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);padding:8px 10px;font:500 .85rem var(--mono);resize:vertical}
 .wp-b,.wp-send{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:10px;background:var(--accent);color:var(--card);font:700 .85rem var(--display);white-space:nowrap;transition:filter .18s,transform .18s}
 .wp-b.ghost{background:var(--accent-soft);color:var(--accent)}
 .wp-b:hover,.wp-send:hover{filter:brightness(1.1);transform:translateY(-1px)}.wp-b:focus-visible,.wp-send:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
@@ -583,6 +583,7 @@ html.wp-on{overflow:hidden}
     </div>
     <div class="corner">
       <button type="button" class="wkopen" id="wp-open" hidden aria-label="Weken en factuur" title="Weken en factuur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14.5h3"/></svg><span>Weken</span></button>
+      <button type="button" class="wkopen sbopen" id="sb-open" aria-label="Scoreboard overnemen" title="Scoreboard overnemen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Scoreboard</span></button>
       <div class="theme" role="radiogroup" aria-label="Weergave">
         <button type="button" role="radio" data-t="light" aria-label="Dag" title="Dag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
         <button type="button" role="radio" data-t="system" aria-label="Systeem" title="Volg systeem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
@@ -621,7 +622,7 @@ html.wp-on{overflow:hidden}
         <p class="nstat" id="nstat" role="status" hidden></p>
         <form class="who" id="who" autocomplete="on">
           <div class="who-ask"><label for="nm">Hoe heet je? <span>Dan weten we wie we feliciteren. 😉</span></label>
-            <div class="who-row"><input id="nm" name="given-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Wat is je naam?" aria-label="Wat is je naam?"><button type="submit">Opslaan</button></div></div>
+            <div class="who-row"><input id="nm" name="given-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Je naam" aria-label="Je naam"><button type="submit">Opslaan</button></div></div>
           <p class="who-hi" hidden>Hoi <b id="nm-out"></b> 👋 <button type="button" id="nm-edit">wijzig</button></p>
         </form>
         <div class="scnt" id="scnt"><span class="sc-l">Sales</span><div class="sc-bar" id="sc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc-c"><button type="button" class="sc-b" id="sc-m" aria-label="Een sale minder">−</button><output class="sc-n" id="sc-n" aria-live="polite" title="Aantal sales deze week">0</output><button type="button" class="sc-b" id="sc-p" aria-label="Een sale erbij">+</button></div></div>
@@ -1247,6 +1248,22 @@ fitPage();
   document.addEventListener("paste",function(e){
     var t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/scores (dag|week)/i.test(t))return;
     e.preventDefault();handle(t)});
+  var BM="javascript:(function(){var t=document.body.innerText;function f(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')},f)}else f()})()";
+  function ui(){
+    var p=box(),c=document.createElement("div");c.className="fi-c sb-c";p.textContent="";
+    var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent="Scoreboard overnemen";var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",shut);h.appendChild(t);h.appendChild(x);c.appendChild(h);
+    var sub=document.createElement("p");sub.className="fi-ex";sub.textContent="Haal je sales van het scoreboard in de Factorchecker, zonder overtypen.";c.appendChild(sub);
+    var ol=document.createElement("ol");ol.className="sb-ol";["Druk op \u201cKopieer bladwijzer-code\u201d.","Maak een bladwijzer in je browser en plak de code als webadres. Dit doe je maar \u00e9\u00e9n keer.","Open het scoreboard en klik op die bladwijzer.","Kom terug, klik hieronder in het vak en plak met Ctrl/Cmd+V."].forEach(function(s){var li=document.createElement("li");li.textContent=s;ol.appendChild(li)});c.appendChild(ol);
+    var m=document.createElement("p");m.className="wp-msg";
+    var b=document.createElement("button");b.type="button";b.className="wp-b ghost";b.textContent="Kopieer bladwijzer-code";
+    function ok(){m.className="wp-msg";m.textContent="Gekopieerd."}
+    function no(){var q=document.createElement("textarea");q.value=BM;document.body.appendChild(q);q.select();try{document.execCommand("copy");ok()}catch(e){m.className="wp-msg bad";m.textContent="Kopi\u00ebren lukte niet."}q.remove()}
+    b.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(BM).then(ok,no);else no()});
+    c.appendChild(b);
+    var ta=document.createElement("textarea");ta.className="wp-ta";ta.rows=3;ta.placeholder="Plak hier de scoreboardtekst";ta.setAttribute("aria-label","Scoreboardtekst plakken");
+    ta.addEventListener("input",function(){var v=ta.value;if(/scores (dag|week)/i.test(v)){ta.value="";handle(v)}});
+    c.appendChild(ta);c.appendChild(m);p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on");b.focus()}
+  var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",ui);
   window.frScoreboard={parse:parse,handle:handle};
 })();
 </script>
@@ -1412,21 +1429,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       else{var b=btn(w.invoice?"Opnieuw":"Factuur maken","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});act.appendChild(b)}
       row.appendChild(act);list.appendChild(row)});
     body.appendChild(list);
-    body.appendChild(sbBox());
   }
-  var BM="javascript:(function(){var t=document.body.innerText;function f(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert('Gekopieerd. Ga naar de Factorchecker en druk op Ctrl+V.')},f)}else f()})()";
-  function sbBox(){
-    var d=el("details","wp-sb"),sm=el("summary",null,"Scoreboard overnemen (sales)");d.appendChild(sm);
-    var ol=el("ol");["Druk hieronder op \u201cKopieer bladwijzer-code\u201d.","Maak een bladwijzer in je browser en plak de code als webadres (URL).","Open het scoreboard en klik op die bladwijzer.","Kom terug en druk op Ctrl/Cmd+V, of plak in het vak hieronder."].forEach(function(t){ol.appendChild(el("li",null,t))});d.appendChild(ol);
-    var m=el("p","wp-msg");
-    var b=btn("Kopieer bladwijzer-code","wp-b ghost",function(){
-      function ok(){m.className="wp-msg";m.textContent="Gekopieerd."}
-      function no(){var ta=el("textarea");ta.value=BM;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){m.className="wp-msg bad";m.textContent="Kopi\u00ebren lukte niet."}ta.remove()}
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(BM).then(ok,no);else no()});
-    d.appendChild(b);
-    var ta=el("textarea","wp-ta");ta.placeholder="Plak hier de scoreboardtekst";ta.rows=3;ta.setAttribute("aria-label","Scoreboardtekst plakken");
-    ta.addEventListener("input",function(){var v=ta.value;if(/scores (dag|week)/i.test(v)){ta.value="";if(window.frScoreboard)window.frScoreboard.handle(v)}});
-    d.appendChild(ta);d.appendChild(m);return d}
   function nextWeek(){return(SETT&&+SETT.lastNmWeek>0?+SETT.lastNmWeek:0)+1}
   function invNumber(date){
     var base="MT-"+date.getFullYear()+"-"+pad(date.getMonth()+1)+pad(date.getDate())+"-",used={};
