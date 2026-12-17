@@ -1419,8 +1419,8 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
         pc.addEventListener("change",function(){var d0=Object.assign({},WEEKS[k]||w,{paid:pc.checked,paidAt:pc.checked?Date.now():null,updated:Date.now()});put(k,d0).then(function(){if(!sending)paint()},function(){pc.checked=!pc.checked});});
         act.appendChild(pl);row.classList.toggle("paid",!!w.paid)}
       if(!CLOUD){}
-      else if(new Date()<availAt(k)){act.appendChild(el("span","wp-wait","Factuur kan vanaf "+dfl.format(availAt(k))+" (bedrag wordt eerst geverifieerd)"))}
-      else{var b=btn(w.invoice?"Opnieuw":"Factuur maken","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});act.appendChild(b)}
+      else if(new Date()<availAt(k)){act.appendChild(el("span","wp-wait","Factureren kan vanaf "+dfl.format(availAt(k))+" (bedrag wordt eerst geverifieerd)"))}
+      else{var b=btn(w.invoice?"Opnieuw":"Factureren","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});act.appendChild(b)}
       row.appendChild(act);list.appendChild(row)});
     body.appendChild(list);
   }
