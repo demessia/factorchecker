@@ -524,6 +524,18 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .sc-b:hover{background:var(--accent-soft);color:var(--accent)}.sc-b:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media (max-width:600px){.scnt{height:40px;padding-left:12px}.sc-b{width:28px;height:28px}}
 @media (prefers-reduced-motion:reduce){.sc-bar i,.sc-b{transition:none}.sc-bar i.pop{animation:none}}
+.fi-b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:8px;border:1.5px solid var(--muted);border-radius:99px;color:var(--muted);font:700 .78rem/1 Georgia,serif;font-style:italic;vertical-align:.35em;letter-spacing:0;transition:background-color .18s,color .18s,border-color .18s,transform .18s}
+.fi-b:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);transform:scale(1.08)}.fi-b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fi{position:fixed;inset:0;z-index:70;background:rgba(10,20,15,.5);display:grid;place-items:center;padding:16px}.fi[hidden]{display:none}
+.fi-c{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+.fi-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.fi-h h2{margin:0;font-size:1.2rem;text-transform:none;letter-spacing:0;color:var(--fg)}
+.fi-x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:99px;display:grid;place-items:center;color:var(--muted)}.fi-x:hover{background:var(--accent-soft);color:var(--accent)}.fi-x:focus-visible{outline:2px solid var(--accent)}
+.fi-l{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:fi}.fi-l li{counter-increment:fi;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:.95rem;line-height:1.45}
+.fi-l li::before{content:counter(fi);display:grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:700 .8rem var(--mono)}
+.fi-l b{display:block;color:var(--fg)}.fi-l small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.fi-ex{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--fg);font-size:.9rem;line-height:1.45}.fi-ex b{color:var(--accent)}
+html.fi-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.fi-b{transition:none}}
 .wkopen{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--accent);font:700 .85rem var(--display);white-space:nowrap;transition:background-color .18s,box-shadow .18s,transform .18s}
 .wkopen[hidden]{display:none}
 .wkopen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -623,6 +635,14 @@ html.wp-on{overflow:hidden}
           <p class="who-hi" hidden>Hoi <b id="nm-out"></b> 👋 <button type="button" id="nm-edit">wijzig</button></p>
         </form>
         <div class="scnt" id="scnt"><span class="sc-l">Sales</span><div class="sc-bar" id="sc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc-c"><button type="button" class="sc-b" id="sc-m" aria-label="Een sale minder">−</button><output class="sc-n" id="sc-n" aria-live="polite" title="Aantal sales deze week">0</output><button type="button" class="sc-b" id="sc-p" aria-label="Een sale erbij">+</button></div></div>
+<div class="fi" id="fi" role="dialog" aria-modal="true" aria-labelledby="fi-t" hidden><div class="fi-c"><div class="fi-h"><h2 id="fi-t">Hoe werkt de factor?</h2><button type="button" class="fi-x" id="fi-x" aria-label="Sluiten">✕</button></div>
+<ol class="fi-l">
+<li><div><b>De factor is wat je verkoopt per uur bellen.</b>Totale sales gedeeld door je uren.<small>Voorbeeld: 10 uur bellen en € 80 verkocht = factor 8.</small></div></li>
+<li><div><b>Hogere factor = hoger uurtarief.</b>Kijk in de Tariefschaal: onder 3 is het € 10 per uur, bij 8 is het € 30, vanaf 17,5 is het € 55.<small>Over een grens heen? Dan geldt het hogere tarief voor al je uren.</small></div></li>
+<li><div><b>Bij een hoge factor krijg je bonus.</b>Vanaf factor 6 komt er per volle 10 uur bonus bij (€ 100, daarna € 75). Vanaf factor 9 is het € 100 per 10 uur.<small>Zie de bonusregels in de Tariefschaal.</small></div></li>
+<li><div><b>Zo komt je bedrag tot stand.</b>Uren × uurtarief + bonus. Daar komt 21% btw bovenop. Dat is je vergoeding incl. btw.</div></li>
+</ol>
+<p class="fi-ex" id="fi-ex"></p></div></div>
         <div class="cheer" id="cheer" role="status" aria-live="polite" hidden><div class="ic" aria-hidden="true">🎉</div><div class="tx"><b id="cheer-t"></b><span id="cheer-s"></span><span id="cheer-tot"></span></div><button type="button" class="x" id="cheer-x" aria-label="Sluiten"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
         <button type="button" class="wist" id="wist" aria-live="polite" title="Klik voor een volgende"><small>💡 Weetje</small><span id="wist-t"></span></button>
         <p class="note privacy" style="margin:0">🔒 Je naam en cijfers blijven op dit apparaat.<span class="long"> Er wordt niets naar ons verstuurd, alleen jij ziet ze.</span> <button type="button" id="wipe">Wissen</button></p>
@@ -632,7 +652,7 @@ html.wp-on{overflow:hidden}
     <section class="card" aria-live="polite" aria-labelledby="h-out">
       <h2 id="h-out">Uitkomst</h2>
       <div class="hero">
-        <div class="big"><span id="factor">0,00</span><small>factor</small></div>
+        <div class="big"><span id="factor">0,00</span><small>factor</small><button type="button" class="fi-b" id="fi-b" aria-label="Uitleg: hoe werkt de factor?" aria-haspopup="dialog">i</button></div>
         <span class="pill" id="tierpill">schaal</span>
       </div>
       <div class="money"><span>Vergoeding incl. 21% btw</span><b id="incl">€0,00</b></div>
@@ -1159,6 +1179,21 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   addEventListener("resize",function(){setTimeout(al,100)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(al)})();
 render();
 fitPage();
+</script>
+<script>
+(function(){
+  var b=$("fi-b"),P=$("fi"),ex=$("fi-ex");
+  function open(){
+    var no=document.querySelector(".srow").classList.contains("no10"),h=val("uu")+Math.min(val("mm"),59)/60+liveEl(),sa=val("sales")+(no?0:val("xsale"));
+    ex.textContent="";
+    if(h>0){var c=calc(h,sa),t=document.createElement("span");t.appendChild(document.createTextNode("Jouw stand nu: "+eur.format(sa)+" \u00f7 "+hms(h)+" uur = factor "));var f=document.createElement("b");f.textContent=num.format(c.f);t.appendChild(f);t.appendChild(document.createTextNode(", dus "+eur.format(c.r)+" per uur."+(c.bonus>0?" Bonus: "+eur.format(c.bonus)+".":"")));ex.appendChild(t);ex.hidden=false}
+    else ex.hidden=true;
+    P.hidden=false;document.documentElement.classList.add("fi-on");$("fi-x").focus()}
+  function close(){P.hidden=true;document.documentElement.classList.remove("fi-on");b.focus()}
+  b.addEventListener("click",open);$("fi-x").addEventListener("click",close);
+  P.addEventListener("click",function(e){if(e.target===P)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!P.hidden)close()});
+})();
 </script>
 <script>
 (function(){
