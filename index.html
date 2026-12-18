@@ -1284,7 +1284,7 @@ fitPage();
     if(window.ResizeObserver)new ResizeObserver(fit).observe(wr);else window.addEventListener("resize",fit);setTimeout(fit,0);
     function rot(){c.classList.toggle("sb-rot",mob&&innerHeight>innerWidth)}
     if(mob){rot();addEventListener("resize",rot);addEventListener("orientationchange",rot)}
-    if(!mob){var m=document.createElement("p");m.className="wp-msg";m.textContent="Pauzeren: druk op \u201cPauzeknop\u201d en dan op de pauzeknop van het scoreboard. Klopt het niet? Gebruik \u201cNieuw tabblad\u201d.";c.appendChild(m)}
+    if(!mob){var m=document.createElement("p");m.className="wp-msg";m.textContent="Springt hij naar de leads? Klik op de pijltjes onderaan om terug te gaan. Houd hem vast: druk op \u201cPauzeknop\u201d en dan op de pauzeknop van het scoreboard.";c.appendChild(m)}
     p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on")}
   var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",function(){var u=saved();if(!u)ui();else view(u)});
   window.frScoreboard={parse:parse,handle:handle};
