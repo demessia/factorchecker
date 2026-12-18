@@ -1273,7 +1273,7 @@ fitPage();
     var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",function(){shut();p.textContent=""});
     r.appendChild(n);h.appendChild(t);h.appendChild(x);c.appendChild(h);c.appendChild(r);
     var wr=document.createElement("div");wr.className="sb-wr";var f=document.createElement("iframe");f.className="sb-if";f.src=u;f.title="Scoreboard";f.setAttribute("referrerpolicy","no-referrer");wr.appendChild(f);c.appendChild(wr);
-    function fit(){var W=wr.clientWidth,H=wr.clientHeight;if(!W||!H)return;var D=1500,k=Math.min(1,W/D);f.style.width=(W/k)+"px";f.style.height=(H/k)+"px";f.style.transform="scale("+k+")"}
+    function fit(){var W=wr.clientWidth,H=wr.clientHeight;if(!W||!H)return;var D=2100,V=.62,k=Math.min(1,W/(D*V));f.style.width=D+"px";f.style.height=(H/k)+"px";f.style.transform="scale("+k+")"}
     if(window.ResizeObserver)new ResizeObserver(fit).observe(wr);else window.addEventListener("resize",fit);setTimeout(fit,0);
     var m=document.createElement("p");m.className="wp-msg";m.textContent="Blijft de pagina leeg of klopt hij niet? Gebruik dan \u201cNieuw tabblad\u201d.";c.appendChild(m);
     p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on")}
