@@ -1277,7 +1277,7 @@ fitPage();
     if(window.ResizeObserver)new ResizeObserver(fit).observe(wr);else window.addEventListener("resize",fit);setTimeout(fit,0);
     var m=document.createElement("p");m.className="wp-msg";m.textContent="Tip: draai je telefoon voor een groter beeld. Blijft de pagina leeg? Gebruik dan \u201cNieuw tabblad\u201d.";c.appendChild(m);
     p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on")}
-  var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",function(){var u=saved();if(u)view(u);else ui()});
+  var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",function(){var u=saved();if(u)go(u);else ui()});
   window.frScoreboard={parse:parse,handle:handle};
 })();
 </script>
