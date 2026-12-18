@@ -224,7 +224,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .tile.hl small{color:var(--accent);font-weight:600}
 .tile.hl strong.pos{color:var(--accent)}
 .tile.hl strong.neg{color:var(--bad,#b3261e)}
-@media (min-width:1000px) and (min-height:560px){.wat .tiles{margin-top:auto;gap:clamp(8px,1.4vh,14px)}}
+@media (min-width:1000px) and (min-height:560px){.wat .tiles{margin-top:0!important;gap:clamp(8px,1.4vh,14px)}.wat>.row{margin-bottom:0!important}.wat>.timer{margin-top:auto!important;margin-bottom:auto!important}}
 .no10 .mtm,.timer.no10,.wat.no10{display:none!important}
 @media (min-width:1000px){.grid.no10{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
 .timer{margin-top:12px;display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:border-color .2s;min-width:0}
@@ -548,7 +548,9 @@ html.wp-on{overflow:hidden}
 .wp-r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.wp-r strong{font:700 1rem var(--mono);font-variant-numeric:tabular-nums}.wp-r small{color:var(--muted);font-size:.72rem}
 .wp-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.wp-m{display:flex;flex-wrap:wrap;gap:2px 12px}.wp-m span{white-space:nowrap}.wp-fc{color:var(--accent);font-weight:700}.wp-m2{font-size:.76rem}.wp-paid{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}.wp-paid input{width:17px;height:17px;accent-color:var(--accent)}.wp-row.paid{opacity:.8}.wp-row.paid .wp-paid{color:var(--accent)}
 .wp-wait{color:var(--muted);font-size:.75rem;max-width:190px;text-align:right;line-height:1.3}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
-@media (max-width:600px){.fi:has(.sb-v){padding:0}.sb-v{padding:12px 8px!important;max-width:none!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border:0!important}}
+.sb-m{position:fixed;left:0;top:0;width:100vw;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;border:0!important;padding:8px 10px!important;box-sizing:border-box}
+.sb-m .fi-h{gap:8px;margin:0 0 8px;align-items:center}.sb-m .fi-h h2{font-size:1rem;margin:0}.sb-m .sb-bt{margin:0;flex:1;justify-content:flex-end}.sb-m .sb-bt .wp-b{height:30px;padding:0 9px;font-size:.74rem;margin:0}
+.sb-m.sb-rot{width:100dvh;height:100vw!important;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 .sb-v{max-width:min(97vw,1600px);width:100%;height:min(94vh,1000px);display:flex;flex-direction:column}.sb-v .fi-h{flex:none}.sb-bt{flex:none;display:flex;align-items:center;gap:8px;margin:0 0 10px}.sb-bt .wp-b{height:32px;padding:0 10px;font-size:.78rem}.sb-wr{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}.sb-if{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}.sb-v .wp-msg{flex:none;margin:8px 0 0;min-height:0;font-size:.8rem}
 .sb-ol{margin:4px 0 12px;padding-left:20px;color:var(--muted);font-size:.9rem;line-height:1.45}.sb-c .wp-b{margin-bottom:10px}.sbopen{background:color-mix(in srgb,#e8b53a 16%,var(--card));color:var(--warn);border-color:transparent}.sbopen:hover{background:color-mix(in srgb,#e8b53a 28%,var(--card))}
 @media (max-width:600px){.sbopen,.sbopen:hover{background:#e8b53a;color:#2a1d00;filter:none}.sbopen:hover{filter:brightness(1.06)}}
@@ -795,9 +797,11 @@ function setTheme(t,save){
   function hdr(){
     var card=document.querySelector(".grid>.card"),on=mq.matches&&innerHeight>=560&&card;
     var tp=document.querySelector(".top");
-    if(!on){tp.style.paddingInline=wm.style.width=wm.style.height=wm.style.maxWidth=sb.style.fontSize=sb.style.whiteSpace=sb.style.maxWidth="";return}
+    var cn=document.querySelector(".corner");
+    if(!on){if(cn){cn.style.width=cn.style.marginRight=cn.style.justifyContent=""}tp.style.paddingInline=wm.style.width=wm.style.height=wm.style.maxWidth=sb.style.fontSize=sb.style.whiteSpace=sb.style.maxWidth="";return}
     var pd=parseFloat(getComputedStyle(card).paddingLeft)||0;tp.style.paddingInline=pd+"px";
     var w=card.offsetWidth-2*pd;
+    var cs3=document.querySelectorAll(".grid>.card"),lc=cs3[cs3.length-1];if(cn&&lc){cn.style.width=lc.offsetWidth+"px";cn.style.marginRight=(-pd)+"px";cn.style.justifyContent="center"}
     wm.style.width=w+"px";wm.style.height="auto";wm.style.maxWidth="none";
     sb.style.whiteSpace="nowrap";sb.style.maxWidth="none";sb.style.fontSize="20px";
     var tw=sl.getBoundingClientRect().width;if(tw>0)sb.style.fontSize=Math.max(12,Math.min(24,20*w/tw*.78)).toFixed(2)+"px";
@@ -1265,19 +1269,24 @@ fitPage();
     f.addEventListener("submit",function(e){e.preventDefault();var v=inp.value.trim();if(!/^https?:\/\//i.test(v)){note.className="wp-msg bad";note.textContent="Dit is geen link. Kopieer de link uit de adresbalk van het scoreboard.";return}try{localStorage.setItem(LK,v)}catch(_){}shut();view(v)});
     c.appendChild(f);c.appendChild(note);p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on");inp.focus()}
   function view(u){
-    var p=box(),c=document.createElement("div");c.className="fi-c sb-v";p.textContent="";
+    var p=box(),mob=matchMedia("(max-width:600px),(max-height:520px)").matches,c=document.createElement("div");c.className="fi-c sb-v"+(mob?" sb-m":"");p.textContent="";
+    function mk(tx,cl,fn){var b=document.createElement("button");b.type="button";b.className=cl;b.textContent=tx;b.addEventListener("click",fn);return b}
     var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent="Scoreboard";
     var r=document.createElement("div");r.className="sb-bt";
-    var n=document.createElement("button");n.type="button";n.className="wp-b ghost";n.textContent="Nieuw tabblad";n.addEventListener("click",function(){go(u)});
-    var w=document.createElement("button");w.type="button";w.className="wp-b ghost";w.textContent="Link wijzigen";w.addEventListener("click",ui);
-    var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",function(){shut();p.textContent=""});
-    r.appendChild(n);h.appendChild(t);h.appendChild(x);c.appendChild(h);c.appendChild(r);
-    var wr=document.createElement("div");wr.className="sb-wr";var f=document.createElement("iframe");f.className="sb-if";f.src=u;f.title="Scoreboard";f.setAttribute("referrerpolicy","no-referrer");wr.appendChild(f);c.appendChild(wr);
+    var wr=document.createElement("div");wr.className="sb-wr";
+    var away=false,pz=mk("Pauzeknop","wp-b ghost",function(){away=!away;pz.textContent=away?"Terug":"Pauzeknop";wr.scrollTo({left:away?wr.scrollWidth:0,behavior:"smooth"})});
+    var n=mk("Nieuw tabblad","wp-b ghost",function(){go(u)});
+    var x=mk("\u2715","fi-x",function(){shut();p.textContent="";removeEventListener("resize",rot);removeEventListener("orientationchange",rot)});x.setAttribute("aria-label","Sluiten");
+    r.appendChild(pz);r.appendChild(n);
+    if(mob){h.appendChild(t);h.appendChild(r);h.appendChild(x);c.appendChild(h)}else{h.appendChild(t);h.appendChild(x);c.appendChild(h);c.appendChild(r)}
+    var f=document.createElement("iframe");f.className="sb-if";f.src=u;f.title="Scoreboard";f.setAttribute("referrerpolicy","no-referrer");wr.appendChild(f);c.appendChild(wr);
     function fit(){var W=wr.clientWidth,H=wr.clientHeight;if(!W||!H)return;var D=2100,V=.58,k=Math.min(1,W/(D*V));f.style.width=D+"px";f.style.height=(H/k)+"px";f.style.transform="scale("+k+")"}
     if(window.ResizeObserver)new ResizeObserver(fit).observe(wr);else window.addEventListener("resize",fit);setTimeout(fit,0);
-    var m=document.createElement("p");m.className="wp-msg";m.textContent="Blijft de pagina leeg of klopt hij niet? Gebruik dan \u201cNieuw tabblad\u201d.";c.appendChild(m);
+    function rot(){c.classList.toggle("sb-rot",mob&&innerHeight>innerWidth)}
+    if(mob){rot();addEventListener("resize",rot);addEventListener("orientationchange",rot)}
+    if(!mob){var m=document.createElement("p");m.className="wp-msg";m.textContent="Pauzeren: druk op \u201cPauzeknop\u201d en dan op de pauzeknop van het scoreboard. Klopt het niet? Gebruik \u201cNieuw tabblad\u201d.";c.appendChild(m)}
     p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on")}
-  var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",function(){var u=saved();if(!u)ui();else if(matchMedia("(max-width:600px)").matches)go(u);else view(u)});
+  var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",function(){var u=saved();if(!u)ui();else view(u)});
   window.frScoreboard={parse:parse,handle:handle};
 })();
 </script>
