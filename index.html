@@ -1250,12 +1250,13 @@ fitPage();
     var t=e.clipboardData&&e.clipboardData.getData("text");if(!t||!/scores\s+(dag|week)/i.test(t))return;
     e.preventDefault();handle(t)});
   var LK="fr-sblink";
-  function saved(){try{var v=localStorage.getItem(LK)||"";return /^https?:\/\//i.test(v)?v:""}catch(e){return ""}}
+  var DEF="https://salesserver.steam.eu.com/mm/scoreboards/rtd/RTD_View.aspx?p=ZWRkYjg2NDYtM2M0Yi00NmY2LThkMTA%C4%8BDEwOGJmNj%C4%82%C4%8CRmLjE3%C4%A7c%C4%B0zc%C4%93zMy%C4%88QueyJkIjo%C4%B9SwiYyI6%C5%81U%C4%B7DgzIi%C5%86bS%C5%8A%C5%81QiLCJ1SU%C5%99OiIwNWEx%C4%84gy%C4%B803ZmIx%C4%98Q4M%C4%B4tYmU%C4%8Fy1kODZhM%C4%89%C5%ACGZ%C6%80DU%C5%9A%C5%9Cp%C4%B5Rhc2hib2FyZEN%C6%92m91%C6%93Vs%C5%81p0cnVl%C5%9BJ%C6%8F1ZpZXciOnRydWV9&pid=25&scRTDToken=%2Fo0koH4Ki%2Bx4tEib9jjWxUKNXPmASUsoZ2cllLCv5usYo1%2FILp3Jgm9aMj0HKaHEjcXLfzhDFSZZH2QBdqrsxhmt%2F%2F0gCGmXy2BCra%2BJKsotkuxDR5P%2B1WJvoEJxYzWMFeSpRdyI1RkuNV7qIxYoDW3uVQgDiTO%2FMlh6KDJDjcA%3D";
+  function saved(){try{var v=localStorage.getItem(LK)||"";return /^https?:\/\//i.test(v)?v:DEF}catch(e){return DEF}}
   function go(u){var w=window.open(u,"_blank");if(w){try{w.opener=null}catch(e){}}else location.href=u}
   function ui(){
     var p=box(),c=document.createElement("div");c.className="fi-c sb-c";p.textContent="";
     var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent="Scoreboard";var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",shut);h.appendChild(t);h.appendChild(x);c.appendChild(h);
-    var sub=document.createElement("p");sub.className="fi-ex";sub.textContent="Plak hier eenmalig je scoreboardlink. Daarna opent deze knop meteen je scoreboard.";c.appendChild(sub);
+    var sub=document.createElement("p");sub.className="fi-ex";sub.textContent="Plak hier een andere scoreboardlink.";c.appendChild(sub);
     var f=document.createElement("form");f.noValidate=true;var inp=document.createElement("input");inp.type="url";inp.className="wp-ta";inp.placeholder="https://\u2026";inp.setAttribute("aria-label","Scoreboardlink");inp.autocomplete="off";inp.style.height="44px";
     var b=document.createElement("button");b.type="submit";b.className="wp-send";b.textContent="Opslaan en openen";f.appendChild(inp);f.appendChild(b);
     var note=document.createElement("p");note.className="wp-msg";note.textContent="De link blijft alleen op dit apparaat.";
@@ -1266,7 +1267,7 @@ fitPage();
     var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent="Scoreboard";
     var r=document.createElement("div");r.className="sb-bt";
     var n=document.createElement("button");n.type="button";n.className="wp-b ghost";n.textContent="Nieuw tabblad";n.addEventListener("click",function(){go(u)});
-    var w=document.createElement("button");w.type="button";w.className="wp-b ghost";w.textContent="Link wijzigen";w.addEventListener("click",function(){try{localStorage.removeItem(LK)}catch(e){}ui()});
+    var w=document.createElement("button");w.type="button";w.className="wp-b ghost";w.textContent="Link wijzigen";w.addEventListener("click",ui);
     var x=document.createElement("button");x.type="button";x.className="fi-x";x.setAttribute("aria-label","Sluiten");x.textContent="\u2715";x.addEventListener("click",function(){shut();p.textContent=""});
     r.appendChild(n);r.appendChild(w);h.appendChild(t);h.appendChild(x);c.appendChild(h);c.appendChild(r);
     var f=document.createElement("iframe");f.className="sb-if";f.src=u;f.title="Scoreboard";f.setAttribute("referrerpolicy","no-referrer");c.appendChild(f);
