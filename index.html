@@ -1423,9 +1423,9 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var r=await fetch(SBU+(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password"),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pw})});
     var j={};try{j=await r.json()}catch(e){}
     if(!r.ok){var m=(j.msg||j.error_description||j.message||"").toString();
-      if(/invalid login/i.test(m))m="E-mail of wachtwoord klopt niet.";else if(/already|registered/i.test(m))m="Er bestaat al een account met dit e-mailadres. Log in.";else if(/password/i.test(m)&&/6|short|least/i.test(m))m="Kies een wachtwoord van minstens 6 tekens.";else if(!m)m="Dat lukte niet. Probeer het opnieuw.";
+      if(/not confirmed/i.test(m))m="Dit e-mailadres is nog niet bevestigd. De bevestiging staat in Supabase nog aan: zet die uit en maak het account opnieuw.";else if(/invalid login/i.test(m))m="E-mail of wachtwoord klopt niet.";else if(/already|registered/i.test(m))m="Er bestaat al een account met dit e-mailadres. Log in.";else if(/password/i.test(m)&&/6|short|least/i.test(m))m="Kies een wachtwoord van minstens 6 tekens.";else if(!m)m="Dat lukte niet. Probeer het opnieuw.";
       throw new Error(m)}
-    if(!j.access_token)throw new Error("Account gemaakt. Bevestig je e-mail en log daarna in.");
+    if(!j.access_token)throw new Error("Account gemaakt, maar Supabase wil eerst een e-mailbevestiging. Zet in Supabase \"Confirm email\" uit en maak het account opnieuw.");
     setS(j)}
   async function sbPush(k,doc){var r=await sbf("/rest/v1/weeks?on_conflict=user_id,start",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{start:k,data:doc,updated:new Date().toISOString()}])});if(!r.ok)throw new Error("push")}
   async function sbSync(){
