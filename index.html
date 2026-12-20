@@ -402,16 +402,16 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wat .tile strong{font-size:clamp(1.1rem,2.6vh,1.5rem)}
 .wat .tile.wide{align-items:center}
 }
-.chips button[data-a="5.5"]{background:color-mix(in srgb,var(--bad) 20%,var(--card));color:var(--bad)}
+.chips button[data-a="6"]{background:color-mix(in srgb,var(--bad) 20%,var(--card));color:var(--bad)}
 .chips button[data-a="8"]{background:color-mix(in srgb,#e8b53a 16%,var(--card));color:var(--warn)}
-.chips button[data-a="10"]{background:var(--accent-soft);color:var(--accent)}
+.chips button[data-a="12"]{background:var(--accent-soft);color:var(--accent)}
 /* hover-animaties (alleen apparaten met muis) */
 .chips button,.wk,.tm-btns button,.who-row button{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s,color .18s,filter .18s}
 @media (hover:hover){
 .chips button:hover{transform:translateY(-2px)}
-.chips button[data-a="5.5"]:hover{background:var(--bad);color:var(--card);box-shadow:0 6px 14px -6px var(--bad)}
+.chips button[data-a="6"]:hover{background:var(--bad);color:var(--card);box-shadow:0 6px 14px -6px var(--bad)}
 .chips button[data-a="8"]:hover{background:#d99a1c;color:#fff;box-shadow:0 6px 14px -6px #d99a1c}
-.chips button[data-a="10"]:hover{background:var(--accent);color:var(--card);box-shadow:0 6px 14px -6px var(--accent)}
+.chips button[data-a="12"]:hover{background:var(--accent);color:var(--card);box-shadow:0 6px 14px -6px var(--accent)}
 .chips button:active{transform:translateY(0) scale(.96)}
 .wk:hover,.tm-btns button:hover{transform:translateY(-1px);box-shadow:0 6px 14px -7px currentColor;filter:brightness(1.08)}
 .wk:active,.tm-btns button:active{transform:translateY(0) scale(.98)}
@@ -455,9 +455,9 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .chips button{transition:translate .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,background-color .18s,color .18s,filter .18s,transform .18s}
 @media (hover:hover){
 .chips button:hover{translate:0 -5px;box-shadow:0 14px 20px -10px rgba(0,0,0,.35)}
-.chips button[data-a="5.5"]:hover{box-shadow:0 14px 20px -9px var(--bad)}
+.chips button[data-a="6"]:hover{box-shadow:0 14px 20px -9px var(--bad)}
 .chips button[data-a="8"]:hover{box-shadow:0 14px 20px -9px #d99a1c}
-.chips button[data-a="10"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
+.chips button[data-a="12"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
 .chips button:active{translate:0 0;box-shadow:0 2px 4px -2px rgba(0,0,0,.3)}
 }
 @media (prefers-reduced-motion:reduce){.chips button:hover{translate:none}}
@@ -636,7 +636,7 @@ html.wp-on{overflow:hidden}
           <div>
             <label for="sales">Totale sales<span class="lg"> (per week, opgeteld)</span></label>
             <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
-            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="5.5">+€5,50</button><button type="button" data-a="8">+€8</button><button type="button" data-a="10">+€10</button></div>
+            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="12">+€12</button></div>
           </div>
           <div class="mtm" id="mtm" data-s="idle" data-l="ok">
             <label for="mtmin">Extra beltijd (timer)</label>
@@ -1135,8 +1135,8 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
 (function(){var cs=[].slice.call(document.querySelectorAll(".chips button"));if(!cs.length)return;
   function best(b,cap){var lo=8,hi=cap;b.style.fontSize=hi+"px";if(b.scrollWidth<=b.clientWidth)return hi;for(var k=0;k<7;k++){var m=(lo+hi)/2;b.style.fontSize=m+"px";if(b.scrollWidth>b.clientWidth)hi=m;else lo=m}return lo}
   function fit(){if(!cs[0].parentNode.offsetParent)return;var cap=parseFloat(getComputedStyle($("sales")).fontSize)||18;
-    var fs=cs.map(function(b){return best(b,cap)}),mo=1e9;cs.forEach(function(b,i){if(b.getAttribute("data-a")!=="5.5")mo=Math.min(mo,fs[i]*.9)});
-    cs.forEach(function(b,i){b.style.fontSize=(Math.floor((b.getAttribute("data-a")==="5.5"?fs[i]*.74:mo)*10)/10)+"px"})}
+    var fs=cs.map(function(b){return best(b,cap)}),mo=1e9;cs.forEach(function(b,i){if(b.getAttribute("data-a")!=="6")mo=Math.min(mo,fs[i]*.9)});
+    cs.forEach(function(b,i){b.style.fontSize=(Math.floor((b.getAttribute("data-a")==="6"?fs[i]*.74:mo)*10)/10)+"px"})}
   window.fitChips=fit;fit();addEventListener("resize",function(){setTimeout(fit,90)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   var o=window.fitPage;if(o){window.fitPage=function(){o();fit()}}})();
 
