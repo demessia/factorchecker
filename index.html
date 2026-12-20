@@ -1480,7 +1480,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function privS(){
     if(CLOUD)return;var pr=document.querySelector(".privacy");if(!pr||!pr.firstChild||pr.firstChild.nodeType!==3)return;var lg=pr.querySelector(".long");
     if(!PV)PV={a:pr.firstChild.nodeValue,b:lg?lg.textContent:""};
-    pr.firstChild.nodeValue=S?"\ud83d\udd12 Je weken staan in je eigen account.":PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien.":PV.b}
+    pr.firstChild.nodeValue=S?"\ud83d\udd12 Je weken staan in je eigen account.":PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien. Je e-mailadres gebruiken we alleen om in te loggen.":PV.b}
   function lbl(){var b=$("lg-open");if(!b)return;var t=S?"Account":"Inloggen";b.setAttribute("aria-label",t);b.title=t;var sp=b.querySelector("span");if(sp)sp.textContent=t}
   function openAcct(){if(!P)build();view=S?"acct":"login";ST={};$("wp-h").textContent=S?"Account":"Inloggen";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
   function paintAcct(){
@@ -1499,6 +1499,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     $("wp-h").textContent=up?"Account maken":"Inloggen";
     if(ST.note)body.appendChild(el("p","wp-msg bad",ST.note));
     body.appendChild(el("p","wp-sub","Bewaar je weken en scores op al je apparaten."));
+    body.appendChild(el("p","wp-msg","Je e-mailadres gebruiken we alleen om in te loggen en wordt niet gedeeld."));
     var f=el("form","wp-lf"),em=el("input","wp-in"),pw=el("input","wp-in"),msg=el("p","wp-msg");
     em.type="email";em.placeholder="E-mailadres";em.autocomplete="email";em.required=true;em.setAttribute("aria-label","E-mailadres");
     pw.type="password";pw.placeholder="Wachtwoord";pw.autocomplete=up?"new-password":"current-password";pw.required=true;pw.minLength=6;pw.setAttribute("aria-label","Wachtwoord");
