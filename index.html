@@ -38,7 +38,7 @@ h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mut
 .home:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 h1 .wordmark{display:block;height:clamp(1.5rem,4.2vw,2.1rem);width:auto;max-width:100%;margin:6px 0 10px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.corner{flex:none;display:flex;align-items:center;gap:10px;margin-top:4px}
+.corner{flex:none;display:flex;align-items:center;gap:8px;margin-top:4px}
 h1{line-height:1}
 .theme{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
 .theme button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;color:var(--muted)}
@@ -526,10 +526,11 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 html.fi-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.fi-b{transition:none}}
 .wkopen{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--accent);font:700 .85rem var(--display);white-space:nowrap;transition:background-color .18s,box-shadow .18s,transform .18s}
+#lg-open{width:38px;min-width:38px;flex:none;padding:0;justify-content:center}#lg-open span{display:none}
 .wkopen[hidden]{display:none}
 .wkopen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wkopen:hover{background:var(--accent-soft)}.wkopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:600px){.top{grid-template-columns:1fr auto auto!important;grid-template-areas:"wm sb theme" "sub sub sub"!important}.top.has-wk{grid-template-columns:1fr auto auto auto!important;grid-template-areas:"wm wk sb theme" "sub sub sub sub"!important}.wkopen{width:42px;height:42px;padding:0;justify-content:center}#wp-open{grid-area:wk}#sb-open{grid-area:sb}.wkopen span{display:none}}
+@media (max-width:600px){.top{grid-template-columns:1fr auto auto!important;grid-template-areas:"wm sb theme" "sub sub sub"!important}.top.has-wk{grid-template-columns:1fr auto auto auto!important;grid-template-areas:"wm sb wk theme" "sub sub sub sub"!important}.wkopen{width:42px;height:42px;padding:0;justify-content:center}#wp-open{grid-area:wk}#sb-open{grid-area:sb}#lg-open{grid-area:lg}.top.has-lg{grid-template-columns:1fr auto auto auto!important;grid-template-areas:"wm sb theme lg" "sub sub sub sub"!important}.top.has-wk.has-lg{grid-template-columns:1fr auto auto auto auto!important;grid-template-areas:"wm sb wk theme lg" "sub sub sub sub sub"!important}.wkopen span{display:none}}
 @media (max-width:340px){.theme{min-width:65.2px}}
 html.wp-on{overflow:hidden}
 .wp{position:fixed;inset:0;z-index:60;background:rgba(10,20,15,.5);display:grid;place-items:center;padding:16px;overscroll-behavior:contain}
@@ -588,13 +589,14 @@ html.wp-on{overflow:hidden}
       <p class="sub"><span class="l">Zie direct je factor, uurtarief en vergoeding.</span><span class="s">Zie direct je factor en vergoeding.</span></p>
     </div>
     <div class="corner">
-      <button type="button" class="wkopen" id="wp-open" hidden aria-label="Weken en factuur" title="Weken en factuur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14.5h3"/></svg><span>Weken</span></button>
       <button type="button" class="wkopen sbopen" id="sb-open" aria-label="Scoreboard overnemen" title="Scoreboard overnemen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Scoreboard</span></button>
+      <button type="button" class="wkopen" id="wp-open" hidden aria-label="Weken en factuur" title="Weken en factuur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14.5h3"/></svg><span>Weken</span></button>
       <div class="theme" role="radiogroup" aria-label="Weergave">
         <button type="button" role="radio" data-t="light" aria-label="Dag" title="Dag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
         <button type="button" role="radio" data-t="system" aria-label="Systeem" title="Volg systeem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
         <button type="button" role="radio" data-t="dark" aria-label="Nachtstand" title="Nachtstand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       </div>
+      <button type="button" class="wkopen" id="lg-open" hidden aria-label="Inloggen" title="Inloggen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Inloggen</span></button>
     </div>
   </header>
 
@@ -802,7 +804,7 @@ function setTheme(t,save){
     if(!on){if(cn){cn.style.width=cn.style.marginRight=cn.style.justifyContent=""}tp.style.paddingInline=wm.style.width=wm.style.height=wm.style.maxWidth=sb.style.fontSize=sb.style.whiteSpace=sb.style.maxWidth="";return}
     var pd=parseFloat(getComputedStyle(card).paddingLeft)||0;tp.style.paddingInline=pd+"px";
     var w=card.offsetWidth-2*pd;
-    var cs3=document.querySelectorAll(".grid>.card"),lc=cs3[cs3.length-1];if(cn&&lc){cn.style.width=lc.offsetWidth+"px";cn.style.marginRight=(-pd)+"px";cn.style.justifyContent="center"}
+    var cs3=[].filter.call(document.querySelectorAll(".grid>.card"),function(e){return e.offsetWidth>0}),lc=cs3[cs3.length-1];if(cn&&!lc){cn.style.width=cn.style.marginRight=cn.style.justifyContent=""}if(cn&&lc){cn.style.width=lc.offsetWidth+"px";cn.style.marginRight=(-pd)+"px";cn.style.justifyContent="center"}
     wm.style.width=w+"px";wm.style.height="auto";wm.style.maxWidth="none";
     sb.style.whiteSpace="nowrap";sb.style.maxWidth="none";sb.style.fontSize="20px";
     var tw=sl.getBoundingClientRect().width;if(tw>0)sb.style.fontSize=Math.max(12,Math.min(24,20*w/tw*.78)).toFixed(2)+"px";
@@ -1465,22 +1467,23 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(CLOUD)return;var pr=document.querySelector(".privacy");if(!pr||!pr.firstChild||pr.firstChild.nodeType!==3)return;var lg=pr.querySelector(".long");
     if(!PV)PV={a:pr.firstChild.nodeValue,b:lg?lg.textContent:""};
     pr.firstChild.nodeValue=S?"\ud83d\udd12 Je weken staan in je eigen account.":PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien.":PV.b}
-  function acct(){
-    var d=el("div","wp-acct");
-    if(S){d.appendChild(el("span","wp-acm","Ingelogd als "+(S.email||"jou")+". Je weken staan op al je apparaten."));d.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();paint()}))}
-    else{d.appendChild(el("span","wp-acm","Log in om je weken en scores op al je apparaten te bewaren."));d.appendChild(btn("Inloggen","wp-b",function(){view="login";ST={};paint()}))}
-    return d}
+  function lbl(){var b=$("lg-open");if(!b)return;var t=S?"Account":"Inloggen";b.setAttribute("aria-label",t);b.title=t;var sp=b.querySelector("span");if(sp)sp.textContent=t}
+  function openAcct(){if(!P)build();view=S?"acct":"login";ST={};$("wp-h").textContent=S?"Account":"Inloggen";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
+  function paintAcct(){
+    body.appendChild(el("p","wp-sub","Ingelogd als "+(S&&S.email||"jou")+"."));
+    body.appendChild(el("p","wp-sub","Je weken, scores en statistieken staan in je account en op al je apparaten."));
+    body.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}))}
   function paintLogin(){
     var up=!!ST.up;
-    body.appendChild(btn("\u2190 Terug","wp-back",function(){view="list";paint()}));
     body.appendChild(el("h3","wp-lh",up?"Account maken":"Inloggen"));
+    body.appendChild(el("p","wp-sub","Bewaar je weken en scores op al je apparaten."));
     var f=el("form","wp-lf"),em=el("input","wp-in"),pw=el("input","wp-in"),msg=el("p","wp-msg");
     em.type="email";em.placeholder="E-mailadres";em.autocomplete="email";em.required=true;em.setAttribute("aria-label","E-mailadres");
     pw.type="password";pw.placeholder="Wachtwoord";pw.autocomplete=up?"new-password":"current-password";pw.required=true;pw.minLength=6;pw.setAttribute("aria-label","Wachtwoord");
     var go=el("button","wp-b",up?"Account maken":"Inloggen");go.type="submit";
     f.appendChild(em);f.appendChild(pw);f.appendChild(go);f.appendChild(msg);
     f.addEventListener("submit",async function(e){e.preventDefault();go.disabled=true;msg.className="wp-msg";msg.textContent="Even geduld\u2026";
-      try{await sbAuth(up,em.value.trim(),pw.value);view="list";privS();paint();try{await sbSync()}catch(x){}}
+      try{await sbAuth(up,em.value.trim(),pw.value);view="acct";lbl();privS();$("wp-h").textContent="Account";paint();try{await sbSync()}catch(x){}}
       catch(x){msg.className="wp-msg bad";msg.textContent=x.message||"Dat lukte niet.";go.disabled=false}});
     body.appendChild(f);
     body.appendChild(btn(up?"Heb je al een account? Inloggen":"Nog geen account? Maak er een","wp-lnk",function(){ST.up=!up;paint()}));
@@ -1490,9 +1493,10 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(!body)return;body.textContent="";
     if(view==="inv"){paintInv();return}
     if(view==="login"){paintLogin();return}
+    if(view==="acct"){paintAcct();return}
     var cur=wkey(),keys=sortedKeys(),list=el("div","wp-list");
     if(CLOUD&&!SETT)body.appendChild(el("p","wp-warn","Factuurgegevens ontbreken nog. Vraag Claude ze in te stellen."));
-    if(SBON&&!CLOUD){body.appendChild(acct());privS()}
+    if(SBON&&!CLOUD)privS();
     var last=CLOUD&&SETT&&SETT.lastNmWeek?SETT.lastNmWeek:null;
     body.appendChild(el("p","wp-sub","Elke week wordt automatisch bijgehouden"+(CLOUD||S?". ":" op dit apparaat. ")+(last?"Laatst verstuurde factuur: week "+last+".":"")));
     keys.forEach(function(k){
@@ -1587,6 +1591,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   }
   if(SBON&&S)privS();
   if(SBON&&S)setTimeout(function(){sbSync().catch(function(){})},800);
+  var lo=$("lg-open");if(lo&&SBON&&!CLOUD){lo.hidden=false;document.querySelector(".top").classList.add("has-lg");lo.addEventListener("click",openAcct);lbl()}
   var ob=$("wp-open");ob.hidden=false;document.querySelector(".top").classList.add("has-wk");ob.addEventListener("click",open);if(window.fitPage)fitPage();
   if(window.claude&&typeof claude.use==="function")Promise.all([claude.use("db"),claude.use("user"),claude.use("mcp")]).then(async function(r){
     var db=r[0],user=r[1],mcp=r[2];if(!db||!user||!mcp)return;
