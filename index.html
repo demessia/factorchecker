@@ -1420,13 +1420,28 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(r.status===401){await refresh();opt.headers.Authorization="Bearer "+S.at;r=await fetch(SBU+path,opt)}
     return r}
   async function sbAuth(up,email,pw){
-    var r=await fetch(SBU+(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password"),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pw})});
+    var r=await fetch(SBU+(up?"/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+location.pathname):"/auth/v1/token?grant_type=password"),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pw})});
     var j={};try{j=await r.json()}catch(e){}
     if(!r.ok){var m=(j.msg||j.error_description||j.message||"").toString();
-      if(/not confirmed/i.test(m))m="Dit e-mailadres is nog niet bevestigd. De bevestiging staat in Supabase nog aan: zet die uit en maak het account opnieuw.";else if(/invalid login/i.test(m))m="E-mail of wachtwoord klopt niet.";else if(/already|registered/i.test(m))m="Er bestaat al een account met dit e-mailadres. Log in.";else if(/password/i.test(m)&&/6|short|least/i.test(m))m="Kies een wachtwoord van minstens 6 tekens.";else if(!m)m="Dat lukte niet. Probeer het opnieuw.";
+      if(/not confirmed/i.test(m)){var e2=new Error("Dit e-mailadres is nog niet bevestigd. Open de link in de mail, of vraag hieronder een nieuwe aan.");e2.unconf=1;throw e2}else if(/invalid login/i.test(m))m="E-mail of wachtwoord klopt niet.";else if(/already|registered/i.test(m))m="Er bestaat al een account met dit e-mailadres. Log in.";else if(/password/i.test(m)&&/6|short|least/i.test(m))m="Kies een wachtwoord van minstens 6 tekens.";else if(!m)m="Dat lukte niet. Probeer het opnieuw.";
       throw new Error(m)}
-    if(!j.access_token)throw new Error("Account gemaakt, maar Supabase wil eerst een e-mailbevestiging. Zet in Supabase \"Confirm email\" uit en maak het account opnieuw.");
+    if(!j.access_token){ST.pend=email;return"pend"}
     setS(j)}
+  async function sbVerify(email,code){
+    var r=await fetch(SBU+"/auth/v1/verify",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({type:"signup",email:email,token:code})});
+    var j={};try{j=await r.json()}catch(e){}
+    if(!r.ok||!j.access_token)throw new Error("Die code klopt niet of is verlopen. Vraag een nieuwe aan.");
+    setS(j)}
+  async function sbResend(email){
+    var r=await fetch(SBU+"/auth/v1/resend?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({type:"signup",email:email})});
+    if(!r.ok)throw new Error("Opnieuw versturen lukte niet. Probeer het over een minuut nog eens.")}
+  async function sbHash(){
+    var h=location.hash||"";if(h.indexOf("access_token=")<0&&h.indexOf("error_code=")<0)return;
+    var p=new URLSearchParams(h.replace(/^#/,""));try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+    if(p.get("access_token")){setS({access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),expires_in:+p.get("expires_in")||3600});
+      try{var r=await sbf("/auth/v1/user");var u=await r.json();if(u&&u.email){S.email=u.email;localStorage.setItem("fr-sb",JSON.stringify(S))}}catch(e){}
+      ST.hashOk=1}
+    else ST.hashErr=1}
   async function sbPush(k,doc){var r=await sbf("/rest/v1/weeks?on_conflict=user_id,start",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{start:k,data:doc,updated:new Date().toISOString()}])});if(!r.ok)throw new Error("push")}
   async function sbSync(){
     var r=await sbf("/rest/v1/weeks?select=start,data&order=start.desc");if(!r.ok)throw new Error("pull");
@@ -1472,9 +1487,24 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     body.appendChild(el("p","wp-sub","Ingelogd als "+(S&&S.email||"jou")+"."));
     body.appendChild(el("p","wp-sub","Je weken, scores en statistieken staan in je account en op al je apparaten."));
     body.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}))}
+  function paintPend(){
+    $("wp-h").textContent="Bevestig je e-mail";
+    body.appendChild(el("p","wp-sub","We hebben een mail gestuurd naar "+ST.pend+". Klik op de link in de mail, of vul hier de code uit de mail in."));
+    var f=el("form","wp-lf"),cd=el("input","wp-in"),msg=el("p","wp-msg"),go=el("button","wp-b","Bevestigen");
+    cd.type="text";cd.inputMode="numeric";cd.autocomplete="one-time-code";cd.placeholder="Code uit de mail";cd.required=true;cd.setAttribute("aria-label","Code");go.type="submit";
+    f.appendChild(cd);f.appendChild(go);f.appendChild(msg);
+    f.addEventListener("submit",async function(e){e.preventDefault();go.disabled=true;msg.className="wp-msg";msg.textContent="Even geduld\u2026";
+      try{await sbVerify(ST.pend,cd.value.trim());ST.pend=null;view="acct";lbl();privS();$("wp-h").textContent="Account";paint();try{await sbSync()}catch(x){}}
+      catch(x){msg.className="wp-msg bad";msg.textContent=x.message;go.disabled=false}});
+    body.appendChild(f);
+    body.appendChild(btn("Stuur de mail opnieuw","wp-lnk",async function(){msg.className="wp-msg";msg.textContent="Even geduld\u2026";try{await sbResend(ST.pend);msg.textContent="Nieuwe mail verstuurd."}catch(x){msg.className="wp-msg bad";msg.textContent=x.message}}));
+    body.appendChild(btn("Terug","wp-lnk",function(){ST.pend=null;paint()}));
+    cd.focus()}
   function paintLogin(){
+    if(ST.pend)return paintPend();
     var up=!!ST.up;
     $("wp-h").textContent=up?"Account maken":"Inloggen";
+    if(ST.note)body.appendChild(el("p","wp-msg bad",ST.note));
     body.appendChild(el("p","wp-sub","Bewaar je weken en scores op al je apparaten."));
     var f=el("form","wp-lf"),em=el("input","wp-in"),pw=el("input","wp-in"),msg=el("p","wp-msg");
     em.type="email";em.placeholder="E-mailadres";em.autocomplete="email";em.required=true;em.setAttribute("aria-label","E-mailadres");
@@ -1482,8 +1512,8 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var go=el("button","wp-b",up?"Account maken":"Inloggen");go.type="submit";
     f.appendChild(em);f.appendChild(pw);f.appendChild(go);f.appendChild(msg);
     f.addEventListener("submit",async function(e){e.preventDefault();go.disabled=true;msg.className="wp-msg";msg.textContent="Even geduld\u2026";
-      try{await sbAuth(up,em.value.trim(),pw.value);view="acct";lbl();privS();$("wp-h").textContent="Account";paint();try{await sbSync()}catch(x){}}
-      catch(x){msg.className="wp-msg bad";msg.textContent=x.message||"Dat lukte niet.";go.disabled=false}});
+      try{if(await sbAuth(up,em.value.trim(),pw.value)==="pend"){paint();return}view="acct";lbl();privS();$("wp-h").textContent="Account";paint();try{await sbSync()}catch(x){}}
+      catch(x){if(x.unconf){ST.pend=em.value.trim();paint();return}msg.className="wp-msg bad";msg.textContent=x.message||"Dat lukte niet.";go.disabled=false}});
     body.appendChild(f);
     body.appendChild(btn(up?"Heb je al een account? Inloggen":"Nog geen account? Maak er een","wp-lnk",function(){ST.up=!up;paint()}));
     em.focus()}
@@ -1592,6 +1622,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   if(SBON&&S)privS();
   if(SBON&&S)setTimeout(function(){sbSync().catch(function(){})},800);
   var lo=$("lg-open");if(lo&&SBON&&!CLOUD){lo.hidden=false;document.querySelector(".top").classList.add("has-lg");lo.addEventListener("click",openAcct);lbl()}
+  if(lo&&SBON&&!CLOUD)sbHash().then(function(){if(ST.hashOk){openAcct();lbl();privS();sbSync().then(paint).catch(function(){})}else if(ST.hashErr){openAcct();ST.up=1;ST.note="Die bevestigingslink is verlopen of al gebruikt. Log in; lukt dat niet, maak het account opnieuw aan en gebruik de code uit de mail.";paint()}})
   var ob=$("wp-open");ob.addEventListener("click",open);if(!(SBON&&!CLOUD)){ob.hidden=false;document.querySelector(".top").classList.add("has-wk")}if(window.fitPage)fitPage();
   if(window.claude&&typeof claude.use==="function")Promise.all([claude.use("db"),claude.use("user"),claude.use("mcp")]).then(async function(r){
     var db=r[0],user=r[1],mcp=r[2];if(!db||!user||!mcp)return;
