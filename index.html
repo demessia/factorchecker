@@ -1482,7 +1482,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(!PV)PV={a:pr.firstChild.nodeValue,b:lg?lg.textContent:""};
     pr.firstChild.nodeValue=S?"\ud83d\udd12 Je weken staan in je eigen account.":PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien. Je e-mailadres gebruiken we alleen om in te loggen.":PV.b}
   function lbl(){var b=$("lg-open");if(!b)return;var t=S?"Account":"Inloggen";b.setAttribute("aria-label",t);b.title=t;var sp=b.querySelector("span");if(sp)sp.textContent=t}
-  function openAcct(){if(!P)build();view=S?"acct":"login";ST={};$("wp-h").textContent=S?"Account":"Inloggen";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
+  function openAcct(){if(!P)build();view=S?"list":"login";ST={};$("wp-h").textContent=S?"Account":"Inloggen";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
   function paintAcct(){
     body.appendChild(el("p","wp-sub","Ingelogd als "+(S&&S.email||"jou")+"."));
     body.appendChild(el("p","wp-sub","Je weken, scores en statistieken staan in je account en op al je apparaten."));
@@ -1506,7 +1506,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var go=el("button","wp-b",up?"Account maken":"Inloggen");go.type="submit";
     f.appendChild(em);f.appendChild(pw);f.appendChild(go);f.appendChild(msg);
     f.addEventListener("submit",async function(e){e.preventDefault();go.disabled=true;msg.className="wp-msg";msg.textContent="Even geduld\u2026";
-      try{if(await sbAuth(up,em.value.trim(),pw.value)==="pend"){paint();return}view="acct";lbl();privS();$("wp-h").textContent="Account";paint();try{await sbSync()}catch(x){}}
+      try{if(await sbAuth(up,em.value.trim(),pw.value)==="pend"){paint();return}view="list";lbl();privS();$("wp-h").textContent="Account";paint();try{await sbSync()}catch(x){}}
       catch(x){if(x.unconf){ST.pend=em.value.trim();paint();return}msg.className="wp-msg bad";msg.textContent=x.message||"Dat lukte niet.";go.disabled=false}});
     body.appendChild(f);
     body.appendChild(btn(up?"Heb je al een account? Inloggen":"Nog geen account? Maak er een","wp-lnk",function(){ST.up=!up;paint()}));
@@ -1514,13 +1514,14 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function sortedKeys(){var k=Object.keys(WEEKS);if(k.indexOf(wkey())<0)k.push(wkey());return k.sort().reverse()}
   function paint(){
     if(!body)return;body.textContent="";
-    var cd=P.querySelector(".wp-card");if(cd)cd.classList.toggle("wp-narrow",view==="login"||view==="acct");
+    var cd=P.querySelector(".wp-card");if(cd)cd.classList.toggle("wp-narrow",view==="login");
     if(view==="inv"){paintInv();return}
     if(view==="login"){paintLogin();return}
     if(view==="acct"){paintAcct();return}
     var cur=wkey(),keys=sortedKeys(),list=el("div","wp-list");
     if(CLOUD&&!SETT)body.appendChild(el("p","wp-warn","Factuurgegevens ontbreken nog. Vraag Claude ze in te stellen."));
     if(SBON&&!CLOUD)privS();
+    if(S&&!CLOUD){var ab=el("div","wp-acct");ab.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||"jou")+". Je weken staan in je account en op al je apparaten."));ab.appendChild(btn("Uitloggen","wp-lnk",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));body.appendChild(ab)}
     var last=CLOUD&&SETT&&SETT.lastNmWeek?SETT.lastNmWeek:null;
     body.appendChild(el("p","wp-sub","Elke week wordt automatisch bijgehouden"+(CLOUD||S?". ":" op dit apparaat. ")+(last?"Laatst verstuurde factuur: week "+last+".":"")));
     keys.forEach(function(k){
