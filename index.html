@@ -1631,7 +1631,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     lf.appendChild(list);
     var ac=el("div","dh-box");ac.appendChild(el("h3",null,"Account"));ac.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||"jou")+". Je weken staan in je account en op al je apparaten."));
     ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);
-    var van=Object.assign({email:S.email||""},INV.van||{}),aan=Object.assign({},AAN0,INV.aan||{});
+    var van=Object.assign({email:S.email||""},INV.van||{}),aan=Object.assign({},AAN0,INV.aan||{});if(!aan.tav)aan.tav=AAN0.tav;
     var mb=el("div","dh-box");mb.appendChild(el("h3",null,"Mijn factuurgegevens"));mb.appendChild(el("p","wp-sub","Worden op elke factuur ingevuld."));
     var gm=el("div","iv-g one");[["Bedrijfs- of eigen naam","naam"],["T.a.v. (naam)","tav"],["E-mailadres","email"],["Adres","adres"],["Postcode en plaats","plaats"],["KVK-nummer","kvk"],["Btw-id","btw"],["IBAN","iban"]].forEach(function(f){gm.appendChild(fld2(f[0],van,f[1]))});mb.appendChild(gm);
     var gk=el("details","dh-d"),sm=el("summary",null,"Factuur aan (Kontect)");gk.appendChild(sm);var ga=el("div","iv-g one");[["Bedrijfsnaam","naam"],["T.a.v. (naam)","tav"],["E-mailadres","email"],["Adres","adres"],["Postcode en plaats","plaats"],["KVK-nummer","kvk"]].forEach(function(f){ga.appendChild(fld2(f[0],aan,f[1]))});gk.appendChild(ga);mb.appendChild(gk);
@@ -1649,7 +1649,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   }
   var INVK="1970-01-01",INV={van:{},aan:{},updated:0};
   try{var iv0=JSON.parse(localStorage.getItem("fr-inv")||"null");if(iv0&&iv0.van)INV=iv0}catch(e){}
-  var AAN0={naam:"Kontect B.V.",tav:"",email:"facturen@kontect.nl",adres:"Osloweg 35 a",plaats:"9723 BG Groningen",kvk:"86091158"};
+  var AAN0={naam:"Kontect B.V.",tav:"Rob Hogenelst",email:"facturen@kontect.nl",adres:"Osloweg 35 a",plaats:"9723 BG Groningen",kvk:"86091158"};
   function saveInv(van,aan){INV={van:van,aan:aan,updated:Date.now()};try{localStorage.setItem("fr-inv",JSON.stringify(INV))}catch(e){}if(SBON&&S)sbPush(INVK,INV).catch(function(){})}
   function pnum2(t){t=String(t==null?"":t).trim().replace(/[\u20ac\s]/g,"");if(!t)return 0;if(t.indexOf(",")>=0)t=t.replace(/\./g,"").replace(",",".");var n=parseFloat(t);return isFinite(n)?n:0}
   function hh(h){var m=Math.round(h*60);return Math.floor(m/60)+":"+pad(m%60)}
@@ -1664,7 +1664,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function paintInv2(){
     var k=pick,cur=wkey(),w=k===cur?Object.assign({start:k,uren:0,sales:0},WEEKS[k]||{},snap()):Object.assign({start:k,uren:0,sales:0},WEEKS[k]||{}),wn=isoWk(k);
     $("wp-h").textContent="Factuur maken";
-    var van=Object.assign({email:S&&S.email||""},INV.van||{}),aan=Object.assign({},AAN0,INV.aan||{});
+    var van=Object.assign({email:S&&S.email||""},INV.van||{}),aan=Object.assign({},AAN0,INV.aan||{});if(!aan.tav)aan.tav=AAN0.tav;
     var td=new Date(),vd=new Date(td);vd.setDate(vd.getDate()+30);
     var F={nr:td.getFullYear()+"-"+pad(td.getMonth()+1)+pad(td.getDate())+"-01",datum:iso(td),verval:iso(vd),omschr:"Werkzaamheden \u2013 NM Week "+wn};
     var inc=el("input","wp-in"),uin=el("input","wp-in"),sin=el("input","wp-in");
