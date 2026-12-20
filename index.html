@@ -1489,17 +1489,10 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     body.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}))}
   function paintPend(){
     $("wp-h").textContent="Bevestig je e-mail";
-    body.appendChild(el("p","wp-sub","We hebben een mail gestuurd naar "+ST.pend+". Klik op de link in de mail, of vul hier de code uit de mail in."));
-    var f=el("form","wp-lf"),cd=el("input","wp-in"),msg=el("p","wp-msg"),go=el("button","wp-b","Bevestigen");
-    cd.type="text";cd.inputMode="numeric";cd.autocomplete="one-time-code";cd.placeholder="Code uit de mail";cd.required=true;cd.setAttribute("aria-label","Code");go.type="submit";
-    f.appendChild(cd);f.appendChild(go);f.appendChild(msg);
-    f.addEventListener("submit",async function(e){e.preventDefault();go.disabled=true;msg.className="wp-msg";msg.textContent="Even geduld\u2026";
-      try{await sbVerify(ST.pend,cd.value.trim());ST.pend=null;view="acct";lbl();privS();$("wp-h").textContent="Account";paint();try{await sbSync()}catch(x){}}
-      catch(x){msg.className="wp-msg bad";msg.textContent=x.message;go.disabled=false}});
-    body.appendChild(f);
+    body.appendChild(el("p","wp-sub","We hebben een mail gestuurd naar "+ST.pend+". Klik op de link in de mail om je account te bevestigen. Kijk ook in je spam."));
+    var msg=el("p","wp-msg");body.appendChild(msg);
     body.appendChild(btn("Stuur de mail opnieuw","wp-lnk",async function(){msg.className="wp-msg";msg.textContent="Even geduld\u2026";try{await sbResend(ST.pend);msg.textContent="Nieuwe mail verstuurd."}catch(x){msg.className="wp-msg bad";msg.textContent=x.message}}));
-    body.appendChild(btn("Terug","wp-lnk",function(){ST.pend=null;paint()}));
-    cd.focus()}
+    body.appendChild(btn("Terug","wp-lnk",function(){ST.pend=null;paint()}));}
   function paintLogin(){
     if(ST.pend)return paintPend();
     var up=!!ST.up;
@@ -1622,7 +1615,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   if(SBON&&S)privS();
   if(SBON&&S)setTimeout(function(){sbSync().catch(function(){})},800);
   var lo=$("lg-open");if(lo&&SBON&&!CLOUD){lo.hidden=false;document.querySelector(".top").classList.add("has-lg");lo.addEventListener("click",openAcct);lbl()}
-  if(lo&&SBON&&!CLOUD)sbHash().then(function(){if(ST.hashOk){openAcct();lbl();privS();sbSync().then(paint).catch(function(){})}else if(ST.hashErr){openAcct();ST.up=1;ST.note="Die bevestigingslink is verlopen of al gebruikt. Log in; lukt dat niet, maak het account opnieuw aan en gebruik de code uit de mail.";paint()}})
+  if(lo&&SBON&&!CLOUD)sbHash().then(function(){if(ST.hashOk){openAcct();lbl();privS();sbSync().then(paint).catch(function(){})}else if(ST.hashErr){openAcct();ST.up=1;ST.note="Die bevestigingslink is verlopen of al gebruikt. Log in; lukt dat niet, vraag een nieuwe mail aan via Account maken.";paint()}})
   var ob=$("wp-open");ob.addEventListener("click",open);if(!(SBON&&!CLOUD)){ob.hidden=false;document.querySelector(".top").classList.add("has-wk")}if(window.fitPage)fitPage();
   if(window.claude&&typeof claude.use==="function")Promise.all([claude.use("db"),claude.use("user"),claude.use("mcp")]).then(async function(r){
     var db=r[0],user=r[1],mcp=r[2];if(!db||!user||!mcp)return;
