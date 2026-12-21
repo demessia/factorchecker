@@ -563,7 +563,6 @@ html.wp-on{overflow:hidden}
 @media (max-width:600px){.chat{flex:none;height:300px}}
 .chat.mini{display:none}.chat.mini.pop{display:flex;position:fixed;right:18px;bottom:18px;width:360px;height:min(440px,72vh);z-index:70;flex:none;margin:0;box-shadow:0 18px 50px -12px rgba(0,0,0,.45)}.ch-c{display:none;all:unset;cursor:pointer;padding:0 4px}.chat.mini .ch-c{display:inline}
 #ch-open{position:relative}
-.wp-tabs{display:flex;gap:4px;padding:3px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin:0 0 12px}.wp-tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:7px 10px;border-radius:99px;font:700 .82rem var(--display);color:var(--muted)}.wp-tab.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .iv-g{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.iv-l{display:flex;flex-direction:column;gap:3px;font-size:.75rem;color:var(--muted);min-width:0}.iv-l .wp-in{width:100%;box-sizing:border-box}.iv-l.full{grid-column:1/-1}.iv-t{margin:16px 0 6px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.iv-b{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
 @media (max-width:600px){.iv-g{grid-template-columns:1fr}}
 .wp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
@@ -1476,7 +1475,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   try{WEEKS=JSON.parse(localStorage.getItem("fr-weeks")||"{}")||{}}catch(e){WEEKS={}}
   var SBU=(window.FR_SB&&FR_SB.url||"").replace(/\/+$/,""),SBK=window.FR_SB&&FR_SB.key||"",SBON=!!(SBU&&SBK),S=null;
   try{S=JSON.parse(localStorage.getItem("fr-sb")||"null")}catch(e){S=null}
-  function setS(j){S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(S&&S.email)||"",phone:(j.user&&j.user.phone)||(S&&S.phone)||""};try{localStorage.setItem("fr-sb",JSON.stringify(S))}catch(e){}}
+  function setS(j){S={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:(j.user&&j.user.email)||(S&&S.email)||""};try{localStorage.setItem("fr-sb",JSON.stringify(S))}catch(e){}}
   function dropS(){S=null;try{localStorage.removeItem("fr-sb")}catch(e){}}
   async function refresh(){
     var r=await fetch(SBU+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:S&&S.rt})});
@@ -1487,22 +1486,21 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var r=await fetch(SBU+path,opt);
     if(r.status===401){await refresh();opt.headers.Authorization="Bearer "+S.at;r=await fetch(SBU+path,opt)}
     return r}
-  function nlPhone(t){t=String(t).replace(/[\s().-]/g,"");if(/^00/.test(t))t="+"+t.slice(2);else if(/^0/.test(t))t="+31"+t.slice(1);else if(/^31/.test(t))t="+"+t;else if(/^6\d{8}$/.test(t))t="+31"+t;return t}
-  async function sbAuth(up,id,pw){var email=id.email||id.phone;
-    var r=await fetch(SBU+(up?"/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+location.pathname):"/auth/v1/token?grant_type=password"),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(Object.assign({password:pw},id))});
+  async function sbAuth(up,email,pw){
+    var r=await fetch(SBU+(up?"/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+location.pathname):"/auth/v1/token?grant_type=password"),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pw})});
     var j={};try{j=await r.json()}catch(e){}
-    if(!r.ok){var m=(j.msg||j.error_description||j.message||"").toString();if(id.phone){if(/disabled|provider|unsupported|sms/i.test(m)&&!/confirmed|invalid login/i.test(m)){throw new Error("Inloggen met telefoonnummer staat nog niet aan. Gebruik voor nu je e-mailadres.")}if(/not confirmed/i.test(m)){var e3=new Error("Dit nummer is nog niet bevestigd.");e3.unconf=1;throw e3}if(/invalid login/i.test(m))throw new Error("Telefoonnummer of wachtwoord klopt niet.");if(/already|registered/i.test(m))throw new Error("Er bestaat al een account met dit nummer. Log in.")}
+    if(!r.ok){var m=(j.msg||j.error_description||j.message||"").toString();
       if(/not confirmed/i.test(m)){var e2=new Error("Dit e-mailadres is nog niet bevestigd. Open de link in de mail, of vraag hieronder een nieuwe aan.");e2.unconf=1;throw e2}else if(/invalid login/i.test(m))m="E-mail of wachtwoord klopt niet.";else if(/already|registered/i.test(m))m="Er bestaat al een account met dit e-mailadres. Log in.";else if(/password/i.test(m)&&/6|short|least/i.test(m))m="Kies een wachtwoord van minstens 6 tekens.";else if(!m)m="Dat lukte niet. Probeer het opnieuw.";
       throw new Error(m)}
-    if(!j.access_token){ST.pend=email;ST.pendPh=!!id.phone;return"pend"}
+    if(!j.access_token){ST.pend=email;return"pend"}
     setS(j)}
-  async function sbVerify(email,code,ph){
-    var r=await fetch(SBU+"/auth/v1/verify",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(ph?{type:"sms",phone:email,token:code}:{type:"signup",email:email,token:code})});
+  async function sbVerify(email,code){
+    var r=await fetch(SBU+"/auth/v1/verify",{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({type:"signup",email:email,token:code})});
     var j={};try{j=await r.json()}catch(e){}
     if(!r.ok||!j.access_token)throw new Error("Die code klopt niet of is verlopen. Vraag een nieuwe aan.");
     setS(j)}
-  async function sbResend(email,ph){
-    var r=await fetch(SBU+"/auth/v1/resend?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(ph?{type:"sms",phone:email}:{type:"signup",email:email})});
+  async function sbResend(email){
+    var r=await fetch(SBU+"/auth/v1/resend?redirect_to="+encodeURIComponent(location.origin+location.pathname),{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({type:"signup",email:email})});
     if(!r.ok)throw new Error("Opnieuw versturen lukte niet. Probeer het over een minuut nog eens.")}
   async function sbHash(){
     var h=location.hash||"";if(h.indexOf("access_token=")<0&&h.indexOf("error_code=")<0)return;
@@ -1551,20 +1549,14 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function privS(){
     if(CLOUD)return;var pr=document.querySelector(".privacy");if(!pr||!pr.firstChild||pr.firstChild.nodeType!==3)return;var lg=pr.querySelector(".long");
     if(!PV)PV={a:pr.firstChild.nodeValue,b:lg?lg.textContent:""};
-    pr.firstChild.nodeValue=S?"\ud83d\udd12 Je weken staan in je eigen account.":PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien. Je e-mailadres of nummer gebruiken we alleen om in te loggen.":PV.b}
+    pr.firstChild.nodeValue=S?"\ud83d\udd12 Je weken staan in je eigen account.":PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien. Je e-mailadres gebruiken we alleen om in te loggen.":PV.b}
   function lbl(){var b=$("lg-open");if(!b)return;attn();setTimeout(chUpd,0);var t=S?"Account":"Inloggen";b.setAttribute("aria-label",t);b.title=t;var sp=b.querySelector("span");if(sp)sp.textContent=t}
   function openAcct(){if(!P)build();view=S?"list":"login";ST={};$("wp-h").textContent=S?"Accountoverzicht":"Inloggen";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
   function paintAcct(){
-    body.appendChild(el("p","wp-sub","Ingelogd als "+(S&&(S.email||S.phone)||"jou")+"."));
+    body.appendChild(el("p","wp-sub","Ingelogd als "+(S&&S.email||"jou")+"."));
     body.appendChild(el("p","wp-sub","Je weken, scores en statistieken staan in je account en op al je apparaten."));
     body.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}))}
   function paintPend(){
-    if(ST.pendPh){$("wp-h").textContent="Bevestig je nummer";body.appendChild(el("p","wp-sub","We hebben een sms met een code gestuurd naar "+ST.pend+". Vul de code hier in."));
-      var f=el("form","wp-lf"),cd=el("input","wp-in"),msg=el("p","wp-msg"),go=el("button","wp-b","Bevestigen");cd.type="text";cd.inputMode="numeric";cd.autocomplete="one-time-code";cd.placeholder="Code uit de sms";cd.required=true;cd.setAttribute("aria-label","Code");go.type="submit";
-      f.appendChild(cd);f.appendChild(go);f.appendChild(msg);
-      f.addEventListener("submit",async function(e){e.preventDefault();go.disabled=true;msg.className="wp-msg";msg.textContent="Even geduld\u2026";try{await sbVerify(ST.pend,cd.value.trim(),1);ST.pend=null;ST.pendPh=0;view="list";lbl();privS();$("wp-h").textContent="Accountoverzicht";paint();try{await sbSync()}catch(x){}}catch(x){msg.className="wp-msg bad";msg.textContent=x.message;go.disabled=false}});
-      body.appendChild(f);body.appendChild(btn("Stuur de sms opnieuw","wp-lnk",async function(){msg.className="wp-msg";msg.textContent="Even geduld\u2026";try{await sbResend(ST.pend,1);msg.textContent="Nieuwe sms verstuurd."}catch(x){msg.className="wp-msg bad";msg.textContent=x.message}}));
-      body.appendChild(btn("Terug","wp-lnk",function(){ST.pend=null;ST.pendPh=0;paint()}));cd.focus();return}
     $("wp-h").textContent="Bevestig je e-mail";
     body.appendChild(el("p","wp-sub","We hebben een mail gestuurd naar "+ST.pend+". Klik op de link in de mail om je account te bevestigen. Kijk ook in je spam."));
     var msg=el("p","wp-msg");body.appendChild(msg);
@@ -1576,18 +1568,15 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     $("wp-h").textContent=up?"Account maken":"Inloggen";
     if(ST.note)body.appendChild(el("p","wp-msg bad",ST.note));
     body.appendChild(el("p","wp-sub","Bewaar je weken en scores op al je apparaten. Vanaf week 1 van 2027 wordt alles structureel bijgehouden; tot die tijd is het een proef."));
-    body.appendChild(el("p","wp-msg","Je e-mailadres of nummer gebruiken we alleen om in te loggen en wordt niet gedeeld."));
-    var ph=!!ST.ph,tb=el("div","wp-tabs");
-    [["E-mail",0],["Telefoon",1]].forEach(function(t){var b2=el("button","wp-tab"+((!!t[1]===ph)?" on":""),t[0]);b2.type="button";b2.addEventListener("click",function(){ST.ph=!!t[1];paint()});tb.appendChild(b2)});body.appendChild(tb);
+    body.appendChild(el("p","wp-msg","Je e-mailadres gebruiken we alleen om in te loggen en wordt niet gedeeld."));
     var f=el("form","wp-lf"),em=el("input","wp-in"),pw=el("input","wp-in"),msg=el("p","wp-msg");
-    if(ph){em.type="tel";em.placeholder="Mobiel nummer, bijv. 06 12345678";em.autocomplete="tel";em.required=true;em.setAttribute("aria-label","Telefoonnummer")}else{
-    em.type="email";em.placeholder="E-mailadres";em.autocomplete="email";em.required=true;em.setAttribute("aria-label","E-mailadres")}
+    em.type="email";em.placeholder="E-mailadres";em.autocomplete="email";em.required=true;em.setAttribute("aria-label","E-mailadres");
     pw.type="password";pw.placeholder="Wachtwoord";pw.autocomplete=up?"new-password":"current-password";pw.required=true;pw.minLength=6;pw.setAttribute("aria-label","Wachtwoord");
     var go=el("button","wp-b",up?"Account maken":"Inloggen");go.type="submit";
     f.appendChild(em);f.appendChild(pw);f.appendChild(go);f.appendChild(msg);
     f.addEventListener("submit",async function(e){e.preventDefault();go.disabled=true;msg.className="wp-msg";msg.textContent="Even geduld\u2026";
-      try{if(await sbAuth(up,ph?{phone:nlPhone(em.value)}:{email:em.value.trim()},pw.value)==="pend"){paint();return}view="list";lbl();privS();$("wp-h").textContent="Accountoverzicht";paint();try{await sbSync()}catch(x){}}
-      catch(x){if(x.unconf){ST.pend=ph?nlPhone(em.value):em.value.trim();ST.pendPh=ph;paint();return}msg.className="wp-msg bad";msg.textContent=x.message||"Dat lukte niet.";go.disabled=false}});
+      try{if(await sbAuth(up,em.value.trim(),pw.value)==="pend"){paint();return}view="list";lbl();privS();$("wp-h").textContent="Accountoverzicht";paint();try{await sbSync()}catch(x){}}
+      catch(x){if(x.unconf){ST.pend=em.value.trim();paint();return}msg.className="wp-msg bad";msg.textContent=x.message||"Dat lukte niet.";go.disabled=false}});
     body.appendChild(f);
     body.appendChild(btn(up?"Heb je al een account? Inloggen":"Nog geen account? Maak er een","wp-lnk",function(){ST.up=!up;paint()}));
     em.focus()}
@@ -1647,7 +1636,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(todayK()<"2027-01-04"){var tb=el("div","dh-trial");tb.appendChild(el("b",null,"Proefperiode"));tb.appendChild(el("span",null," Vanaf week 1 van 2027 (maandag 4 januari) houden we je weken structureel bij. Tot die tijd kun je alles uitproberen, ook facturen maken."));body.appendChild(tb)}
     lf.appendChild(el("p","wp-sub","Een werkweek eindigt zaterdag om 17:00. Sluit de week daarna af. Is Kontects uitslag nog niet definitief, pas dan later de cijfers aan en vink Definitief aan."));
     lf.appendChild(list);
-    var ac=el("div","dh-box");ac.appendChild(el("h3",null,"Account"));ac.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||S.phone||"jou")+". Je weken staan in je account en op al je apparaten."));
+    var ac=el("div","dh-box");ac.appendChild(el("h3",null,"Account"));ac.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||"jou")+". Je weken staan in je account en op al je apparaten."));
     ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);
     var van=Object.assign({email:S.email||""},INV.van||{}),aan=Object.assign({},AAN0,INV.aan||{});if(!aan.tav)aan.tav=AAN0.tav;
     var mb=el("div","dh-box");mb.appendChild(el("h3",null,"Mijn factuurgegevens"));mb.appendChild(el("p","wp-sub","Worden op elke factuur ingevuld."));
