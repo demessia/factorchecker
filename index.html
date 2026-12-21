@@ -528,7 +528,7 @@ html.fi-on{overflow:hidden}
 .wkopen{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--accent);font:700 .85rem var(--display);white-space:nowrap;transition:background-color .18s,box-shadow .18s,transform .18s}
 #lg-open{flex:none}
 .wkopen[hidden]{display:none}
-.hclock{display:flex;align-items:center;gap:10px;margin-right:6px;white-space:nowrap;color:var(--fg)}.hc-i{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.15}.hc-w{font:700 .82rem var(--display);height:38px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}.hclock b{font:700 1.05rem var(--mono);letter-spacing:.02em}.hclock span{font-size:.72rem;color:var(--muted);text-transform:capitalize}
+.hclock{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;margin-right:6px;white-space:nowrap;color:var(--fg);line-height:1.1}.hc-r{display:flex;align-items:center;gap:8px}.hc-w{font:700 .72rem var(--display);height:22px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}.hclock b{font:700 1.05rem var(--mono);letter-spacing:.02em}.hclock>span{font-size:.72rem;color:var(--muted);text-transform:capitalize}
 @media (max-width:600px){.hclock{display:none}}
 .wkopen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wkopen:hover{background:var(--accent-soft)}.wkopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -608,7 +608,7 @@ html.wp-on{overflow:hidden}
       <p class="sub"><span class="l">Zie direct je factor, uurtarief en vergoeding.</span><span class="s">Zie direct je factor en vergoeding.</span></p>
     </div>
     <div class="corner">
-      <div class="hclock" id="hclock"><span class="hc-w" id="hc-w"></span><div class="hc-i"><b id="hc-t"></b><span id="hc-d"></span></div></div>
+      <div class="hclock" id="hclock"><div class="hc-r"><span class="hc-w" id="hc-w"></span><b id="hc-t"></b></div><span id="hc-d"></span></div>
       <button type="button" class="wkopen sbopen" id="sb-open" aria-label="Scoreboard overnemen" title="Scoreboard overnemen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Scoreboard</span></button>
       <button type="button" class="wkopen" id="wp-open" hidden aria-label="Weken en factuur" title="Weken en factuur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14.5h3"/></svg><span>Weken</span></button>
       <button type="button" class="wkopen" id="lg-open" hidden aria-label="Inloggen" title="Inloggen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Inloggen</span></button>
