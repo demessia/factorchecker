@@ -547,7 +547,7 @@ html.wp-on{overflow:hidden}
 .wp-warn{margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);font-size:.9rem}
 .wp-okmsg{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.92rem}
 .wp-list{display:flex;flex-direction:column;gap:8px}
-.wp-st{display:inline-block;align-self:flex-start;margin:2px 0 4px;padding:1px 8px;border-radius:99px;font-size:.68rem;font-weight:700;vertical-align:middle}.wp-st.cl{background:color-mix(in srgb,#e8b53a 22%,var(--card));color:var(--warn)}.wp-st.pr{background:var(--accent-soft);color:var(--accent);margin-left:6px}.dh-trial{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--accent-soft);color:var(--fg);font-size:.86rem;line-height:1.4}.dh-trial b{color:var(--accent)}.wp-st.fin{background:var(--accent-soft);color:var(--accent)}.wp-st.td{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.wp-pills{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 5px}.wp-st{display:inline-block;margin:0;padding:2px 9px;line-height:1.25;border-radius:99px;font-size:.68rem;font-weight:700;vertical-align:middle}.wp-st.cl{background:color-mix(in srgb,#e8b53a 22%,var(--card));color:var(--warn)}.wp-st.pr{background:var(--accent-soft);color:var(--accent)}.dh-trial{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--accent-soft);color:var(--fg);font-size:.86rem;line-height:1.4}.dh-trial b{color:var(--accent)}.wp-st.fin{background:var(--accent-soft);color:var(--accent)}.wp-st.td{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
 #lg-open{position:relative}#lg-open.attn::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
 .wp-card.wp-wide{max-width:min(96vw,1240px);height:min(92vh,900px);max-height:none}
 .dh-t{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}.dh-c{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}.dh-c.now{background:var(--accent-soft);border-color:transparent}.dh-l{font-size:.72rem;color:var(--muted);font-weight:600}.dh-v{font:700 1.45rem var(--mono)}.dh-s{font-size:.74rem;color:var(--muted)}
@@ -671,7 +671,7 @@ html.wp-on{overflow:hidden}
     <section class="card" aria-live="polite" aria-labelledby="h-out">
       <h2 id="h-out">Uitkomst</h2>
       <div class="hero">
-        <div class="big"><span id="factor">0,00</span><small>factor</small><button type="button" class="fi-b" id="fi-b" aria-label="Uitleg: hoe werkt de factor?" aria-haspopup="dialog">i</button></div>
+        <div class="big"><span id="factor">0,00</span><small>Factor</small><button type="button" class="fi-b" id="fi-b" aria-label="Uitleg: hoe werkt de factor?" aria-haspopup="dialog">i</button></div>
         <span class="pill" id="tierpill">schaal</span>
       </div>
       <div class="money"><span>Vergoeding incl. 21% btw</span><b id="incl">€0,00</b></div>
@@ -1597,7 +1597,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     keys.forEach(function(k){
       var w=k===cur&&!(WEEKS[k]&&WEEKS[k].closed)?Object.assign({start:k,uren:0,sales:0,factor:0,incl:0},WEEKS[k]||{},snap()):WEEKS[k]||{start:k,uren:0,sales:0,factor:0,incl:0};
       var row=el("div","wp-row"+(k===cur?" now":"")),a=el("div","wp-w");
-      var tt=el("b",null,"Week "+isoWk(k)+(k===cur?" \u00b7 deze week":""));a.appendChild(tt);if(!CLOUD&&S){var stt=w.closed?(w.final?"Definitief":"Afgesloten \u00b7 onder voorbehoud"):(over(k)?"Werkweek voorbij \u00b7 nog afsluiten":"");if(stt)a.appendChild(el("span","wp-st"+(w.final?" fin":w.closed?" cl":" td"),stt))}if(!CLOUD&&S&&k<"2027-01-04")a.appendChild(el("span","wp-st pr","Proefweek"));a.appendChild(el("span","wp-dr",range(k)));
+      var tt=el("b",null,"Week "+isoWk(k)+(k===cur?" \u00b7 deze week":""));a.appendChild(tt);if(!CLOUD&&S){var pw=el("div","wp-pills"),stt=w.closed?(w.final?"Definitief":"Afgesloten \u00b7 onder voorbehoud"):(over(k)?"Werkweek voorbij \u00b7 nog afsluiten":"");if(stt)pw.appendChild(el("span","wp-st"+(w.final?" fin":w.closed?" cl":" td"),stt));if(k<"2027-01-04")pw.appendChild(el("span","wp-st pr","Proefweek"));if(pw.childNodes.length)a.appendChild(pw)}a.appendChild(el("span","wp-dr",range(k)));
       function chips(cl,arr){var c=el("div","wp-m "+cl);arr.forEach(function(t,j){var sp=el("span",null,t);if(t.indexOf("Factor")===0)sp.className="wp-fc";c.appendChild(sp)});return c}
       a.appendChild(chips("",["Factor "+nf.format(w.factor),hms(w.uren)+" uur gewerkt","sales "+money(w.sales).replace(/,00$/,",-")+(w.verkopen>0?" ("+w.verkopen+(w.verkopen===1?" sale)":" sales)"):"")]));
       if(w.uren>0||w.sales>0)a.appendChild(chips("wp-m2",["uurtarief "+money(w.tarief||0),"bonus "+money(w.bonus||0),"excl. btw "+money(w.excl||0)]));
@@ -1605,7 +1605,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       var r=el("div","wp-r");r.appendChild(el("strong",null,money(w.incl)));r.appendChild(el("small",null,"incl. btw"));row.appendChild(r);
       var act=el("div","wp-a");
       if(w.invoice){act.appendChild(el("span","wp-ok","✓ week "+w.invoice.nmWeek+" verstuurd"))}else if(w.invoiced){act.appendChild(el("span","wp-ok","\u2713 factuur "+w.invoiced.nr+" gemaakt"))}
-      if(k!==cur){var pl=el("label","wp-paid"),pc=el("input");pc.type="checkbox";pc.checked=!!w.paid;pl.appendChild(pc);pl.appendChild(document.createTextNode(" Betaald"));
+      if(k!==cur&&(w.invoice||w.invoiced)){var pl=el("label","wp-paid"),pc=el("input");pc.type="checkbox";pc.checked=!!w.paid;pl.appendChild(pc);pl.appendChild(document.createTextNode(" Betaald"));
         pc.addEventListener("change",function(){var d0=Object.assign({},WEEKS[k]||w,{paid:pc.checked,paidAt:pc.checked?Date.now():null,updated:Date.now()});put(k,d0).then(function(){if(!sending)paint()},function(){pc.checked=!pc.checked});});
         act.appendChild(pl);row.classList.toggle("paid",!!w.paid)}
       if(!CLOUD){if(S){
@@ -1846,7 +1846,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
 
 <script>
 (function(){var t=document.getElementById("hc-t"),d=document.getElementById("hc-d"),wk=document.getElementById("hc-w");if(!t)return;function iw(n){var x=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),dn=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-dn);var y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7)}var f=new Intl.DateTimeFormat("nl-NL",{weekday:"long",day:"numeric",month:"short"}),p=function(n){return("0"+n).slice(-2)};
-function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes());var ds=f.format(n),ws="Week "+iw(n);if(d.textContent!==ds||wk.textContent!==ws){d.textContent=ds;wk.textContent=ws;fitD()}}function fitD(){d.style.fontSize="";d.style.justifySelf="start";d.style.whiteSpace="nowrap";var row=wk.offsetWidth+t.offsetWidth+10,nat=d.offsetWidth,fs=parseFloat(getComputedStyle(d).fontSize);d.style.letterSpacing="";if(nat>0&&row>0){var nf2=Math.max(12,Math.min(14,fs*row/nat));d.style.fontSize=nf2.toFixed(2)+"px";var w2=d.offsetWidth,n2=d.textContent.length;if(w2<row&&n2>1)d.style.letterSpacing=((row-w2)/(n2-1)).toFixed(2)+"px"}d.style.justifySelf="";d.style.textAlign="center"}u();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitD);setTimeout(fitD,400);setInterval(u,1000);document.addEventListener("visibilitychange",u)})();
+function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes());var ds=f.format(n),ws="Week "+iw(n);if(d.textContent!==ds||wk.textContent!==ws){d.textContent=ds;wk.textContent=ws;fitD()}}function fitD(){d.style.fontSize="";d.style.letterSpacing="";d.style.justifySelf="start";d.style.whiteSpace="nowrap";d.style.paddingLeft="";var pl=parseFloat(getComputedStyle(wk).paddingLeft)||0,row=wk.offsetWidth+t.offsetWidth+10-pl,nat=d.offsetWidth,fs=parseFloat(getComputedStyle(d).fontSize);if(nat>0&&row>0)d.style.fontSize=(fs*row/nat).toFixed(2)+"px";d.style.paddingLeft=pl+"px";d.style.justifySelf="";d.style.textAlign="left"}u();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitD);setTimeout(fitD,400);setInterval(u,1000);document.addEventListener("visibilitychange",u)})();
 </script>
 </body>
 </html>
