@@ -417,6 +417,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wk:active,.tm-btns button:active{transform:translateY(0) scale(.98)}
 }
 @media (prefers-reduced-motion:reduce){.chips button,.wk,.tm-btns button{transition:none}.chips button:hover,.wk:hover,.tm-btns button:hover{transform:none}}
+.card .money ~ .scnt{margin-top:12px}
 /* wist je datjes (alleen ruime desktop) */
 .wist{display:none}
 @media (min-width:1000px) and (min-height:600px){
@@ -655,7 +656,7 @@ html.wp-on{overflow:hidden}
             <div class="who-row"><input id="nm" name="given-name" type="text" autocomplete="given-name" maxlength="30" placeholder="Je naam" aria-label="Je naam"><button type="submit">Opslaan</button></div></div>
           <p class="who-hi" hidden>Hoi <b id="nm-out"></b> 👋 <button type="button" id="nm-edit">wijzig</button></p>
         </form>
-        <div class="scnt" id="scnt"><span class="sc-l">Sales</span><div class="sc-bar" id="sc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc-c"><button type="button" class="sc-b" id="sc-m" aria-label="Een sale minder">−</button><output class="sc-n" id="sc-n" aria-live="polite" title="Aantal sales deze week">0</output><button type="button" class="sc-b" id="sc-p" aria-label="Een sale erbij">+</button></div></div>
+      <button type="button" class="wist" id="wist" aria-live="polite" title="Klik voor een volgende"><small>💡 Weetje</small><span id="wist-t"></span></button>
 <div class="fi" id="fi" role="dialog" aria-modal="true" aria-labelledby="fi-t" hidden><div class="fi-c"><div class="fi-h"><h2 id="fi-t">Hoe werkt de factor?</h2><button type="button" class="fi-x" id="fi-x" aria-label="Sluiten">✕</button></div>
 <ol class="fi-l">
 <li><div><b>De factor is wat je verkoopt per uur bellen.</b>Totale sales gedeeld door je uren.<small>Voorbeeld: 10 uur bellen en € 80 verkocht = factor 8.</small></div></li>
@@ -678,7 +679,7 @@ html.wp-on{overflow:hidden}
       <div class="money"><span>Vergoeding incl. 21% btw</span><b id="incl">€0,00</b></div>
       <p class="live" id="live" hidden></p>
       <div class="need" id="need"><div id="n-h" hidden><span></span><b></b></div><div id="n-n" hidden><span></span><b></b></div></div>
-      <button type="button" class="wist" id="wist" aria-live="polite" title="Klik voor een volgende"><small>💡 Weetje</small><span id="wist-t"></span></button>
+        <div class="scnt" id="scnt"><span class="sc-l">Sales</span><div class="sc-bar" id="sc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc-c"><button type="button" class="sc-b" id="sc-m" aria-label="Een sale minder">−</button><output class="sc-n" id="sc-n" aria-live="polite" title="Aantal sales deze week">0</output><button type="button" class="sc-b" id="sc-p" aria-label="Een sale erbij">+</button></div></div>
       <dl class="kv rows">
         <dt>Uurtarief</dt><dd id="rate"></dd>
         <dt>Uren × tarief</dt><dd id="base"></dd>
