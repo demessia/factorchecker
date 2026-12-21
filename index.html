@@ -529,7 +529,7 @@ html.fi-on{overflow:hidden}
 #lg-open{flex:none}
 .wkopen[hidden]{display:none}
 .money{display:flex!important;flex-wrap:wrap;align-items:baseline!important;justify-content:flex-start!important;gap:0!important}.money b{order:1}.money span{order:2;display:block!important;margin:0 0 0 6px!important;font:400 .9rem var(--display)!important;color:var(--muted)}
-.hclock{display:inline-grid;align-content:center;row-gap:2px;height:38px;box-sizing:border-box;padding:0 16px;margin-right:6px;border:1px solid var(--line);border-radius:19px;background:var(--card);white-space:nowrap;line-height:1}.hc-r{display:flex;align-items:baseline;gap:7px}.hc-r::after{content:none}.hc-w::after{content:"\00b7";margin-left:7px;color:var(--muted);font-weight:400}.hc-w{font:700 .78rem var(--display);color:var(--accent)}.hclock b{font:700 .78rem var(--mono);letter-spacing:.02em;color:var(--fg)}.hclock>span{font:500 .72rem var(--display);color:var(--muted);text-transform:capitalize;text-align:left}
+.hclock{display:inline-flex;align-items:center;gap:12px;height:38px;box-sizing:border-box;padding:0 16px;margin-right:6px;border:1px solid var(--line);border-radius:19px;background:var(--card);white-space:nowrap;line-height:1}.hc-w{font:700 1rem var(--display);color:var(--accent);padding-right:12px;border-right:1px solid var(--line);line-height:22px}.hc-x{display:flex;flex-direction:column;gap:3px;justify-content:center}.hc-x #hc-d{font:600 .8rem var(--display);color:var(--fg)}.hclock b{font:600 .72rem var(--mono);letter-spacing:.03em;color:var(--muted)}
 @media (max-width:600px){.hclock{display:none}}
 .wkopen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wkopen:hover{background:var(--accent-soft)}.wkopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -609,7 +609,7 @@ html.wp-on{overflow:hidden}
       <p class="sub"><span class="l">Zie direct je factor, uurtarief en vergoeding.</span><span class="s">Zie direct je factor en vergoeding.</span></p>
     </div>
     <div class="corner">
-      <div class="hclock" id="hclock"><div class="hc-r"><span class="hc-w" id="hc-w"></span><b id="hc-t"></b></div><span id="hc-d"></span></div>
+      <div class="hclock" id="hclock"><span class="hc-w" id="hc-w"></span><div class="hc-x"><span id="hc-d"></span><b id="hc-t"></b></div></div>
       <button type="button" class="wkopen sbopen" id="sb-open" aria-label="Scoreboard overnemen" title="Scoreboard overnemen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><span>Scoreboard</span></button>
       <button type="button" class="wkopen" id="wp-open" hidden aria-label="Weken en factuur" title="Weken en factuur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14.5h3"/></svg><span>Weken</span></button>
       <button type="button" class="wkopen" id="lg-open" hidden aria-label="Inloggen" title="Inloggen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Inloggen</span></button>
@@ -1453,7 +1453,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function pk(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
   var dfs=new Intl.DateTimeFormat("nl-NL",{day:"numeric",month:"short"});
   function availAt(k){var d=pk(k);d.setDate(d.getDate()+11);return d}
-  var dfl=new Intl.DateTimeFormat("nl-NL",{weekday:"long",day:"numeric",month:"short"});
+  var dfl=new Intl.DateTimeFormat("nl-NL",{weekday:"short",day:"numeric",month:"short"});
   function isoWk(k){var d=pk(k);d.setHours(12,0,0,0);d.setDate(d.getDate()+3);var y=d.getFullYear(),j=new Date(y,0,4,12);return 1+Math.round(((d-j)/864e5-3+(j.getDay()+6)%7)/7)}
   function range(k){var a=pk(k),b=new Date(a);b.setDate(b.getDate()+6);return dfs.format(a)+" – "+dfs.format(b)+" "+b.getFullYear()}
   var nf=new Intl.NumberFormat("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1845,8 +1845,8 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
 </script>
 
 <script>
-(function(){var t=document.getElementById("hc-t"),d=document.getElementById("hc-d"),wk=document.getElementById("hc-w");if(!t)return;function iw(n){var x=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),dn=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-dn);var y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7)}var f=new Intl.DateTimeFormat("nl-NL",{weekday:"long",day:"numeric",month:"short"}),p=function(n){return("0"+n).slice(-2)};
-function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes());var ds=f.format(n),ws="Week "+iw(n);if(d.textContent!==ds||wk.textContent!==ws){d.textContent=ds;wk.textContent=ws;fitD()}}function fitD(){}u();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitD);setTimeout(fitD,400);setInterval(u,1000);document.addEventListener("visibilitychange",u)})();
+(function(){var t=document.getElementById("hc-t"),d=document.getElementById("hc-d"),wk=document.getElementById("hc-w");if(!t)return;function iw(n){var x=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),dn=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-dn);var y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7)}var f=new Intl.DateTimeFormat("nl-NL",{weekday:"short",day:"numeric",month:"short"}),p=function(n){return("0"+n).slice(-2)};
+function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes());var ds=f.format(n).replace(/^./,function(c){return c.toUpperCase()}).replace(/\./g,""),ws="Week "+iw(n);if(d.textContent!==ds||wk.textContent!==ws){d.textContent=ds;wk.textContent=ws;fitD()}}function fitD(){}u();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitD);setTimeout(fitD,400);setInterval(u,1000);document.addEventListener("visibilitychange",u)})();
 </script>
 </body>
 </html>
