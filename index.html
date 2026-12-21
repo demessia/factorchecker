@@ -1522,7 +1522,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function queue(){if(!ready)return;clearTimeout(tmr);tmr=setTimeout(flush,2500)}
   async function flush(){
     if(!ready)return;if(busyW){queue();return}
-    var s=snap();if(!(s.uren>0||s.sales>0))return;if(WEEKS[s.start]&&WEEKS[s.start].closed)return;
+    var s=snap();if(!(s.uren>0||s.sales>0))return;if(WEEKS[s.start]&&(WEEKS[s.start].closed||WEEKS[s.start].edited))return;
     var j=JSON.stringify(s);if(j===lastJ)return;
     busyW=true;
     try{var doc=Object.assign({},WEEKS[s.start]||{},s,{updated:Date.now()});await put(s.start,doc);lastJ=j}
@@ -1609,7 +1609,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
         pc.addEventListener("change",function(){var d0=Object.assign({},WEEKS[k]||w,{paid:pc.checked,paidAt:pc.checked?Date.now():null,updated:Date.now()});put(k,d0).then(function(){if(!sending)paint()},function(){pc.checked=!pc.checked});});
         act.appendChild(pl);row.classList.toggle("paid",!!w.paid)}
       if(!CLOUD){if(S){
-        if(!w.closed){if(w.uren>0||w.sales>0||k===cur)act.appendChild(btn("Week afsluiten","wp-b"+(over(k)?"":" ghost"),function(){closeW(k,w)}))}
+        if(!w.closed){if(w.uren>0||w.sales>0||k===cur)act.appendChild(btn("Week afsluiten","wp-b"+(over(k)?"":" ghost"),function(){closeW(k,w)}));if(w.uren>0||w.sales>0||w.incl>0)act.appendChild(btn("Cijfers aanpassen","wp-lnk",function(){pick=k;view="inv2";ST={};paint()}))}
         else{var fl=el("label","wp-paid"),fc2=el("input");fc2.type="checkbox";fc2.checked=!!w.final;fl.appendChild(fc2);fl.appendChild(document.createTextNode(" Definitief (Kontect bevestigd)"));
           fc2.addEventListener("change",function(){put(k,Object.assign({},WEEKS[k]||w,{final:fc2.checked,updated:Date.now()})).then(paint)});act.appendChild(fl);
           act.appendChild(btn("Maak factuur","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv2";ST={};paint()}));
@@ -1711,6 +1711,9 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       var sub="Factuur "+d.nr,bd="Beste,\n\nBijgevoegd vindt u de factuur voor week "+wn+".\n\nMet vriendelijke groet,\n"+(van.tav||van.naam);
       msg.className="wp-msg";msg.textContent="Je e-mailprogramma opent. Voeg het gedownloade PDF-bestand (factuur_"+d.nr+".pdf) als bijlage toe.";
       setTimeout(function(){location.href="mailto:"+encodeURIComponent(aan.email||"")+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(bd)},500)}));
+    row.appendChild(btn("Alleen cijfers opslaan","wp-lnk",function(){var inl=pnum2(inc.value);if(!(inl>0)){msg.className="wp-msg bad";msg.textContent="Vul een bedrag in.";return}
+      var ex=Math.round(inl/1.21*100)/100,h=parseH(uin.value),s2=pnum2(sin.value),c=calc(h,s2);
+      put(k,Object.assign({},WEEKS[k]||{},{start:k,uren:Math.round(h*1000)/1000,sales:Math.round(s2*100)/100,factor:r2(c.f),tarief:c.r,bonus:c.bonus,excl:ex,incl:inl,updated:Date.now(),edited:1})).then(function(){view="list";ST={};$("wp-h").textContent="Accountoverzicht";paint()})}));
     body.appendChild(row);body.appendChild(msg);
     body.appendChild(btn("Terug naar overzicht","wp-lnk",function(){view="list";ST={};$("wp-h").textContent="Accountoverzicht";paint()}));
     recalc();inc.value=nf.format(w.incl||0);if(!(w.uren>0||w.sales>0))recalc()}
