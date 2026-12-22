@@ -417,7 +417,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wk:active,.tm-btns button:active{transform:translateY(0) scale(.98)}
 }
 @media (prefers-reduced-motion:reduce){.chips button,.wk,.tm-btns button{transition:none}.chips button:hover,.wk:hover,.tm-btns button:hover{transform:none}}
-.card .money ~ .scnt{margin-top:12px}
+.card .money ~ .scnt{margin-top:12px;margin-bottom:12px}.card .need ~ .srow{margin-top:14px}
 /* wist je datjes (alleen ruime desktop) */
 .wist{display:none}
 @media (min-width:1000px) and (min-height:600px){
@@ -635,21 +635,6 @@ html.wp-on{overflow:hidden}
           </div>
           <div class="wkrow"><button type="button" class="wk" id="wk" data-s="idle"><span id="wk-t">Begin met werken</span><b id="wk-c" aria-live="off"></b></button><button type="button" class="wk wk2" id="wk2" hidden>Stop met werken</button></div>
         </div>
-        <div class="srow">
-          <div>
-            <label for="sales">Totale sales<span class="lg"> (per week, opgeteld)</span></label>
-            <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
-            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="12">+€12</button></div>
-          </div>
-          <div class="mtm" id="mtm" data-s="idle" data-l="ok">
-            <label for="mtmin">Extra beltijd (timer)</label>
-            <div class="mtm-box">
-              <span class="mtm-in"><input id="mtmin" type="number" inputmode="numeric" min="0" max="60" step="1" value="15" aria-label="Timer in minuten"><i aria-hidden="true">min</i></span>
-              <span class="mtm-c" id="mtm-c" role="timer" aria-live="off">15:00</span>
-              <span class="mtm-b"><button type="button" class="rs" id="mtm-rs" aria-label="Timer terugzetten">Reset</button><button type="button" id="mtm-go" aria-label="Start timer"></button></span>
-            </div>
-          </div>
-        </div>
         <p class="nstat" id="nstat" role="status" hidden></p>
         <form class="who" id="who" autocomplete="on">
           <div class="who-ask"><label for="nm">Hoe heet je? <span>Dan weten we wie we feliciteren. 😉</span></label>
@@ -679,6 +664,21 @@ html.wp-on{overflow:hidden}
       <div class="money"><span>Vergoeding incl. 21% btw</span><b id="incl">€0,00</b></div>
       <p class="live" id="live" hidden></p>
       <div class="need" id="need"><div id="n-h" hidden><span></span><b></b></div><div id="n-n" hidden><span></span><b></b></div></div>
+        <div class="srow">
+          <div>
+            <label for="sales">Totale sales<span class="lg"> (per week, opgeteld)</span></label>
+            <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
+            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="12">+€12</button></div>
+          </div>
+          <div class="mtm" id="mtm" data-s="idle" data-l="ok">
+            <label for="mtmin">Extra beltijd (timer)</label>
+            <div class="mtm-box">
+              <span class="mtm-in"><input id="mtmin" type="number" inputmode="numeric" min="0" max="60" step="1" value="15" aria-label="Timer in minuten"><i aria-hidden="true">min</i></span>
+              <span class="mtm-c" id="mtm-c" role="timer" aria-live="off">15:00</span>
+              <span class="mtm-b"><button type="button" class="rs" id="mtm-rs" aria-label="Timer terugzetten">Reset</button><button type="button" id="mtm-go" aria-label="Start timer"></button></span>
+            </div>
+          </div>
+        </div>
         <div class="scnt" id="scnt"><span class="sc-l">Sales</span><div class="sc-bar" id="sc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sc-c"><button type="button" class="sc-b" id="sc-m" aria-label="Een sale minder">−</button><output class="sc-n" id="sc-n" aria-live="polite" title="Aantal sales deze week">0</output><button type="button" class="sc-b" id="sc-p" aria-label="Een sale erbij">+</button></div></div>
       <dl class="kv rows">
         <dt>Uurtarief</dt><dd id="rate"></dd>
