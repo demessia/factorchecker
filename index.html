@@ -1511,9 +1511,9 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       try{var r=await sbf("/auth/v1/user");var u=await r.json();if(u&&u.email){S.email=u.email;localStorage.setItem("fr-sb",JSON.stringify(S))}}catch(e){}
       ST.hashOk=1}
     else ST.hashErr=1}
-  async function sbPush(k,doc){var r=await sbf("/rest/v1/weeks?on_conflict=user_id,start",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{start:k,data:doc,updated:new Date().toISOString()}])});if(!r.ok)throw new Error("push")}
+  async function sbPush(k,doc){var r=await sbf("/rest/v1/weeks?on_conflict=user_id,start",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{start:k,data:doc,updated:new Date().toISOString()}])});if(!r.ok){var pj={};try{pj=await r.json()}catch(x){}ST.syncErr="Opslaan mislukt: "+r.status+(pj.code?" "+pj.code:"")+(pj.message?" \u2013 "+pj.message:"");throw new Error("push")}ST.syncErr=""}
   async function sbSync(){
-    var r=await sbf("/rest/v1/weeks?select=start,data&order=start.desc");if(!r.ok)throw new Error("pull");
+    var r=await sbf("/rest/v1/weeks?select=start,data&order=start.desc");if(!r.ok){var qj={};try{qj=await r.json()}catch(x){}ST.syncErr="Ophalen mislukt: "+r.status+(qj.code?" "+qj.code:"")+(qj.message?" \u2013 "+qj.message:"");throw new Error("pull")}ST.syncErr="";
     var rows=await r.json(),seen={};
     var remI=null;rows=rows.filter(function(x){if(x.start===INVK){var d=x.data||{};remI=d;if((d.updated||0)>(INV.updated||0)&&d.van){INV=d;try{localStorage.setItem("fr-inv",JSON.stringify(INV))}catch(e){}}return false}return true});
     if(INV.updated&&INV.updated>((remI&&remI.updated)||0)){try{await sbPush(INVK,INV)}catch(e){}}
@@ -1639,7 +1639,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     lf.appendChild(el("p","wp-sub","Een werkweek eindigt zaterdag om 17:00. Sluit de week daarna af. Is Kontects uitslag nog niet definitief, pas dan later de cijfers aan en vink Definitief aan."));
     lf.appendChild(list);
     var ac=el("div","dh-box");ac.appendChild(el("h3",null,"Account"));ac.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||"jou")+". Je weken staan in je account en op al je apparaten."));
-    ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);if(typeof CH!=="undefined"&&CH.dead&&CH.err){var ce=document.createElement("p");ce.className="note";ce.style.cssText="margin:8px 0 0;word-break:break-word";ce.textContent=CH.err;rt.appendChild(ce)}
+    ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);if(ST.syncErr){var se=document.createElement("p");se.className="note";se.style.cssText="margin:8px 0 0;word-break:break-word";se.textContent=ST.syncErr;rt.appendChild(se)}if(typeof CH!=="undefined"&&CH.dead&&CH.err){var ce=document.createElement("p");ce.className="note";ce.style.cssText="margin:8px 0 0;word-break:break-word";ce.textContent=CH.err;rt.appendChild(ce)}
     var van=Object.assign({email:S.email||""},INV.van||{}),aan=Object.assign({},AAN0,INV.aan||{});if(!aan.tav)aan.tav=AAN0.tav;
     var mb=el("div","dh-box");mb.appendChild(el("h3",null,"Mijn factuurgegevens"));mb.appendChild(el("p","wp-sub","Worden op elke factuur ingevuld."));
     var gm=el("div","iv-g one");[["Bedrijfs- of eigen naam","naam"],["T.a.v. (naam)","tav"],["E-mailadres","email"],["Adres","adres"],["Postcode en plaats","plaats"],["KVK-nummer","kvk"],["Btw-id","btw"],["IBAN","iban"]].forEach(function(f){gm.appendChild(fld2(f[0],van,f[1]))});mb.appendChild(gm);
