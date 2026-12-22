@@ -1815,11 +1815,12 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(!S||CLOUD||!CH.box||CH.busy||document.hidden)return;CH.busy=1;
     try{var r=await sbf("/rest/v1/chat?select=id,user_id,name,body,created&order=id.desc&limit=60");
       if(r.ok){var rows=await r.json();chRender(rows.reverse())}
-      else{CH.list.textContent="";CH.ids="";CH.list.appendChild(el("p","ch-e","De groepschat is nog niet beschikbaar."))}}
+      else{var pe={};try{pe=await r.json()}catch(x){}CH.list.textContent="";CH.ids="";CH.list.appendChild(el("p","ch-e","De groepschat is nog niet beschikbaar ("+r.status+(pe.code?" "+pe.code:"")+(pe.message?": "+pe.message:"")+")."))}}
     catch(e){}CH.busy=0}
   async function chSend(){var t=CH.inp.value.trim();if(!t||!S)return;CH.inp.disabled=true;
-    try{var r=await sbf("/rest/v1/chat",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({name:chName(),body:t.slice(0,500)})});if(r.ok){CH.inp.value="";CH.ids="";await chPoll()}}catch(e){}
+    try{var r=await sbf("/rest/v1/chat",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({name:chName(),body:t.slice(0,500)})});if(r.ok){CH.inp.value="";CH.ids="";await chPoll()}else{var er={};try{er=await r.json()}catch(x){}chErr("Versturen mislukt ("+r.status+(er.code?" "+er.code:"")+"): "+(er.message||er.hint||"onbekende fout"))}}catch(e){chErr("Versturen mislukt: "+(e&&e.message||e))}
     CH.inp.disabled=false;CH.inp.focus()}
+  function chErr(m){var p=CH.list.querySelector(".ch-err");if(!p){p=el("p","ch-e ch-err");CH.list.appendChild(p)}p.textContent=m;CH.list.scrollTop=CH.list.scrollHeight}
   async function chDel(id){try{await sbf("/rest/v1/chat?id=eq."+id,{method:"DELETE"});CH.ids="";chPoll()}catch(e){}}
   function chUpd(){
     if(!SBON||CLOUD)return;chBuild();if(!CH.box)return;var on=!!S;CH.box.hidden=!on;chMode();clearInterval(CH.tm);CH.tm=0;
