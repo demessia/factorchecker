@@ -1808,7 +1808,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     rows.forEach(function(r){var d=new Date(r.created),own=r.user_id===me,m=el("div","ch-m"+(own?" own":""));
       var t=pad(d.getHours())+":"+pad(d.getMinutes());if(d.toDateString()!==td)t=pad(d.getDate())+"-"+pad(d.getMonth()+1)+" "+t;
       var hd=el("div","ch-mh");hd.appendChild(el("b",null,own?"Jij":r.name));hd.appendChild(el("span",null,t));
-      if(own){var x=btn("\u00d7","ch-x",function(){chDel(r.id)});x.title="Verwijder";x.setAttribute("aria-label","Verwijder bericht");hd.appendChild(x)}
+      if(own){var x=btn("\u00d7","ch-x",function(){m.remove();chDel(r.id)});x.title="Verwijder";x.setAttribute("aria-label","Verwijder bericht");hd.appendChild(x)}
       m.appendChild(hd);m.appendChild(el("div","ch-t",r.body));l.appendChild(m)});
     if(near||!CH.first){l.scrollTop=l.scrollHeight}CH.first=1}
   async function chPoll(){
@@ -1821,7 +1821,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     try{var r=await sbf("/rest/v1/chat",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({name:chName(),body:t.slice(0,500)})});if(r.ok){CH.inp.value="";CH.ids="";await chPoll()}else{var er={};try{er=await r.json()}catch(x){}chErr("Versturen mislukt ("+r.status+(er.code?" "+er.code:"")+"): "+(er.message||er.hint||"onbekende fout"))}}catch(e){chErr("Versturen mislukt: "+(e&&e.message||e))}
     CH.inp.disabled=false;CH.inp.focus()}
   function chErr(m){var p=CH.list.querySelector(".ch-err");if(!p){p=el("p","ch-e ch-err");CH.list.appendChild(p)}p.textContent=m;CH.list.scrollTop=CH.list.scrollHeight}
-  async function chDel(id){try{await sbf("/rest/v1/chat?id=eq."+id,{method:"DELETE"});CH.ids="";chPoll()}catch(e){}}
+  async function chDel(id){try{var r=await sbf("/rest/v1/chat?id=eq."+id,{method:"DELETE"});if(!r.ok)chErr("Verwijderen mislukt ("+r.status+")");CH.ids="";CH.busy=0;chPoll()}catch(e){}}
   function chUpd(){
     if(!SBON||CLOUD)return;chBuild();if(!CH.box)return;var on=!!S;CH.dead=1;CH.box.hidden=true;chMode();clearInterval(CH.tm);CH.tm=0;
     if(on){CH.first=0;CH.ids="";chPoll();CH.tm=setInterval(chPoll,6000)}else{CH.list.textContent=""}
