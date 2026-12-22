@@ -531,7 +531,7 @@ html.fi-on{overflow:hidden}
 .wkopen[hidden]{display:none}
 .money{display:flex!important;flex-wrap:wrap;align-items:baseline!important;justify-content:flex-start!important;gap:0!important}.money b{order:1}.money span{order:2;display:block!important;margin:0 0 0 6px!important;font:400 .9rem var(--display)!important;color:var(--muted)}
 @media (min-width:601px){.top{align-items:center!important}h1 .wordmark{height:37px!important;width:auto!important;margin:0!important;display:block;position:relative;top:2px}h1{margin:0;display:flex;align-items:center;line-height:0}}
-.hclock{display:inline-flex;align-items:baseline;gap:0;height:38px;box-sizing:border-box;padding:11px 16px 0;margin-right:0;border:1px solid var(--line);border-radius:19px;background:var(--card);white-space:nowrap;line-height:1}.hc-w{font:700 .85rem var(--display);color:var(--accent);line-height:16px;padding-right:8px}.hc-x{display:flex;align-items:baseline;gap:8px;line-height:16px;padding:2px 0 2px 7px;margin:-2px 0;border-left:1px solid var(--line)}.hc-x #hc-d{font:600 .75rem var(--display);color:var(--fg)}.hclock b{font:500 .75rem var(--mono);letter-spacing:.02em;color:var(--muted)}
+.hclock{display:inline-flex;align-items:baseline;gap:0;height:38px;box-sizing:border-box;padding:11px 16px 0;margin-right:0;border:1px solid var(--line);border-radius:19px;background:var(--card);white-space:nowrap;line-height:1}.hc-w{font:700 .85rem var(--display);color:var(--accent);line-height:16px;padding-right:8px}.hc-x{display:flex;align-items:baseline;gap:8px;line-height:16px;padding:2px 0 2px 7px;margin:-2px 0;border-left:1px solid var(--line)}.hc-x #hc-d{font:600 .85rem var(--display);color:var(--fg)}.hclock b{font:500 .85rem var(--mono);letter-spacing:.02em;color:var(--muted)}
 @media (max-width:600px){.hclock{display:none}}
 .wkopen svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wkopen:hover{background:var(--accent-soft)}.wkopen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1800,7 +1800,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     ob.addEventListener("click",function(){b.classList.toggle("pop");if(b.classList.contains("pop"))setTimeout(function(){CH.list.scrollTop=CH.list.scrollHeight;CH.inp.focus()},30)});
     var lg=$("lg-open");lg.parentNode.insertBefore(ob,lg);CH.ob=ob;
     window.addEventListener("resize",chMode)}
-  function chMode(){if(!CH.box)return;var mini=innerWidth>600&&innerHeight<820;CH.box.classList.toggle("mini",mini);if(!mini)CH.box.classList.remove("pop");CH.ob.hidden=!(mini&&S);if(window.fitPage)setTimeout(fitPage,30)}
+  function chMode(){if(!CH.box)return;var mini=innerWidth>600&&innerHeight<820;CH.box.classList.toggle("mini",mini);if(!mini)CH.box.classList.remove("pop");CH.ob.hidden=!(mini&&S&&!CH.dead);if(window.fitPage)setTimeout(fitPage,30)}
   function chRender(rows){
     var me=chMe(),l=CH.list,near=l.scrollHeight-l.scrollTop-l.clientHeight<60,sig=rows.map(function(r){return r.id}).join(",");if(sig===CH.ids)return;CH.ids=sig;l.textContent="";
     if(!rows.length){l.appendChild(el("p","ch-e","Nog geen berichten. Zeg als eerste hoi \ud83d\udc4b"));return}
@@ -1814,8 +1814,8 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   async function chPoll(){
     if(!S||CLOUD||!CH.box||CH.busy||document.hidden)return;CH.busy=1;
     try{var r=await sbf("/rest/v1/chat?select=id,user_id,name,body,created&order=id.desc&limit=60");
-      if(r.ok){var rows=await r.json();chRender(rows.reverse())}
-      else{var pe={};try{pe=await r.json()}catch(x){}CH.list.textContent="";CH.ids="";CH.list.appendChild(el("p","ch-e","De groepschat is nog niet beschikbaar ("+r.status+(pe.code?" "+pe.code:"")+(pe.message?": "+pe.message:"")+")."))}}
+      if(r.ok){var rows=await r.json();if(CH.dead){CH.dead=0;CH.box.hidden=!S;chMode()}chRender(rows.reverse())}
+      else{CH.dead=1;CH.box.hidden=true;CH.box.classList.remove("pop");chMode()}}
     catch(e){}CH.busy=0}
   async function chSend(){var t=CH.inp.value.trim();if(!t||!S)return;CH.inp.disabled=true;
     try{var r=await sbf("/rest/v1/chat",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({name:chName(),body:t.slice(0,500)})});if(r.ok){CH.inp.value="";CH.ids="";await chPoll()}else{var er={};try{er=await r.json()}catch(x){}chErr("Versturen mislukt ("+r.status+(er.code?" "+er.code:"")+"): "+(er.message||er.hint||"onbekende fout"))}}catch(e){chErr("Versturen mislukt: "+(e&&e.message||e))}
@@ -1823,7 +1823,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function chErr(m){var p=CH.list.querySelector(".ch-err");if(!p){p=el("p","ch-e ch-err");CH.list.appendChild(p)}p.textContent=m;CH.list.scrollTop=CH.list.scrollHeight}
   async function chDel(id){try{await sbf("/rest/v1/chat?id=eq."+id,{method:"DELETE"});CH.ids="";chPoll()}catch(e){}}
   function chUpd(){
-    if(!SBON||CLOUD)return;chBuild();if(!CH.box)return;var on=!!S;CH.box.hidden=!on;chMode();clearInterval(CH.tm);CH.tm=0;
+    if(!SBON||CLOUD)return;chBuild();if(!CH.box)return;var on=!!S;CH.dead=1;CH.box.hidden=true;chMode();clearInterval(CH.tm);CH.tm=0;
     if(on){CH.first=0;CH.ids="";chPoll();CH.tm=setInterval(chPoll,6000)}else{CH.list.textContent=""}
     if(window.fitPage)setTimeout(fitPage,50)}
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&CH.tm)chPoll()});
