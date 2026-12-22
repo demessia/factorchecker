@@ -1639,7 +1639,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     lf.appendChild(el("p","wp-sub","Een werkweek eindigt zaterdag om 17:00. Sluit de week daarna af. Is Kontects uitslag nog niet definitief, pas dan later de cijfers aan en vink Definitief aan."));
     lf.appendChild(list);
     var ac=el("div","dh-box");ac.appendChild(el("h3",null,"Account"));ac.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||"jou")+". Je weken staan in je account en op al je apparaten."));
-    ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);
+    ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);if(typeof CH!=="undefined"&&CH.dead&&CH.err){var ce=document.createElement("p");ce.className="note";ce.style.cssText="margin:8px 0 0;word-break:break-word";ce.textContent=CH.err;rt.appendChild(ce)}
     var van=Object.assign({email:S.email||""},INV.van||{}),aan=Object.assign({},AAN0,INV.aan||{});if(!aan.tav)aan.tav=AAN0.tav;
     var mb=el("div","dh-box");mb.appendChild(el("h3",null,"Mijn factuurgegevens"));mb.appendChild(el("p","wp-sub","Worden op elke factuur ingevuld."));
     var gm=el("div","iv-g one");[["Bedrijfs- of eigen naam","naam"],["T.a.v. (naam)","tav"],["E-mailadres","email"],["Adres","adres"],["Postcode en plaats","plaats"],["KVK-nummer","kvk"],["Btw-id","btw"],["IBAN","iban"]].forEach(function(f){gm.appendChild(fld2(f[0],van,f[1]))});mb.appendChild(gm);
@@ -1815,7 +1815,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(!S||CLOUD||!CH.box||CH.busy||document.hidden)return;CH.busy=1;
     try{var r=await sbf("/rest/v1/chat?select=id,user_id,name,body,created&order=id.desc&limit=60");
       if(r.ok){var rows=await r.json();if(CH.dead){CH.dead=0;CH.box.hidden=!S;chMode()}chRender(rows.reverse())}
-      else{CH.dead=1;CH.box.hidden=true;CH.box.classList.remove("pop");chMode()}}
+      else{var pe={};try{pe=await r.json()}catch(x){}CH.err="Groepschat uit: "+r.status+(pe.code?" "+pe.code:"")+(pe.message?" – "+pe.message:"");CH.dead=1;CH.box.hidden=true;CH.box.classList.remove("pop");chMode()}}
     catch(e){}CH.busy=0}
   async function chSend(){var t=CH.inp.value.trim();if(!t||!S)return;CH.inp.disabled=true;
     try{var r=await sbf("/rest/v1/chat",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({name:chName(),body:t.slice(0,500)})});if(r.ok){CH.inp.value="";CH.ids="";await chPoll()}else{var er={};try{er=await r.json()}catch(x){}chErr("Versturen mislukt ("+r.status+(er.code?" "+er.code:"")+"): "+(er.message||er.hint||"onbekende fout"))}}catch(e){chErr("Versturen mislukt: "+(e&&e.message||e))}
