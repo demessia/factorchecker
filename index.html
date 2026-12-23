@@ -1124,7 +1124,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     if(window.saleCheer)window.saleCheer(a,ex,b)})});
   // vanaf 10 uur (kolom 'Wat als ik nog doorbel' zichtbaar): bedragen onder Extra sales
   var ch=document.querySelector(".chips"),sr=document.querySelector(".srow"),home=ch.parentNode,anchor=ch.nextSibling,wat=document.querySelector(".wat>.row");
-  function place(){var want=!sr.classList.contains("no10"),inW=ch.parentNode===wat.parentNode;
+  function place(){var want=false,inW=ch.parentNode===wat.parentNode;
     if(want&&!inW){wat.parentNode.insertBefore(ch,wat.nextSibling)}else if(!want&&inW){home.insertBefore(ch,anchor)}
     if(window.fitChips)setTimeout(window.fitChips,0);if(window.fitPage)setTimeout(window.fitPage,0)}
   new MutationObserver(place).observe(sr,{attributes:true,attributeFilter:["class"]});place()})();
