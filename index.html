@@ -1635,6 +1635,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     tile("Facturen",money(fact+todo),"Gefactureerd "+money(fact)+" \u00b7 nog te factureren "+money(todo));
     body.appendChild(tl);
     var cols=el("div","dh-cols"),lf=el("div","dh-main"),rt=el("div","dh-side");
+    if(window.__synErr){var eb=el("div","dh-trial");eb.style.cssText="background:#fdeaea;color:#8a1f1f;border:1px solid #e9b4b4";eb.appendChild(el("b",null,"Synchroniseren mislukt. "));eb.appendChild(el("span",null,window.__synErr+". Stuur deze melding naar Denzel."));body.appendChild(eb)}
     if(todayK()<"2027-01-04"){var tb=el("div","dh-trial");tb.appendChild(el("b",null,"Proefperiode"));tb.appendChild(el("span",null," Vanaf week 1 van 2027 (maandag 4 januari) houden we je weken structureel bij. Tot die tijd kun je alles uitproberen, ook facturen maken."));body.appendChild(tb)}
     lf.appendChild(el("p","wp-sub","Een werkweek eindigt zaterdag om 17:00. Sluit de week daarna af. Is Kontects uitslag nog niet definitief, pas dan later de cijfers aan en vink Definitief aan."));
     lf.appendChild(list);
