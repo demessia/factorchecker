@@ -1300,8 +1300,8 @@ fitPage();
     var h=document.createElement("div");h.className="fi-h";var t=document.createElement("h2");t.textContent="Scoreboard";
     var r=document.createElement("div");r.className="sb-bt";
     var wr=document.createElement("div");wr.className="sb-wr";
-    var full=false,pz=mk("Alles tonen","wp-b ghost",function(){full=!full;pz.textContent=full?"Inzoomen":"Alles tonen";fit()});
-    var n=mk("Nieuw tabblad","wp-b ghost",function(){go(u)});
+    var full=false,pz=mk("Uitzoomen","wp-b ghost",function(){full=!full;pz.textContent=full?"Inzoomen":"Uitzoomen";fit()});
+    var paused=false,n=mk("Pauze","wp-b ghost",function(){paused=!paused;n.textContent=paused?"Hervat":"Pauze";if(paused)f.setAttribute("sandbox","allow-same-origin");else f.removeAttribute("sandbox");f.src=u});
     var x=mk("\u2715","fi-x",function(){shut();p.textContent="";removeEventListener("resize",rot);removeEventListener("orientationchange",rot)});x.setAttribute("aria-label","Sluiten");
     r.appendChild(pz);r.appendChild(n);
     if(mob){h.appendChild(t);h.appendChild(r);h.appendChild(x);c.appendChild(h)}else{h.appendChild(t);h.appendChild(x);c.appendChild(h);c.appendChild(r)}
@@ -1310,7 +1310,7 @@ fitPage();
     if(window.ResizeObserver)new ResizeObserver(fit).observe(wr);else window.addEventListener("resize",fit);setTimeout(fit,0);
     function rot(){c.classList.toggle("sb-rot",mob&&innerHeight>innerWidth)}
     if(mob){rot();addEventListener("resize",rot);addEventListener("orientationchange",rot)}
-    if(!mob){var m=document.createElement("p");m.className="wp-msg";m.textContent="Springt hij naar de leads? Klik op de pijltjes onderaan om terug te gaan. Wil je hem vasthouden? Klik op \u201cAlles tonen\u201d en druk dan op de pauzeknop van het scoreboard zelf.";c.appendChild(m)}
+    if(!mob){var m=document.createElement("p");m.className="wp-msg";m.textContent="Springt hij naar de leads? Klik op de pijltjes onderaan om terug te gaan. Wil je hem vasthouden? Klik op \u201cPauze\u201d. Met \u201cHervat\u201d loopt hij weer.";c.appendChild(m)}
     p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on")}
   var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",function(){var u=saved();if(!u)ui();else view(u)});
   window.frScoreboard={parse:parse,handle:handle};
