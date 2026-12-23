@@ -354,7 +354,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .need b{font:700 .82rem var(--mono);font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap}
   .need .bad{background:var(--bad-soft);border-color:transparent}.need .bad span,.need .bad b{color:var(--bad)}
   .need .up{background:var(--accent-soft);border-color:transparent}.need .up span,.need .up b{color:var(--accent)}
-  @keyframes upGlow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 1px var(--accent),0 0 8px 0 var(--accent)}}
+  @keyframes upGlow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 1.5px var(--accent),0 0 12px 1px var(--accent)}}
   @keyframes upSweep{0%{left:-40%}60%,100%{left:120%}}
   
   .mtm-box{display:flex;align-items:center;justify-content:space-between;gap:4px;height:46px;margin-top:0;box-sizing:border-box;padding:0 6px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;transition:border-color .2s,background .2s}
@@ -565,11 +565,11 @@ html.wp-on{overflow:hidden}
 .ch-m{align-self:flex-start;max-width:88%;background:var(--bg);border-radius:10px;padding:5px 9px;font-size:.84rem;line-height:1.35}.ch-m.own{align-self:flex-end;background:var(--accent-soft)}
 .ch-mh{display:flex;gap:8px;align-items:baseline;font-size:.7rem;color:var(--muted)}.ch-mh b{color:var(--accent)}.ch-x{all:unset;cursor:pointer;margin-left:auto;padding:0 3px;opacity:.5}.ch-x:hover{opacity:1}.ch-t{overflow-wrap:anywhere;white-space:pre-wrap}
 .ch-f{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.ch-i{flex:1;min-width:0;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--fg);font:inherit;font-size:.85rem}.ch-s{all:unset;cursor:pointer;height:34px;padding:0 14px;border-radius:8px;background:var(--accent);color:#fff;font:700 .82rem var(--display);display:inline-flex;align-items:center}.ch-s:hover{filter:brightness(1.08)}
-.need .up:not([hidden]){position:relative;overflow:hidden;animation:upGlow 2.6s ease-in-out infinite}
-.need .up:not([hidden])::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:upSweep 2.4s ease-in-out infinite;pointer-events:none}
+.need .up:not([hidden]){position:relative;overflow:hidden;animation:upGlow 2.4s ease-in-out infinite}
+.need .up:not([hidden])::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-18deg);animation:upSweep 3s ease-in-out infinite;pointer-events:none}
 
-.need .ua{display:inline-block;font-style:normal;font-weight:800;margin-right:6px;animation:uaUp 1s ease-in-out infinite}
-@keyframes uaUp{0%,100%{transform:translateY(3px);opacity:.55}50%{transform:translateY(-3px);opacity:1}}
+.need .ua{display:inline-block;font-style:normal;font-weight:800;margin-right:6px;animation:uaUp 2s ease-in-out infinite}
+@keyframes uaUp{0%,100%{transform:translateY(2px);opacity:.7}50%{transform:translateY(-2px);opacity:1}}.need .up b{animation:upB 2.4s ease-in-out infinite}@keyframes upB{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
 .wat-n{margin:-4px 0 12px;font-size:.78rem;line-height:1.4;color:var(--muted)}.wat-n b{color:var(--fg)}
 .ch-row{display:none}@media (max-width:600px){.chat{flex:none;height:300px}.ch-row:not([hidden]){all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:42px;padding:0 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);font:700 .85rem var(--display)}.ch-row small{font:500 .72rem var(--display);color:var(--muted)}.chat.mini.pop{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;height:min(460px,72vh)!important}.chat.mini.pop .ch-c{display:block}}
@@ -676,7 +676,7 @@ html.wp-on{overflow:hidden}
       <div class="need" id="need"><div id="n-h" hidden><span></span><b></b></div><div id="n-n" hidden><span></span><b></b></div></div>
         <div class="srow">
           <div>
-            <label for="sales">Totale sales<span class="lg"> (per week, opgeteld)</span></label>
+            <label for="sales">Totale sales<span class="lg"> (per week)</span></label>
             <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
             <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="12">+€12</button></div>
           </div>
@@ -817,7 +817,7 @@ function render(){
   var d=w.incl-c.incl,dEl=$("w-d");dEl.textContent=(d>=0?"+":"-")+eur.format(Math.abs(d));dEl.className="delta "+(d>=0?"pos":"neg");
   var ok10=hrs>=10-1e-9||TM.state!=="idle",tmr=$("timer"),sr=document.querySelector(".srow");
   if(sr.classList.contains("no10")===ok10){sr.classList.toggle("no10",!ok10);tmr.classList.toggle("no10",!ok10);document.querySelector(".wat").classList.toggle("no10",!ok10);document.querySelector(".grid").classList.toggle("no10",!ok10);if(window.fitPage)fitPage()}
-  renderLive(hrs,s+(ok10?val("xsale"):0));
+  renderLive(hrs,s);
   if(!window.__frReset)try{localStorage.setItem("fr",JSON.stringify({uu:$("uu").value,mm:$("mm").value,sales:$("sales").value,xmin:$("xmin").value,xsale:$("xsale").value}))}catch(e){}
 }
 function setTheme(t,save){
@@ -1218,7 +1218,7 @@ fitPage();
 (function(){
   var b=$("fi-b"),P=$("fi"),ex=$("fi-ex");
   function open(){
-    var no=document.querySelector(".srow").classList.contains("no10"),h=val("uu")+Math.min(val("mm"),59)/60+liveEl(),sa=val("sales")+(no?0:val("xsale"));
+    var no=document.querySelector(".srow").classList.contains("no10"),h=val("uu")+Math.min(val("mm"),59)/60+liveEl(),sa=val("sales");
     ex.textContent="";
     if(h>0){var c=calc(h,sa),t=document.createElement("span");t.appendChild(document.createTextNode("Jouw stand nu: "+eur.format(sa)+" \u00f7 "+hms(h)+" uur = factor "));var f=document.createElement("b");f.textContent=num.format(c.f);t.appendChild(f);t.appendChild(document.createTextNode(", dus "+eur.format(c.r)+" per uur."+(c.bonus>0?" Bonus: "+eur.format(c.bonus)+".":"")));ex.appendChild(t);ex.hidden=false}
     else ex.hidden=true;
@@ -1239,8 +1239,8 @@ fitPage();
   function put(c){if(window.__frReset)return;try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}paint();if(window.render)render()}
   function add(d,k){var c=get();c.n=Math.max(0,Math.min(999,c.n+d));if(k){c.a[k]=Math.max(0,(c.a[k]||0)+d)}put(c)}
   var sc0=window.saleCheer;
-  if(typeof sc0==="function")window.saleCheer=function(a){add(1,String(a));return sc0.apply(this,arguments)};
-  ["sales","xsale"].forEach(function(id){var inp=$(id),w=inp.parentNode,pb=w&&w.querySelector(".sp button"),last=pnum(inp.value)||0;
+  if(typeof sc0==="function")window.saleCheer=function(a,ex){if(!ex)add(1,String(a));return sc0.apply(this,arguments)};
+  ["sales"].forEach(function(id){var inp=$(id),w=inp.parentNode,pb=w&&w.querySelector(".sp button"),last=pnum(inp.value)||0;
     if(pb)pb.addEventListener("pointerdown",function(){add(1)});
     inp.addEventListener("focus",function(){last=pnum(inp.value)||0});
     inp.addEventListener("change",function(){var v=pnum(inp.value)||0;if(v>last+1e-9)add(1);last=v})});
