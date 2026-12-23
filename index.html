@@ -354,6 +354,12 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .need b{font:700 .82rem var(--mono);font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap}
   .need .bad{background:var(--bad-soft);border-color:transparent}.need .bad span,.need .bad b{color:var(--bad)}
   .need .up{background:var(--accent-soft);border-color:transparent}.need .up span,.need .up b{color:var(--accent)}
+  .need .up:not([hidden]){position:relative;overflow:hidden;animation:upGlow 1.8s ease-in-out infinite}
+  .need .up:not([hidden])::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);animation:upSweep 2.4s ease-in-out infinite;pointer-events:none}
+  .need .up b{animation:upB 1.8s ease-in-out infinite}
+  @keyframes upGlow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 2px var(--accent),0 0 14px 2px var(--accent)}}
+  @keyframes upSweep{0%{left:-40%}60%,100%{left:120%}}
+  @keyframes upB{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
   .mtm-box{display:flex;align-items:center;justify-content:space-between;gap:4px;height:46px;margin-top:0;box-sizing:border-box;padding:0 6px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;transition:border-color .2s,background .2s}
   .mtm[data-s="run"] .mtm-box{border-color:var(--accent)}
   .mtm[data-s="done"] .mtm-box{border-color:var(--bad)}
