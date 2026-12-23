@@ -571,6 +571,7 @@ html.wp-on{overflow:hidden}
 .need .ua{display:inline-block;font-style:normal;font-weight:800;margin-right:6px;animation:uaUp 1s ease-in-out infinite}
 @keyframes uaUp{0%,100%{transform:translateY(3px);opacity:.55}50%{transform:translateY(-3px);opacity:1}}
 
+.wat-n{margin:-4px 0 12px;font-size:.78rem;line-height:1.4;color:var(--muted)}.wat-n b{color:var(--fg)}
 .ch-row{display:none}@media (max-width:600px){.chat{flex:none;height:300px}.ch-row:not([hidden]){all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:42px;padding:0 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);font:700 .85rem var(--display)}.ch-row small{font:500 .72rem var(--display);color:var(--muted)}.chat.mini.pop{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;height:min(460px,72vh)!important}.chat.mini.pop .ch-c{display:block}}
 .chat.mini{display:none}.chat.mini.pop{display:flex;position:fixed;right:18px;bottom:18px;width:360px;height:min(440px,72vh);z-index:70;flex:none;margin:0;box-shadow:0 18px 50px -12px rgba(0,0,0,.45)}.ch-c{display:none;all:unset;cursor:pointer;padding:0 4px}.chat.mini .ch-c{display:inline}
 #ch-open{position:relative}
@@ -699,6 +700,7 @@ html.wp-on{overflow:hidden}
     </section>
     <section class="card wat" aria-labelledby="h-wat">
       <h2 id="h-wat">Wat als ik nog doorbel?</h2>
+      <p class="wat-n">Een voorspelling. Dit telt <b>niet</b> mee in je account, alleen wat je hierboven invult.</p>
       <div class="row">
         <div class="field" style="flex-basis:120px"><label for="xmin">Extra minuten</label><input id="xmin" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
         <div class="field" style="flex-basis:120px"><label for="xsale">Extra sales</label><input id="xsale" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"></div>
@@ -1479,7 +1481,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   var lastJ="",tmr=0,busyW=false;
   function cnt(){var c=null;try{c=JSON.parse(localStorage.getItem("fr-cnt")||"null")}catch(e){}return c&&isFinite(c.n)?c:{n:0,a:{}}}
   function snap(){
-    var hrs=val("uu")+Math.min(val("mm"),59)/60+liveEl(),no=document.querySelector(".srow").classList.contains("no10"),s=val("sales")+(no?0:val("xsale")),c=calc(hrs,s);
+    var hrs=val("uu")+Math.min(val("mm"),59)/60+liveEl(),s=val("sales"),c=calc(hrs,s);
     var cn=cnt();return{start:wkey(),uren:Math.round(hrs*1000)/1000,verkopen:cn.n,soort:cn.a,sales:r2(s),factor:r2(c.f),tarief:c.r,bonus:c.bonus,excl:r2(c.excl),incl:r2(c.incl)}
   }
   async function put(k,doc){WEEKS[k]=doc;if(CLOUD)await DB.doc("weeks/"+k).set(doc);else{try{localStorage.setItem("fr-weeks",JSON.stringify(WEEKS))}catch(e){}if(SBON&&S)sbPush(k,doc).catch(function(){})}}
