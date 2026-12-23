@@ -1551,7 +1551,10 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function privS(){
     if(CLOUD)return;var pr=document.querySelector(".privacy");if(!pr||!pr.firstChild||pr.firstChild.nodeType!==3)return;var lg=pr.querySelector(".long");
     if(!PV)PV={a:pr.firstChild.nodeValue,b:lg?lg.textContent:""};
-    pr.firstChild.nodeValue=S?"\ud83d\udd12 Je weken staan in je eigen account.":PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien. Je e-mailadres gebruiken we alleen om in te loggen.":PV.b}
+    var wk=WEEKS[wkey()],tx="\ud83d\udd12 Je weken staan in je eigen account.";
+    if(S){if(window.__synErr)tx="\u26a0\ufe0f Synchroniseren mislukt ("+window.__synErr.replace(/^[^:]*:\s*/,"").slice(0,60)+").";else if(wk&&(wk.uren>0||wk.sales>0)){var mm=Math.round(wk.uren*60);tx="\ud83d\udd12 Account \u00b7 deze week "+Math.floor(mm/60)+":"+("0"+mm%60).slice(-2)+" uur \u00b7 sales \u20ac "+String(Math.round(wk.sales*100)/100).replace(".",",")+"."}else tx="\ud83d\udd12 Account \u00b7 nog niets opgeslagen voor deze week."}
+    pr.firstChild.nodeValue=S?tx:PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien. Je e-mailadres gebruiken we alleen om in te loggen.":PV.b}
+  var _ss0=sbSync;sbSync=function(){return _ss0.apply(this,arguments).then(function(v){privS();return v},function(e){privS();throw e})};
   function lbl(){var b=$("lg-open");if(!b)return;attn();setTimeout(chUpd,0);var t=S?"Account":"Inloggen";b.setAttribute("aria-label",t);b.title=t;var sp=b.querySelector("span");if(sp)sp.textContent=t}
   function openAcct(){if(!P)build();view=S?"list":"login";ST={};$("wp-h").textContent=S?"Accountoverzicht":"Inloggen";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
   function paintAcct(){
