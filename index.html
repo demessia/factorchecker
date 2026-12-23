@@ -1322,9 +1322,13 @@ fitPage();
     function rot(){c.classList.toggle("sb-rot",mob&&innerHeight>innerWidth)}
     if(mob){rot();addEventListener("resize",rot);addEventListener("orientationchange",rot)}
     if(!mob){var m=document.createElement("p");m.className="wp-msg";m.textContent="Springt hij naar de leads? Klik op de pijltjes onderaan om terug te gaan.";c.appendChild(m)}
+    if(!mob){var bm=document.createElement("p");bm.className="wp-msg";bm.appendChild(document.createTextNode("Score automatisch overnemen: sleep deze knop naar je bladwijzerbalk "));var al=document.createElement("a");al.textContent="Factorchecker \u2190 score";al.className="wp-b ghost";al.style.cssText="display:inline-block;cursor:grab;text-decoration:none;margin:0 4px";al.href="#";al.setAttribute("draggable","true");
+      al.setAttribute("href","javascript:(function(){var t=document.body.innerText||'';if(t.length<20){alert('Geen scoreboardtekst gevonden op deze pagina');return}location.href='"+location.origin+location.pathname+"#sb='+encodeURIComponent(t.slice(0,30000))})()");
+      al.addEventListener("click",function(e){e.preventDefault()});bm.appendChild(al);bm.appendChild(document.createTextNode(" en klik erop terwijl het scoreboard open staat in een eigen tabblad. Je score komt dan hier binnen."));c.appendChild(bm)}
     p.appendChild(c);p.hidden=false;document.documentElement.classList.add("fi-on")}
   var ob=document.getElementById("sb-open");if(ob)ob.addEventListener("click",function(){var u=saved();if(!u)ui();else view(u)});
   window.frScoreboard={parse:parse,handle:handle};
+  try{if(location.hash.indexOf("#sb=")===0){var hv=decodeURIComponent(location.hash.slice(4));history.replaceState(null,"",location.pathname+location.search);setTimeout(function(){handle(hv)},700)}}catch(e){}
 })();
 </script>
 <script>
