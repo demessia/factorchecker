@@ -407,7 +407,11 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 }
 .chips button[data-a="6"]{background:color-mix(in srgb,var(--bad) 20%,var(--card));color:var(--bad)}
 .chips button[data-a="8"]{background:color-mix(in srgb,#e8b53a 16%,var(--card));color:var(--warn)}
+.chips button[data-a="10"]{background:color-mix(in srgb,var(--accent) 9%,var(--card));color:var(--accent)}
 .chips button[data-a="12"]{background:var(--accent-soft);color:var(--accent)}
+.chips button[data-a="15"]{background:color-mix(in srgb,var(--accent) 30%,var(--card));color:var(--accent)}
+.chips button[data-a="10"]:hover{background:var(--accent);color:var(--card);box-shadow:0 6px 14px -6px var(--accent)}
+.chips button[data-a="15"]:hover{background:var(--accent);color:var(--card);box-shadow:0 6px 14px -6px var(--accent)}
 /* hover-animaties (alleen apparaten met muis) */
 .chips button,.wk,.tm-btns button,.who-row button{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s,color .18s,filter .18s}
 @media (hover:hover){
@@ -461,7 +465,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .chips button:hover{translate:0 -5px;box-shadow:0 14px 20px -10px rgba(0,0,0,.35)}
 .chips button[data-a="6"]:hover{box-shadow:0 14px 20px -9px var(--bad)}
 .chips button[data-a="8"]:hover{box-shadow:0 14px 20px -9px #d99a1c}
-.chips button[data-a="12"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
+.chips button[data-a="12"]:hover,.chips button[data-a="10"]:hover,.chips button[data-a="15"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
 .chips button:active{translate:0 0;box-shadow:0 2px 4px -2px rgba(0,0,0,.3)}
 }
 @media (prefers-reduced-motion:reduce){.chips button:hover{translate:none}}
@@ -572,6 +576,7 @@ html.wp-on{overflow:hidden}
 @keyframes uaUp{0%,100%{transform:translateY(2px);opacity:.7}50%{transform:translateY(-2px);opacity:1}}.need .up b{animation:upB 1.8s ease-in-out infinite}@keyframes upB{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 
 .wat-n{margin:-4px 0 12px;font-size:.78rem;line-height:1.4;color:var(--muted)}.wat-n b{color:var(--fg)}
+@media (max-width:600px){.srow:not(.no10)>div:first-child{display:contents}.srow:not(.no10)>div:first-child>label{grid-column:1;grid-row:1}.srow:not(.no10)>div:first-child>.fu{grid-column:1;grid-row:2}.srow:not(.no10)>.mtm{grid-column:2;grid-row:1/3}.srow:not(.no10) .chips{grid-column:1/-1!important;grid-row:3;margin-top:0!important}.chips button{font-size:.85rem}}
 .nx-l{display:none}
 @media (max-width:600px){.nx-l:not([hidden]){display:block;margin:8px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.nx-l p{margin:0 0 4px;font:700 .72rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.nx-l div{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:baseline;padding:4px 0;font-size:.85rem}.nx-l div+div{border-top:1px solid var(--line)}.nx-l i{font-style:normal;color:var(--muted);font-size:.78rem}.nx-l b{font-family:var(--mono);color:var(--accent);min-width:7.5em;text-align:right}.nx-l small{display:block;margin-top:4px;font-size:.72rem;color:var(--muted)}}
 .ch-row{display:none}@media (max-width:600px){.chat{flex:none;height:300px}.ch-row:not([hidden]){all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:42px;padding:0 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);font:700 .85rem var(--display)}.ch-row small{font:500 .72rem var(--display);color:var(--muted)}.chat.mini.pop{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;height:min(460px,72vh)!important}.chat.mini.pop .ch-c{display:block}}
@@ -680,7 +685,7 @@ html.wp-on{overflow:hidden}
           <div>
             <label for="sales">Totale sales<span class="lg"> (per week)</span></label>
             <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
-            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="12">+€12</button></div>
+            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="10">+€10</button><button type="button" data-a="12">+€12</button><button type="button" data-a="15">+€15</button></div>
           </div>
           <div class="mtm" id="mtm" data-s="idle" data-l="ok">
             <label for="mtmin">Extra beltijd (timer)</label>
