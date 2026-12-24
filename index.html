@@ -859,7 +859,7 @@ function setTheme(t,save){
     sb.style.whiteSpace="nowrap";sb.style.maxWidth="none";sb.style.fontSize="20px";
     var tw=sl.getBoundingClientRect().width;if(tw>0)sb.style.fontSize=Math.max(12,Math.min(24,20*w/tw*.78)).toFixed(2)+"px";
     if(hk&&cs3.length>=3){var z=parseFloat(wrap.style.zoom)||1,tr=tp.getBoundingClientRect(),mr=cs3[1].getBoundingClientRect(),br=cn&&cn.querySelector("a,button"),ref=br?br.getBoundingClientRect():tr;
-      hk.style.left=((mr.left+mr.width/2-tr.left)/z)+"px";hk.style.transform="translateX(-50%)";hk.style.top=(((ref.top+ref.height/2)-tr.top)/z-hk.offsetHeight/2)+"px"}
+      hk.style.left=((mr.left-tr.left)/z)+"px";hk.style.top=(((ref.top+ref.height/2)-tr.top)/z-hk.offsetHeight/2)+"px"}
   }
   function fit(){
     wrap.style.zoom="";hdr();if(!mq.matches&&!mm.matches)return;
