@@ -1064,7 +1064,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     try{if(window.__wr&&!window.__wr())window.__wbegin()}catch(e){}
   }
   function pause(){clearInterval(iv);iv=0;TM.rem=Math.max(0,endAt-Date.now());TM.state="pause";paint(true)}
-  function reset(){clearInterval(iv);iv=0;TM.total=TM.rem=mins()*60000;TM.off=0;TM.peak=null;TM.state="idle";$("xmin").value=mins();paint(true)}
+  function reset(){clearInterval(iv);iv=0;TM.total=TM.rem=mins()*60000;TM.off=0;TM.peak=null;TM.state="idle";$("xmin").value=mins();$("xsale").value="0,-";paint(true);try{render()}catch(e){}}
   var cdIv=0,cdEnd=0,cdN=0;
   function cdStop(){clearInterval(cdIv);cdIv=0;go.textContent="Start";rs.textContent=TM.state==="run"?"Stop":"Reset";window.__tp=(TM.state==="run"||TM.state==="pause")?clk.textContent+" \u00b7 ":"";setTitle();msync()}
   function cdTick(){cdN=Math.ceil((cdEnd-Date.now()-1)/1000);if(cdN<=0){cdStop();start();return}go.textContent=cdN+" s";rs.textContent="Annuleer";window.__tp="\u23f3 "+cdN+" \u00b7 ";setTitle();msync()}
