@@ -1522,6 +1522,12 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function dsave(){try{localStorage.setItem("fr-days",JSON.stringify(DAYS))}catch(e){}}
   function dayTrack(){var k=wkey(),m=curMin();if(DAYS.wk!==k){DAYS={wk:k,d:{},last:m};dsave();return}var dl=m-DAYS.last;if(!dl)return;var t=dkey(new Date());DAYS.d[t]=Math.max(0,(DAYS.d[t]||0)+dl);DAYS.last=m;dsave()}
   window.frWeekData=function(){try{dayTrack()}catch(e){}return{weeks:WEEKS,cur:wkey(),logged:!!(SBON&&S),days:DAYS.wk===wkey()?DAYS.d:{},total:curMin()}};
+  window.frResetWeek=async function(){
+    var k=wkey();ready=false;clearTimeout(tmr);
+    try{if(SBON&&S)await sbf("/rest/v1/weeks?start=eq."+encodeURIComponent(k),{method:"DELETE"})}catch(e){}
+    delete WEEKS[k];
+    try{localStorage.setItem("fr-weeks",JSON.stringify(WEEKS));["fr","fr-sales-last","fr-timer","fr-tmin","fr-work","fr-cnt","fr-days"].forEach(function(x){localStorage.removeItem(x)})}catch(e){}
+    window.__frReset=true;location.reload()};
   function snap(){
     try{dayTrack()}catch(e){}
     var hrs=val("uu")+Math.min(val("mm"),59)/60+liveEl(),s=val("sales"),c=calc(hrs,s);
@@ -1948,6 +1954,7 @@ function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes()
 .wd-t{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 10px 0;border-top:1px solid var(--line);font-size:.9rem}
 .wd-t b{font-family:var(--mono)}
 .wd-note{margin:10px 10px 0;font-size:.78rem;color:var(--muted)}
+.wd-rs{all:unset;cursor:pointer;margin:14px 10px 0;padding:8px 14px;border-radius:99px;border:1px solid var(--bad,#b3261e);color:var(--bad,#b3261e);font:700 .82rem var(--display)}.wd-rs:hover{background:var(--bad,#b3261e);color:#fff}.wd-cf{margin:14px 10px 0;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:.88rem}.wd-cf div{display:flex;gap:8px;margin-top:10px}.wd-cf button{all:unset;cursor:pointer;padding:7px 14px;border-radius:99px;font:700 .82rem var(--display);border:1px solid var(--line);background:var(--card)}.wd-cf .go{background:var(--bad,#b3261e);border-color:var(--bad,#b3261e);color:#fff}
 .wd-lg{all:unset;cursor:pointer;margin:10px 10px 0;color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:underline}
 </style>
 <div id="wd-ov" hidden><div class="wd" role="dialog" aria-modal="true" aria-labelledby="wd-t"><div class="wd-h"><button type="button" class="wd-n" id="wd-p" aria-label="Vorige week">&#8249;</button><h2 id="wd-t"></h2><button type="button" class="wd-n" id="wd-nx" aria-label="Volgende week">&#8250;</button><button type="button" class="wd-x" id="wd-c" aria-label="Sluiten">&times;</button></div><div id="wd-b"></div></div></div>
@@ -1979,7 +1986,9 @@ function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes()
     html+='<div class="wd-t" style="border:0;padding-top:4px"><span>Mogelijk deze week</span><b>'+hm(pos)+'</b></div>';
     if(D.logged){var unk=wkTot-known;if(unk>1)html+='<p class="wd-note">'+hm(unk)+' uur is niet per dag bekend (gewerkt v\u00f3\u00f3r de dagregistratie).</p>'}
     else html+='<p class="wd-note">Je ziet alleen de huidige week en vandaag.</p><button type="button" class="wd-lg" id="wd-lg">Log in om al je dagen en vorige weken te zien</button>';
-    bd.innerHTML=html;var lg=document.getElementById("wd-lg");if(lg)lg.onclick=function(){close();var b=document.getElementById("lg-open");if(b)b.click()}}
+    if(D.logged||isCur){var cw=D.weeks[cur]||{};if(isCur){if(cw.closed||cw.edited)html+='<p class="wd-note">Deze week is afgesloten en kan niet worden gereset.</p>';else html+='<button type="button" class="wd-rs" id="wd-rs">Week resetten</button>'}}
+    bd.innerHTML=html;var rs=document.getElementById("wd-rs");if(rs)rs.onclick=function(){rs.outerHTML='<div class="wd-cf" id="wd-cf">Alle uren, sales en dagen van deze week wissen? Dit kan niet ongedaan worden gemaakt.<div><button type="button" class="go" id="wd-go">Ja, wissen</button><button type="button" id="wd-no">Annuleren</button></div></div>';document.getElementById("wd-no").onclick=paint;document.getElementById("wd-go").onclick=function(){this.disabled=true;this.textContent="Bezig…";window.frResetWeek()}};
+    var lg=document.getElementById("wd-lg");if(lg)lg.onclick=function(){close();var b=document.getElementById("lg-open");if(b)b.click()}}
   function open(){cur=null;paint();ov.hidden=false;clearInterval(iv);iv=setInterval(paint,20000);document.getElementById("wd-c").focus()}
   function close(){ov.hidden=true;clearInterval(iv)}
   hk.setAttribute("data-wk","1");hk.setAttribute("role","button");hk.setAttribute("tabindex","0");hk.setAttribute("aria-label","Weekoverzicht");
