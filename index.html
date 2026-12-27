@@ -583,7 +583,7 @@ html.wp-on{overflow:hidden}
 section[aria-labelledby="h-out"]>*{grid-column:1/-1}
 section[aria-labelledby="h-out"]>.hero{display:contents}
 section[aria-labelledby="h-out"] .big{grid-column:1;grid-row:2;align-self:start}
-section[aria-labelledby="h-out"] .hero .pill{grid-column:1/-1;grid-row:3;justify-self:start;margin:6px 0 0}
+section[aria-labelledby="h-out"] .hero .pill{grid-column:1/-1;grid-row:3;justify-self:start;margin:12px 0 12px}
 section[aria-labelledby="h-out"]>.money{grid-column:2;grid-row:2;justify-self:end;align-self:start;margin-top:0!important;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0;text-align:right}
 section[aria-labelledby="h-out"]>.money span{font-size:.78rem!important;line-height:1.1;order:2;margin:2px 0 0!important;align-self:flex-end;text-align:right}
 section[aria-labelledby="h-out"]>.money b{font-size:2.3rem!important;line-height:1;letter-spacing:-.03em;order:1}}
@@ -794,7 +794,7 @@ function renderLive(hrs,s2){
   TM.lvl=lvl;
   var lv=$("live"),el=liveEl();lv.hidden=!(el>0);if(el>0)lv.textContent="Beltijd incl. timer: "+hms(hrs)+(run&&lvl!=="ok"&&msg?" \u00b7 "+msg:"");
   {
-    var proj=hrs+($("timer").classList.contains("no10")?0:val("xmin")/60);
+    var tr_=!!(window.__tmRun&&window.__tmRun()),proj=hrs+($("timer").classList.contains("no10")||!tr_?0:val("xmin")/60);
     function nr(id,lab,thr,cls){
       var d=$(id),ok=thr>0&&proj>0;d.hidden=!ok;if(!ok)return;
       var need=Math.ceil(thr*proj*100-1e-9)/100,more=Math.max(0,need-s2);
@@ -1112,6 +1112,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     t.textContent=run?"Pauze":cont?"Ga verder met werken":"Begin met werken";
     b.setAttribute("aria-pressed",run?"true":"false");$("wk2").hidden=!(cont&&!run&&!cdIv);clock();
   }
+  window.__tmRun=function(){return TM.state==="run"};
   window.__wr=function(){return !!W.start||!!cdIv};
   window.__wbegin=function(){if(cdIv)cdStop();begin()};
   function tick(){fields();save()}
