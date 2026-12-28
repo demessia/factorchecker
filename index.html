@@ -1272,6 +1272,7 @@ try{var __ro=new ResizeObserver(function(){clearTimeout(window.__roT);window.__r
   if(typeof sc0==="function")window.saleCheer=function(a,ex){if(!ex)add(1,String(a));return sc0.apply(this,arguments)};
   ["sales"].forEach(function(id){var inp=$(id),w=inp.parentNode,pb=w&&w.querySelector(".sp button"),last=pnum(inp.value)||0;
     if(pb)pb.addEventListener("pointerdown",function(){add(1)});
+    var mb=w&&w.querySelectorAll(".sp button")[1];if(mb)mb.addEventListener("pointerdown",function(){if(get().n>0)add(-1)});
     inp.addEventListener("focus",function(){last=pnum(inp.value)||0});
     inp.addEventListener("change",function(){var v=pnum(inp.value)||0;if(v>last+1e-9)add(1);last=v})});
   window.frSetSales=function(n){var c=get();c.n=Math.max(0,Math.min(999,Math.floor(+n)||0));put(c)};window.frGetSales=function(){return get().n};
