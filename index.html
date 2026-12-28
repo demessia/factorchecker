@@ -406,7 +406,6 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wat .tile.wide{align-items:center}
 }
 .chips button[data-a="6"]{background:color-mix(in srgb,var(--bad) 20%,var(--card));color:var(--bad)}
-.chips button[data-a="8"]{background:color-mix(in srgb,#ff8a00 38%,var(--card));color:#e86a00}
 .chips button[data-a="10"]{background:color-mix(in srgb,#ffd400 55%,var(--card));color:#a87f00}
 .chips button[data-a="15"]{background:color-mix(in srgb,var(--accent) 42%,var(--card));color:var(--accent);font-weight:700}
 .chips button[data-a="10"]:hover{background:#ffd400;color:#3a2e00;box-shadow:0 6px 14px -6px #ffd400}
@@ -416,7 +415,6 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 @media (hover:hover){
 .chips button:hover{transform:translateY(-2px)}
 .chips button[data-a="6"]:hover{background:var(--bad);color:var(--card);box-shadow:0 6px 14px -6px var(--bad)}
-.chips button[data-a="8"]:hover{background:#ff8a00;color:#fff;box-shadow:0 6px 14px -6px #ff8a00}
 .chips button:active{transform:translateY(0) scale(.96)}
 .wk:hover,.tm-btns button:hover{transform:translateY(-1px);box-shadow:0 6px 14px -7px currentColor;filter:brightness(1.08)}
 .wk:active,.tm-btns button:active{transform:translateY(0) scale(.98)}
@@ -462,7 +460,6 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 @media (hover:hover){
 .chips button:hover{translate:0 -5px;box-shadow:0 14px 20px -10px rgba(0,0,0,.35)}
 .chips button[data-a="6"]:hover{box-shadow:0 14px 20px -9px var(--bad)}
-.chips button[data-a="8"]:hover{box-shadow:0 14px 20px -9px #ff8a1f}
 .chips button[data-a="15"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
 .chips button:active{translate:0 0;box-shadow:0 2px 4px -2px rgba(0,0,0,.3)}
 }
@@ -696,7 +693,7 @@ section[aria-labelledby="h-out"]>.money b{font-size:2.3rem!important;line-height
           <div>
             <label for="sales">Totale sales<span class="lg"> (per week)</span></label>
             <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
-            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="10">+€10</button><button type="button" data-a="15">+€15</button></div>
+            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="10">+€10</button><button type="button" data-a="15">+€15</button></div>
           </div>
           <div class="mtm" id="mtm" data-s="idle" data-l="ok">
             <label for="mtmin">Extra beltijd (timer)</label>
