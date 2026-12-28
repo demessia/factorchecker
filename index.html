@@ -405,18 +405,18 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wat .tile strong{font-size:clamp(1.1rem,2.6vh,1.5rem)}
 .wat .tile.wide{align-items:center}
 }
-.chips button[data-a="6"]{background:color-mix(in srgb,#e5484d 26%,var(--card));color:color-mix(in srgb,#e5484d 80%,var(--fg))}
-.chips button[data-a="8"]{background:color-mix(in srgb,#f28c28 30%,var(--card));color:color-mix(in srgb,#f28c28 78%,var(--fg))}
-.chips button[data-a="10"]{background:color-mix(in srgb,#f5c518 38%,var(--card));color:color-mix(in srgb,#f5c518 55%,var(--fg))}
-.chips button[data-a="15"]{background:color-mix(in srgb,#34a853 34%,var(--card));color:color-mix(in srgb,#34a853 80%,var(--fg));font-weight:700}
-.chips button[data-a="10"]:hover{background:#f5c518;color:#3a2e00;box-shadow:0 6px 14px -6px #f5c518}
-.chips button[data-a="15"]:hover{background:#34a853;color:#fff;box-shadow:0 6px 14px -6px #34a853}
+.chips button[data-a="6"]{background:#e03e45;color:#fff;font-weight:700}
+.chips button[data-a="8"]{background:#f2800f;color:#fff;font-weight:700}
+.chips button[data-a="10"]{background:#f7c61b;color:#3a2e00;font-weight:700}
+.chips button[data-a="15"]{background:#2fa24f;color:#fff;font-weight:700}
+.chips button[data-a="10"]:hover{background:#f7c61b;color:#3a2e00;filter:brightness(1.08);box-shadow:0 6px 14px -6px #f5c518}
+.chips button[data-a="15"]:hover{background:#2fa24f;color:#fff;filter:brightness(1.08);box-shadow:0 6px 14px -6px #34a853}
 /* hover-animaties (alleen apparaten met muis) */
 .chips button,.wk,.tm-btns button,.who-row button{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s,color .18s,filter .18s}
 @media (hover:hover){
 .chips button:hover{transform:translateY(-2px)}
-.chips button[data-a="6"]:hover{background:#e5484d;color:#fff;box-shadow:0 6px 14px -6px #e5484d}
-.chips button[data-a="8"]:hover{background:#f08a24;color:#fff;box-shadow:0 6px 14px -6px #f08a24}
+.chips button[data-a="6"]:hover{background:#e03e45;color:#fff;filter:brightness(1.08);box-shadow:0 6px 14px -6px #e5484d}
+.chips button[data-a="8"]:hover{background:#f2800f;color:#fff;filter:brightness(1.08);box-shadow:0 6px 14px -6px #f08a24}
 .chips button:active{transform:translateY(0) scale(.96)}
 .wk:hover,.tm-btns button:hover{transform:translateY(-1px);box-shadow:0 6px 14px -7px currentColor;filter:brightness(1.08)}
 .wk:active,.tm-btns button:active{transform:translateY(0) scale(.98)}
