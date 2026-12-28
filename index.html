@@ -1714,6 +1714,16 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(window.__synErr){var eb=el("div","dh-trial");eb.style.cssText="background:#fdeaea;color:#8a1f1f;border:1px solid #e9b4b4";eb.appendChild(el("b",null,"Synchroniseren mislukt. "));eb.appendChild(el("span",null,window.__synErr+". Stuur deze melding naar Denzel."));body.appendChild(eb)}
     if(todayK()<"2027-01-04"){var tb=el("div","dh-trial");tb.appendChild(el("b",null,"Proefperiode"));tb.appendChild(el("span",null," Vanaf week 1 van 2027 (maandag 4 januari) houden we je weken structureel bij. Tot die tijd kun je alles uitproberen, ook facturen maken."));body.appendChild(tb)}
     lf.appendChild(el("p","wp-sub","Zo loopt een week: 1. sluit de week af (zaterdag 17:00) \u00b7 2. vink aan als Kontect het bedrag definitief heeft bevestigd \u00b7 3. maak en verstuur de factuur (staat dan op Onbetaald) \u00b7 4. vink Betaald aan en sluit de week definitief. Daarna is niets meer aanpasbaar."));
+    (function(){var fi=el("input");fi.type="file";fi.accept=".json,application/json";fi.hidden=true;var im=el("p","wp-msg");im.style.margin="0 0 10px";
+      var ib=btn("Weken importeren uit bestand\u2026","wp-lnk",function(){fi.click()});ib.style.margin="0 0 6px";
+      fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];if(!f)return;var r=new FileReader();r.onload=async function(){
+        try{var j=JSON.parse(r.result),ws=(j&&j.weeks)||[],n=0,sk=0,mg=0;if(!Array.isArray(ws)||!ws.length)throw 0;
+          for(var q=0;q<ws.length;q++){var it=ws[q],k=it&&it.start,d=it&&it.data;if(!/^\d{4}-\d\d-\d\d$/.test(k||"")||!d)continue;var ex=WEEKS[k];
+            if(ex&&(ex.uren>0||ex.sales>0)){var ch=0,m=Object.assign({},ex);["closed","final","invoice","invoiced"].forEach(function(f2){if(!m[f2]&&d[f2]){m[f2]=d[f2];ch=1}});if(ch){m.updated=Date.now();await put(k,m);mg++}else sk++;continue}
+            await put(k,Object.assign({},d,{start:k,updated:Date.now()}));n++}
+          var tx=n+" weken toegevoegd"+(mg?", "+mg+" aangevuld met status":"")+(sk?", "+sk+" bestaande overgeslagen":"")+".";paint();body.insertBefore(el("p","wp-okmsg","\u2713 "+tx),body.firstChild)}
+        catch(x){im.className="wp-msg bad";im.textContent="Dit bestand kan niet worden gelezen."}};r.readAsText(f);fi.value=""});
+      lf.appendChild(ib);lf.appendChild(fi);lf.appendChild(im)})();
     lf.appendChild(list);
     var ac=el("div","dh-box");ac.appendChild(el("h3",null,"Account"));ac.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||"jou")+". Je weken staan in je account en op al je apparaten."));
     ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);if(window.__synErr){var se=document.createElement("p");se.className="note";se.style.cssText="margin:8px 0 0;word-break:break-word";se.textContent=window.__synErr;rt.appendChild(se)}if(typeof CH!=="undefined"&&CH.dead&&CH.err){var ce=document.createElement("p");ce.className="note";ce.style.cssText="margin:8px 0 0;word-break:break-word";ce.textContent=CH.err;rt.appendChild(ce)}
