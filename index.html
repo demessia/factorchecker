@@ -597,7 +597,7 @@ section[aria-labelledby="h-out"]>.money b{font-size:2.3rem!important;line-height
 .wp-w{display:flex;flex-direction:column;gap:3px;min-width:0}.wp-w b{font-size:1.05rem}.wp-dr{color:var(--muted);font-size:.8rem}.wp-m{color:var(--muted);font:500 .8rem var(--mono);font-variant-numeric:tabular-nums}
 .wp-r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}.wp-r strong{font:700 1rem var(--mono);font-variant-numeric:tabular-nums}.wp-r small{color:var(--muted);font-size:.72rem}
 .wp-a{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.wp-m{display:flex;flex-wrap:wrap;gap:2px 12px}.wp-m span{white-space:nowrap}.wp-fc{color:var(--accent);font-weight:700}.wp-m2{font-size:.76rem}.wp-paid{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}.wp-paid input{width:17px;height:17px;accent-color:var(--accent)}.wp-row.paid{opacity:.8}.wp-row.paid .wp-paid{color:var(--accent)}
-.wp-wait{color:var(--muted);font-size:.75rem;max-width:190px;text-align:right;line-height:1.3}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
+.wp-st.unp{background:color-mix(in srgb,#e5484d 14%,var(--card));color:var(--bad);font-size:.74rem}.wp-st.fin{background:var(--accent-soft);color:var(--accent)}.wp-cf{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:230px;text-align:right;font-size:.82rem}.wp-cf b{font-size:.9rem}.wp-cf span{color:var(--muted)}.wp-cfb{display:flex;align-items:center;gap:10px}.wp-b:disabled{opacity:.45;cursor:not-allowed}.wp-wait{color:var(--muted);font-size:.75rem;max-width:190px;text-align:right;line-height:1.3}.wp-ok{color:var(--accent);font-size:.75rem;font-weight:700;white-space:nowrap}
 .sb-m{position:fixed;left:0;top:0;width:100vw;height:100dvh!important;max-width:none!important;max-height:none!important;border-radius:0!important;border:0!important;padding:8px 10px!important;box-sizing:border-box}
 .sb-m .fi-h{gap:8px;margin:0 0 8px;align-items:center}.sb-m .fi-h h2{font-size:1rem;margin:0}.sb-m .sb-bt{margin:0;flex:1;justify-content:flex-end}.sb-m .sb-bt .wp-b{height:30px;padding:0 9px;font-size:.74rem;margin:0}
 .sb-m.sb-rot{width:100dvh;height:100vw!important;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
@@ -1521,10 +1521,10 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function curMin(){return Math.round((val("uu")+Math.min(val("mm"),59)/60+liveEl())*60)}
   function dsave(){try{localStorage.setItem("fr-days",JSON.stringify(DAYS))}catch(e){}}
   function dayTrack(){var k=wkey(),m=curMin();if(DAYS.wk!==k){DAYS={wk:k,d:{},last:m};dsave();return}var dl=m-DAYS.last;if(!dl)return;var t=dkey(new Date());DAYS.d[t]=Math.max(0,(DAYS.d[t]||0)+dl);DAYS.last=m;dsave()}
-  window.frWeekLocked=function(){var w=WEEKS[wkey()];return !!(w&&(w.closed||w.edited||w.final||w.invoiced||w.paid))};
+  window.frWeekLocked=function(){var w=WEEKS[wkey()];return !!(w&&(w.closed||w.edited||w.final||w.invoiced||w.paid||w.locked))};
   window.frWeekData=function(){try{dayTrack()}catch(e){}return{weeks:WEEKS,cur:wkey(),logged:!!(SBON&&S),days:DAYS.wk===wkey()?DAYS.d:{},total:curMin()}};
   window.frResetWeek=async function(){
-    var k=wkey();if(WEEKS[k]&&(WEEKS[k].closed||WEEKS[k].edited||WEEKS[k].final||WEEKS[k].invoiced||WEEKS[k].paid))return false;ready=false;clearTimeout(tmr);
+    var k=wkey();if(WEEKS[k]&&(WEEKS[k].closed||WEEKS[k].edited||WEEKS[k].final||WEEKS[k].invoiced||WEEKS[k].paid||WEEKS[k].locked))return false;ready=false;clearTimeout(tmr);
     try{if(SBON&&S)await sbf("/rest/v1/weeks?start=eq."+encodeURIComponent(k),{method:"DELETE"})}catch(e){}
     delete WEEKS[k];
     try{localStorage.setItem("fr-weeks",JSON.stringify(WEEKS));["fr","fr-sales-last","fr-timer","fr-tmin","fr-work","fr-cnt","fr-days"].forEach(function(x){localStorage.removeItem(x)})}catch(e){}
@@ -1663,25 +1663,37 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     keys.forEach(function(k){
       var w=k===cur&&!(WEEKS[k]&&WEEKS[k].closed)?Object.assign({start:k,uren:0,sales:0,factor:0,incl:0},WEEKS[k]||{},snap()):WEEKS[k]||{start:k,uren:0,sales:0,factor:0,incl:0};
       var row=el("div","wp-row"+(k===cur?" now":"")),a=el("div","wp-w");
-      var tt=el("b",null,"Week "+isoWk(k)+(k===cur?" \u00b7 deze week":""));a.appendChild(tt);if(!CLOUD&&S){var pw=el("div","wp-pills"),stt=w.closed?(w.final?"Definitief":"Afgesloten \u00b7 onder voorbehoud"):(over(k)?"Werkweek voorbij \u00b7 nog afsluiten":"");if(stt)pw.appendChild(el("span","wp-st"+(w.final?" fin":w.closed?" cl":" td"),stt));if(k<"2027-01-04")pw.appendChild(el("span","wp-st pr","Proefweek"));if(pw.childNodes.length)a.appendChild(pw)}a.appendChild(el("span","wp-dr",range(k)));
+      var tt=el("b",null,"Week "+isoWk(k)+(k===cur?" \u00b7 deze week":""));a.appendChild(tt);if(!CLOUD&&S){var pw=el("div","wp-pills"),stt=w.closed?(w.final?"Bevestigd door Kontect":"Afgesloten \u00b7 wacht op Kontect"):(over(k)?"Werkweek voorbij \u00b7 nog afsluiten":"");if(stt)pw.appendChild(el("span","wp-st"+(w.final?" fin":w.closed?" cl":" td"),stt));if(k>="2026-12-28"&&k<"2027-01-04")pw.appendChild(el("span","wp-st pr","Proefweek"));if(pw.childNodes.length)a.appendChild(pw)}a.appendChild(el("span","wp-dr",range(k)));
       function chips(cl,arr){var c=el("div","wp-m "+cl);arr.forEach(function(t,j){var sp=el("span",null,t);if(t.indexOf("Factor")===0)sp.className="wp-fc";c.appendChild(sp)});return c}
       a.appendChild(chips("",["Factor "+nf.format(w.factor),hms(w.uren)+" uur gewerkt","sales "+money(w.sales).replace(/,00$/,",-")+(w.verkopen>0?" ("+w.verkopen+(w.verkopen===1?" sale)":" sales)"):"")]));
       if(w.uren>0||w.sales>0)a.appendChild(chips("wp-m2",["uurtarief "+money(w.tarief||0),"bonus "+money(w.bonus||0),"excl. btw "+money(w.excl||0)]));
       row.appendChild(a);
       var r=el("div","wp-r");r.appendChild(el("strong",null,money(w.incl)));r.appendChild(el("small",null,"incl. btw"));row.appendChild(r);
       var act=el("div","wp-a");
-      if(w.invoice){act.appendChild(el("span","wp-ok","✓ week "+w.invoice.nmWeek+" verstuurd"))}else if(w.invoiced){act.appendChild(el("span","wp-ok","\u2713 factuur "+w.invoiced.nr+" gemaakt"))}
-      if(k!==cur&&(w.invoice||w.invoiced)){var pl=el("label","wp-paid"),pc=el("input");pc.type="checkbox";pc.checked=!!w.paid;pl.appendChild(pc);pl.appendChild(document.createTextNode(" Betaald"));
-        pc.addEventListener("change",function(){var d0=Object.assign({},WEEKS[k]||w,{paid:pc.checked,paidAt:pc.checked?Date.now():null,updated:Date.now()});put(k,d0).then(function(){if(!sending)paint()},function(){pc.checked=!pc.checked});});
-        act.appendChild(pl);row.classList.toggle("paid",!!w.paid)}
-      if(!CLOUD){if(S){
+      var hasInv=!!(w.invoice||w.invoiced);
+      if(w.locked)act.appendChild(el("span","wp-st fin","\ud83d\udd12 Betaald \u00b7 definitief gesloten"));
+      else if(hasInv&&w.paid)act.appendChild(el("span","wp-st fin","Betaald"));
+      else if(hasInv)act.appendChild(el("span","wp-st unp","\u23f3 Onbetaald"));
+      if(w.invoice){act.appendChild(el("span","wp-ok","\u2713 week "+w.invoice.nmWeek+" verstuurd"))}else if(w.invoiced){act.appendChild(el("span","wp-ok","\u2713 factuur "+w.invoiced.nr+" gemaakt"))}
+      function lockAsk(){act.textContent="";var q=el("div","wp-cf");q.appendChild(el("b",null,"Week definitief sluiten?"));q.appendChild(el("span",null,"Daarna kan er niets meer worden aangepast."));var bt=el("div","wp-cfb");
+        bt.appendChild(btn("Ja, definitief sluiten","wp-b",function(){put(k,Object.assign({},WEEKS[k]||w,{paid:true,paidAt:(WEEKS[k]&&WEEKS[k].paidAt)||Date.now(),locked:Date.now(),updated:Date.now()})).then(paint,paint)}));
+        bt.appendChild(btn("Nee","wp-lnk",function(){paint()}));q.appendChild(bt);act.appendChild(q)}
+      if(k!==cur&&hasInv&&!w.locked){var pl=el("label","wp-paid"),pc=el("input");pc.type="checkbox";pc.checked=false;pl.appendChild(pc);pl.appendChild(document.createTextNode(" Factuur is betaald"));
+        pc.addEventListener("change",function(){if(pc.checked)lockAsk()});
+        act.appendChild(pl);if(w.paid)act.appendChild(btn("Definitief sluiten","wp-lnk",lockAsk))}
+      row.classList.toggle("paid",!!w.paid);
+      if(!CLOUD){if(S&&!w.locked){
         if(!w.closed){if(w.uren>0||w.sales>0||k===cur)act.appendChild(btn("Week afsluiten","wp-b"+(over(k)?"":" ghost"),function(){closeW(k,w)}));if(w.uren>0||w.sales>0||w.incl>0)act.appendChild(btn("Cijfers aanpassen","wp-lnk",function(){pick=k;view="inv2";ST={};paint()}))}
-        else{var fl=el("label","wp-paid"),fc2=el("input");fc2.type="checkbox";fc2.checked=!!w.final;fl.appendChild(fc2);fl.appendChild(document.createTextNode(" Definitief (Kontect bevestigd)"));
+        else{var fl=el("label","wp-paid"),fc2=el("input");fc2.type="checkbox";fc2.checked=!!w.final;fc2.disabled=hasInv;fl.appendChild(fc2);fl.appendChild(document.createTextNode(" Bedrag bevestigd door Kontect"));
           fc2.addEventListener("change",function(){put(k,Object.assign({},WEEKS[k]||w,{final:fc2.checked,updated:Date.now()})).then(paint)});act.appendChild(fl);
-          act.appendChild(btn("Maak factuur","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv2";ST={};paint()}));
-          act.appendChild(btn("Heropenen","wp-lnk",function(){put(k,Object.assign({},WEEKS[k]||w,{closed:null,final:false,updated:Date.now()})).then(paint)}))}}}
+          var mk=btn("Maak factuur","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv2";ST={};paint()});
+          if(!w.final){mk.disabled=true;mk.title="Pas beschikbaar als Kontect het bedrag definitief heeft bevestigd";act.appendChild(mk);act.appendChild(el("span","wp-wait","Wacht op bevestiging van Kontect"))}else act.appendChild(mk);
+          if(!hasInv)act.appendChild(btn("Heropenen","wp-lnk",function(){put(k,Object.assign({},WEEKS[k]||w,{closed:null,final:false,updated:Date.now()})).then(paint)}))}}}
       else if(new Date()<availAt(k)){act.appendChild(el("span","wp-wait","Factureren kan vanaf "+dfl.format(availAt(k))+" (bedrag wordt eerst geverifieerd)"))}
-      else{var b=btn(w.invoice?"Opnieuw":"Factureren","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});act.appendChild(b)}
+      else if(!w.locked){var cf=el("label","wp-paid"),cc=el("input");cc.type="checkbox";cc.checked=!!w.final;cc.disabled=hasInv;cf.appendChild(cc);cf.appendChild(document.createTextNode(" Bedrag bevestigd door Kontect"));
+        cc.addEventListener("change",function(){put(k,Object.assign({},WEEKS[k]||w,{final:cc.checked,updated:Date.now()})).then(paint)});act.appendChild(cf);
+        var b=btn(w.invoice?"Opnieuw":"Factureren","wp-b"+(w.invoice?" ghost":""),function(){pick=k;view="inv";ST={};paint()});
+        if(!w.final&&!hasInv){b.disabled=true;b.title="Pas beschikbaar als Kontect het bedrag definitief heeft bevestigd";act.appendChild(b);act.appendChild(el("span","wp-wait","Wacht op bevestiging van Kontect"))}else act.appendChild(b)}
       row.appendChild(act);list.appendChild(row)});
     if(!DASH){body.appendChild(list);return}
     var tl=el("div","dh-t");
@@ -1701,7 +1713,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     var cols=el("div","dh-cols"),lf=el("div","dh-main"),rt=el("div","dh-side");
     if(window.__synErr){var eb=el("div","dh-trial");eb.style.cssText="background:#fdeaea;color:#8a1f1f;border:1px solid #e9b4b4";eb.appendChild(el("b",null,"Synchroniseren mislukt. "));eb.appendChild(el("span",null,window.__synErr+". Stuur deze melding naar Denzel."));body.appendChild(eb)}
     if(todayK()<"2027-01-04"){var tb=el("div","dh-trial");tb.appendChild(el("b",null,"Proefperiode"));tb.appendChild(el("span",null," Vanaf week 1 van 2027 (maandag 4 januari) houden we je weken structureel bij. Tot die tijd kun je alles uitproberen, ook facturen maken."));body.appendChild(tb)}
-    lf.appendChild(el("p","wp-sub","Een werkweek eindigt zaterdag om 17:00. Sluit de week daarna af. Is Kontects uitslag nog niet definitief, pas dan later de cijfers aan en vink Definitief aan."));
+    lf.appendChild(el("p","wp-sub","Zo loopt een week: 1. sluit de week af (zaterdag 17:00) \u00b7 2. vink aan als Kontect het bedrag definitief heeft bevestigd \u00b7 3. maak en verstuur de factuur (staat dan op Onbetaald) \u00b7 4. vink Betaald aan en sluit de week definitief. Daarna is niets meer aanpasbaar."));
     lf.appendChild(list);
     var ac=el("div","dh-box");ac.appendChild(el("h3",null,"Account"));ac.appendChild(el("p","wp-sub","Ingelogd als "+(S.email||"jou")+". Je weken staan in je account en op al je apparaten."));
     ac.appendChild(btn("Uitloggen","wp-b ghost",function(){dropS();lbl();privS();view="login";$("wp-h").textContent="Inloggen";paint()}));rt.appendChild(ac);if(window.__synErr){var se=document.createElement("p");se.className="note";se.style.cssText="margin:8px 0 0;word-break:break-word";se.textContent=window.__synErr;rt.appendChild(se)}if(typeof CH!=="undefined"&&CH.dead&&CH.err){var ce=document.createElement("p");ce.className="note";ce.style.cssText="margin:8px 0 0;word-break:break-word";ce.textContent=CH.err;rt.appendChild(ce)}
@@ -1773,11 +1785,19 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       return {van:van,aan:aan,nr:F.nr.trim(),datum:dmy(F.datum),verval:dmy(F.verval),omschr:F.omschr,excl:ex,btw:bt,incl:inl}}
     function dl(d){var u=URL.createObjectURL(frPdf.invoice(d)),a=document.createElement("a");a.href=u;a.download="factuur_"+d.nr.replace(/[^\w-]+/g,"_")+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
     var row=el("div","iv-b");
-    row.appendChild(btn("Download PDF","wp-b",function(){var d=build();if(!d)return;dl(d);msg.className="wp-msg";msg.textContent="Factuur gedownload."}));
-    row.appendChild(btn("Verstuur per mail","wp-b ghost",function(){var d=build();if(!d)return;dl(d);
-      var sub="Factuur "+d.nr,bd="Beste,\n\nBijgevoegd vindt u de factuur voor week "+wn+".\n\nMet vriendelijke groet,\n"+(van.tav||van.naam);
-      msg.className="wp-msg";msg.textContent="Je e-mailprogramma opent. Voeg het gedownloade PDF-bestand (factuur_"+d.nr+".pdf) als bijlage toe.";
-      setTimeout(function(){location.href="mailto:"+encodeURIComponent(aan.email||"")+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(bd)},500)}));
+    var MC=[["share","Mail-app op dit apparaat (PDF als bijlage)"],["gmail","Gmail (web)"],["outlook","Outlook (web)"],["mailto","Standaard mailprogramma"]],cs0="";try{cs0=localStorage.getItem("fr-mailc")||""}catch(e){}
+    var canShare=!!(navigator.canShare&&navigator.share&&(function(){try{return navigator.canShare({files:[new File(["x"],"x.pdf",{type:"application/pdf"})]})}catch(e){return false}})());
+    if(!cs0||(cs0==="share"&&!canShare))cs0=canShare?"share":"gmail";
+    var ml=el("label","iv-l full","Versturen met"),ms=el("select","wp-in");MC.forEach(function(o){if(o[0]==="share"&&!canShare)return;var op=el("option",null,o[1]);op.value=o[0];ms.appendChild(op)});ms.value=cs0;ms.addEventListener("change",function(){try{localStorage.setItem("fr-mailc",ms.value)}catch(e){}});ml.appendChild(ms);body.appendChild(ml);
+    row.appendChild(btn("Factuur versturen","wp-b",function(){var d=build();if(!d)return;
+      var sub="Factuur "+d.nr,bd="Beste,\n\nBijgevoegd vindt u de factuur voor week "+wn+".",to=aan.email||"",c=ms.value,blob=frPdf.invoice(d),fn="factuur_"+d.nr.replace(/[^\w-]+/g,"_")+".pdf";
+      function openMail(){var q;
+        if(c==="gmail")window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(to)+"&su="+encodeURIComponent(sub)+"&body="+encodeURIComponent(bd),"_blank");
+        else if(c==="outlook")window.open("https://outlook.office.com/mail/deeplink/compose?to="+encodeURIComponent(to)+"&subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(bd),"_blank");
+        else location.href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(bd)}
+      if(c==="share"&&canShare){navigator.share({files:[new File([blob],fn,{type:"application/pdf"})],title:sub,text:bd}).then(function(){msg.className="wp-msg";msg.textContent="Factuur gedeeld met je mail-app."}).catch(function(){msg.className="wp-msg";msg.textContent="Delen geannuleerd. De factuur staat wel als gemaakt in je overzicht."});return}
+      dl(d);openMail();msg.className="wp-msg";msg.textContent="Je mailvenster staat klaar met ontvanger, onderwerp en tekst. De PDF ("+fn+") is gedownload: sleep hem in het mailvenster. Een browser kan zelf geen bijlage toevoegen."}));
+    row.appendChild(btn("Alleen PDF downloaden","wp-b ghost",function(){var d=build();if(!d)return;dl(d);msg.className="wp-msg";msg.textContent="Factuur gedownload."}));
     row.appendChild(btn("Alleen cijfers opslaan","wp-lnk",function(){var inl=pnum2(inc.value);if(!(inl>0)){msg.className="wp-msg bad";msg.textContent="Vul een bedrag in.";return}
       var ex=Math.round(inl/1.21*100)/100,h=parseH(uin.value),s2=pnum2(sin.value),c=calc(h,s2);
       put(k,Object.assign({},WEEKS[k]||{},{start:k,uren:Math.round(h*1000)/1000,sales:Math.round(s2*100)/100,factor:r2(c.f),tarief:c.r,bonus:c.bonus,excl:ex,incl:inl,updated:Date.now(),edited:1})).then(function(){view="list";ST={};$("wp-h").textContent="Accountoverzicht";paint()})}));
@@ -2008,7 +2028,7 @@ function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes()
     html+='<div class="wd-t" style="border:0;padding-top:4px"><span>Mogelijk deze week</span><b>'+hm(pos)+'</b></div>';
     if(D.logged){var unk=wkTot-known;if(unk>1)html+='<p class="wd-note">'+hm(unk)+' uur is niet per dag bekend (gewerkt v\u00f3\u00f3r de dagregistratie).</p>'}
     else html+='<p class="wd-note">Je ziet alleen de huidige week en vandaag.</p><button type="button" class="wd-lg" id="wd-lg">Log in om al je dagen en vorige weken te zien</button>';
-    if(D.logged||isCur){var cw=D.weeks[cur]||{};if(isCur){if(cw.closed||cw.edited||cw.final||cw.invoiced||cw.paid)html+='<p class="wd-note">Deze week is afgesloten en kan niet worden gereset.</p>';else html+='<button type="button" class="wd-rs" id="wd-rs">Week resetten</button>'}}
+    if(D.logged||isCur){var cw=D.weeks[cur]||{};if(isCur){if(cw.closed||cw.edited||cw.final||cw.invoiced||cw.paid||cw.locked)html+='<p class="wd-note">Deze week is afgesloten en kan niet worden gereset.</p>';else html+='<button type="button" class="wd-rs" id="wd-rs">Week resetten</button>'}}
     bd.innerHTML=html;var rs=document.getElementById("wd-rs");if(rs)rs.onclick=function(){rs.outerHTML='<div class="wd-cf" id="wd-cf">Alle uren, sales en dagen van deze week wissen? Dit kan niet ongedaan worden gemaakt.<div><button type="button" class="go" id="wd-go">Ja, wissen</button><button type="button" id="wd-no">Annuleren</button></div></div>';document.getElementById("wd-no").onclick=paint;document.getElementById("wd-go").onclick=function(){this.disabled=true;this.textContent="Bezig…";window.frResetWeek()}};
     var lg=document.getElementById("wd-lg");if(lg)lg.onclick=function(){close();var b=document.getElementById("lg-open");if(b)b.click()}}
   function open(){cur=null;paint();ov.hidden=false;clearInterval(iv);iv=setInterval(paint,20000);document.getElementById("wd-c").focus()}
