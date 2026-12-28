@@ -990,7 +990,9 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
   inp.addEventListener("change",function(){clearTimeout(tm);tm=setTimeout(commit,400)});
 })();
 (function(){var b=$("wipe"),t;b.addEventListener("click",function(){
+  if(window.frWeekLocked&&window.frWeekLocked()){b.classList.remove("sure");b.textContent="Afgesloten week, niet te resetten";clearTimeout(t);t=setTimeout(function(){b.textContent="Week resetten"},3500);return}
   if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Alles van deze week wissen? Klik nogmaals";clearTimeout(t);t=setTimeout(function(){b.classList.remove("sure");b.textContent="Week resetten"},4000);return}
+  if(window.frWeekLocked&&window.frWeekLocked()){b.classList.remove("sure");b.textContent="Afgesloten week, niet te resetten";clearTimeout(t);t=setTimeout(function(){b.textContent="Week resetten"},3500);return}
   if(window.frResetWeek){window.frResetWeek();return}
   try{["fr","fr-sales-last","fr-timer","fr-tmin","fr-work","fr-cnt","fr-days"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
   location.reload()})})();
@@ -1522,9 +1524,10 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function curMin(){return Math.round((val("uu")+Math.min(val("mm"),59)/60+liveEl())*60)}
   function dsave(){try{localStorage.setItem("fr-days",JSON.stringify(DAYS))}catch(e){}}
   function dayTrack(){var k=wkey(),m=curMin();if(DAYS.wk!==k){DAYS={wk:k,d:{},last:m};dsave();return}var dl=m-DAYS.last;if(!dl)return;var t=dkey(new Date());DAYS.d[t]=Math.max(0,(DAYS.d[t]||0)+dl);DAYS.last=m;dsave()}
+  window.frWeekLocked=function(){var w=WEEKS[wkey()];return !!(w&&(w.closed||w.edited||w.final||w.invoiced||w.paid))};
   window.frWeekData=function(){try{dayTrack()}catch(e){}return{weeks:WEEKS,cur:wkey(),logged:!!(SBON&&S),days:DAYS.wk===wkey()?DAYS.d:{},total:curMin()}};
   window.frResetWeek=async function(){
-    var k=wkey();ready=false;clearTimeout(tmr);
+    var k=wkey();if(WEEKS[k]&&(WEEKS[k].closed||WEEKS[k].edited||WEEKS[k].final||WEEKS[k].invoiced||WEEKS[k].paid))return false;ready=false;clearTimeout(tmr);
     try{if(SBON&&S)await sbf("/rest/v1/weeks?start=eq."+encodeURIComponent(k),{method:"DELETE"})}catch(e){}
     delete WEEKS[k];
     try{localStorage.setItem("fr-weeks",JSON.stringify(WEEKS));["fr","fr-sales-last","fr-timer","fr-tmin","fr-work","fr-cnt","fr-days"].forEach(function(x){localStorage.removeItem(x)})}catch(e){}
@@ -1613,8 +1616,8 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     if(CLOUD)return;var pr=document.querySelector(".privacy");if(!pr||!pr.firstChild||pr.firstChild.nodeType!==3)return;var lg=pr.querySelector(".long");
     if(!PV)PV={a:pr.firstChild.nodeValue,b:lg?lg.textContent:""};
     var wk=WEEKS[wkey()],tx="\ud83d\udd12 Je weken staan in je eigen account.";
-    if(S){if(window.__synErr)tx="\u26a0\ufe0f Synchroniseren mislukt ("+window.__synErr.replace(/^[^:]*:\s*/,"").slice(0,60)+").";else if(wk&&(wk.uren>0||wk.sales>0)){var mm=Math.round(wk.uren*60);tx="\ud83d\udd12 Account \u00b7 deze week "+Math.floor(mm/60)+":"+("0"+mm%60).slice(-2)+" uur \u00b7 sales \u20ac "+String(Math.round(wk.sales*100)/100).replace(".",",")+"."}else tx="\ud83d\udd12 Account \u00b7 nog niets opgeslagen voor deze week."}
-    pr.firstChild.nodeValue=S?tx:PV.a;if(lg)lg.textContent=S?" Alleen jij kunt ze zien. Je e-mailadres gebruiken we alleen om in te loggen.":PV.b}
+    if(S){if(window.__synErr)tx="\u26a0\ufe0f Synchroniseren mislukt ("+window.__synErr.replace(/^[^:]*:\s*/,"").slice(0,60)+").";else if(wk&&(wk.uren>0||wk.sales>0)){var mm=Math.round(wk.uren*60);tx="\ud83d\udd12 Deze week "+Math.floor(mm/60)+":"+("0"+mm%60).slice(-2)+" uur \u00b7 sales \u20ac "+String(Math.round(wk.sales*100)/100).replace(".",",")+" \u00b7 opgeslagen in je account."}else tx="\ud83d\udd12 Deze week nog niets ingevuld."}
+    pr.firstChild.nodeValue=S?tx:PV.a;if(lg)lg.textContent=S?(/opgeslagen/.test(tx)?" Alleen jij ziet dit.":""):PV.b}
   var _ss0=sbSync;sbSync=function(){return _ss0.apply(this,arguments).then(function(v){privS();return v},function(e){privS();throw e})};
   function lbl(){var b=$("lg-open");if(!b)return;attn();setTimeout(chUpd,0);var t=S?"Account":"Inloggen";b.setAttribute("aria-label",t);b.title=t;var sp=b.querySelector("span");if(sp)sp.textContent=t}
   function openAcct(){if(!P)build();view=S?"list":"login";ST={};$("wp-h").textContent=S?"Accountoverzicht":"Inloggen";P.hidden=false;document.documentElement.classList.add("wp-on");paint();var f=P.querySelector(".wp-x");if(f)f.focus()}
@@ -1987,7 +1990,7 @@ function u(){var n=new Date();t.textContent=p(n.getHours())+":"+p(n.getMinutes()
     html+='<div class="wd-t" style="border:0;padding-top:4px"><span>Mogelijk deze week</span><b>'+hm(pos)+'</b></div>';
     if(D.logged){var unk=wkTot-known;if(unk>1)html+='<p class="wd-note">'+hm(unk)+' uur is niet per dag bekend (gewerkt v\u00f3\u00f3r de dagregistratie).</p>'}
     else html+='<p class="wd-note">Je ziet alleen de huidige week en vandaag.</p><button type="button" class="wd-lg" id="wd-lg">Log in om al je dagen en vorige weken te zien</button>';
-    if(D.logged||isCur){var cw=D.weeks[cur]||{};if(isCur){if(cw.closed||cw.edited)html+='<p class="wd-note">Deze week is afgesloten en kan niet worden gereset.</p>';else html+='<button type="button" class="wd-rs" id="wd-rs">Week resetten</button>'}}
+    if(D.logged||isCur){var cw=D.weeks[cur]||{};if(isCur){if(cw.closed||cw.edited||cw.final||cw.invoiced||cw.paid)html+='<p class="wd-note">Deze week is afgesloten en kan niet worden gereset.</p>';else html+='<button type="button" class="wd-rs" id="wd-rs">Week resetten</button>'}}
     bd.innerHTML=html;var rs=document.getElementById("wd-rs");if(rs)rs.onclick=function(){rs.outerHTML='<div class="wd-cf" id="wd-cf">Alle uren, sales en dagen van deze week wissen? Dit kan niet ongedaan worden gemaakt.<div><button type="button" class="go" id="wd-go">Ja, wissen</button><button type="button" id="wd-no">Annuleren</button></div></div>';document.getElementById("wd-no").onclick=paint;document.getElementById("wd-go").onclick=function(){this.disabled=true;this.textContent="Bezig…";window.frResetWeek()}};
     var lg=document.getElementById("wd-lg");if(lg)lg.onclick=function(){close();var b=document.getElementById("lg-open");if(b)b.click()}}
   function open(){cur=null;paint();ov.hidden=false;clearInterval(iv);iv=setInterval(paint,20000);document.getElementById("wd-c").focus()}
