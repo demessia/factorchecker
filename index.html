@@ -405,18 +405,18 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wat .tile strong{font-size:clamp(1.1rem,2.6vh,1.5rem)}
 .wat .tile.wide{align-items:center}
 }
-.chips button[data-a="6"]{background:#e03e45;color:#fff;font-weight:700}
-.chips button[data-a="8"]{background:#f2800f;color:#fff;font-weight:700}
-.chips button[data-a="10"]{background:#f7c61b;color:#3a2e00;font-weight:700}
-.chips button[data-a="15"]{background:#2fa24f;color:#fff;font-weight:700}
-.chips button[data-a="10"]:hover{background:#f7c61b;color:#3a2e00;filter:brightness(1.08);box-shadow:0 6px 14px -6px #f5c518}
-.chips button[data-a="15"]:hover{background:#2fa24f;color:#fff;filter:brightness(1.08);box-shadow:0 6px 14px -6px #34a853}
+.chips button[data-a="6"]{background:color-mix(in srgb,var(--bad) 20%,var(--card));color:var(--bad)}
+.chips button[data-a="8"]{background:color-mix(in srgb,#e8b53a 16%,var(--card));color:var(--warn)}
+.chips button[data-a="10"]{background:color-mix(in srgb,#c8c23a 24%,var(--card));color:color-mix(in srgb,#c8c23a 70%,var(--fg))}
+.chips button[data-a="15"]{background:color-mix(in srgb,var(--accent) 42%,var(--card));color:var(--accent);font-weight:700}
+.chips button[data-a="10"]:hover{background:#c8c23a;color:#fff;box-shadow:0 6px 14px -6px #c8c23a}
+.chips button[data-a="15"]:hover{background:var(--accent);color:var(--card);box-shadow:0 6px 14px -6px var(--accent)}
 /* hover-animaties (alleen apparaten met muis) */
 .chips button,.wk,.tm-btns button,.who-row button{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s,color .18s,filter .18s}
 @media (hover:hover){
 .chips button:hover{transform:translateY(-2px)}
-.chips button[data-a="6"]:hover{background:#e03e45;color:#fff;filter:brightness(1.08);box-shadow:0 6px 14px -6px #e5484d}
-.chips button[data-a="8"]:hover{background:#f2800f;color:#fff;filter:brightness(1.08);box-shadow:0 6px 14px -6px #f08a24}
+.chips button[data-a="6"]:hover{background:var(--bad);color:var(--card);box-shadow:0 6px 14px -6px var(--bad)}
+.chips button[data-a="8"]:hover{background:#d99a1c;color:#fff;box-shadow:0 6px 14px -6px #d99a1c}
 .chips button:active{transform:translateY(0) scale(.96)}
 .wk:hover,.tm-btns button:hover{transform:translateY(-1px);box-shadow:0 6px 14px -7px currentColor;filter:brightness(1.08)}
 .wk:active,.tm-btns button:active{transform:translateY(0) scale(.98)}
@@ -461,9 +461,9 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .chips button{transition:translate .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,background-color .18s,color .18s,filter .18s,transform .18s}
 @media (hover:hover){
 .chips button:hover{translate:0 -5px;box-shadow:0 14px 20px -10px rgba(0,0,0,.35)}
-.chips button[data-a="6"]:hover{box-shadow:0 14px 20px -9px #e5484d}
-.chips button[data-a="8"]:hover{box-shadow:0 14px 20px -9px #f08a24}
-.chips button[data-a="15"]:hover{box-shadow:0 14px 20px -9px #34a853}
+.chips button[data-a="6"]:hover{box-shadow:0 14px 20px -9px var(--bad)}
+.chips button[data-a="8"]:hover{box-shadow:0 14px 20px -9px #d99a1c}
+.chips button[data-a="15"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
 .chips button:active{translate:0 0;box-shadow:0 2px 4px -2px rgba(0,0,0,.3)}
 }
 @media (prefers-reduced-motion:reduce){.chips button:hover{translate:none}}
