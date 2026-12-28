@@ -406,9 +406,8 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .wat .tile.wide{align-items:center}
 }
 .chips button[data-a="6"]{background:color-mix(in srgb,var(--bad) 20%,var(--card));color:var(--bad)}
-.chips button[data-a="8"]{background:color-mix(in srgb,#e8b53a 16%,var(--card));color:var(--warn)}
+.chips button[data-a="8"]{background:color-mix(in srgb,#f08a24 20%,var(--card));color:#d9700f}
 .chips button[data-a="10"]{background:color-mix(in srgb,#c8c23a 24%,var(--card));color:color-mix(in srgb,#c8c23a 70%,var(--fg))}
-.chips button[data-a="12"]{background:color-mix(in srgb,var(--accent) 22%,var(--card));color:var(--accent)}
 .chips button[data-a="15"]{background:color-mix(in srgb,var(--accent) 42%,var(--card));color:var(--accent);font-weight:700}
 .chips button[data-a="10"]:hover{background:#c8c23a;color:#fff;box-shadow:0 6px 14px -6px #c8c23a}
 .chips button[data-a="15"]:hover{background:var(--accent);color:var(--card);box-shadow:0 6px 14px -6px var(--accent)}
@@ -417,8 +416,7 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 @media (hover:hover){
 .chips button:hover{transform:translateY(-2px)}
 .chips button[data-a="6"]:hover{background:var(--bad);color:var(--card);box-shadow:0 6px 14px -6px var(--bad)}
-.chips button[data-a="8"]:hover{background:#d99a1c;color:#fff;box-shadow:0 6px 14px -6px #d99a1c}
-.chips button[data-a="12"]:hover{background:var(--accent);color:var(--card);box-shadow:0 6px 14px -6px var(--accent)}
+.chips button[data-a="8"]:hover{background:#f08a24;color:#fff;box-shadow:0 6px 14px -6px #f08a24}
 .chips button:active{transform:translateY(0) scale(.96)}
 .wk:hover,.tm-btns button:hover{transform:translateY(-1px);box-shadow:0 6px 14px -7px currentColor;filter:brightness(1.08)}
 .wk:active,.tm-btns button:active{transform:translateY(0) scale(.98)}
@@ -464,8 +462,8 @@ tr.on td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 @media (hover:hover){
 .chips button:hover{translate:0 -5px;box-shadow:0 14px 20px -10px rgba(0,0,0,.35)}
 .chips button[data-a="6"]:hover{box-shadow:0 14px 20px -9px var(--bad)}
-.chips button[data-a="8"]:hover{box-shadow:0 14px 20px -9px #d99a1c}
-.chips button[data-a="12"]:hover,.chips button[data-a="15"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
+.chips button[data-a="8"]:hover{box-shadow:0 14px 20px -9px #f08a24}
+.chips button[data-a="15"]:hover{box-shadow:0 14px 20px -9px var(--accent)}
 .chips button:active{translate:0 0;box-shadow:0 2px 4px -2px rgba(0,0,0,.3)}
 }
 @media (prefers-reduced-motion:reduce){.chips button:hover{translate:none}}
@@ -593,7 +591,7 @@ section[aria-labelledby="h-out"]>.money b{font-size:2.3rem!important;line-height
 @media (max-width:600px){.nx-l:not([hidden]){display:block;margin:4px 2px 0;font-size:.74rem;color:var(--muted)}}
 .ch-s{color:#fff!important}:root[data-theme="dark"] .ch-s{color:#000!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch-s{color:#000!important}}
 .ch-row{display:none}@media (max-width:600px){.chat{flex:none;height:300px}.ch-row:not([hidden]){all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:42px;padding:0 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);font:700 .85rem var(--display)}.ch-row small{font:500 .72rem var(--display);color:var(--muted)}.chat.mini.pop{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;height:min(460px,72vh)!important}.chat.mini.pop .ch-c{display:block}}
-.chat.mini{display:none}.chat.mini.pop{display:flex;position:fixed;right:18px;bottom:18px;width:360px;height:min(440px,72vh);z-index:70;flex:none;margin:0;box-shadow:0 18px 50px -12px rgba(0,0,0,.45)}.ch-c{display:none;all:unset;cursor:pointer;padding:0 4px}.chat.mini .ch-c{display:inline}
+.chat.fold{display:none}.wx-w{display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin:0 0 14px}.wx-w[hidden]{display:none}.wx-o{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);font:700 .85rem var(--display)}.wx-c{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column}.wist.wx{display:flex!important}@media (max-width:999px),(max-height:599px){.wx-w{display:none!important}}.chat.mini{display:none}.chat.mini.pop{display:flex;position:fixed;right:18px;bottom:18px;width:360px;height:min(440px,72vh);z-index:70;flex:none;margin:0;box-shadow:0 18px 50px -12px rgba(0,0,0,.45)}.ch-c{all:unset;display:inline;cursor:pointer;padding:0 4px;color:var(--muted)}.ch-c:hover{color:var(--fg)}
 #ch-open{position:relative}
 .iv-g{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.iv-l{display:flex;flex-direction:column;gap:3px;font-size:.75rem;color:var(--muted);min-width:0}.iv-l .wp-in{width:100%;box-sizing:border-box}.iv-l.full{grid-column:1/-1}.iv-t{margin:16px 0 6px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.iv-b{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
 @media (max-width:600px){.iv-g{grid-template-columns:1fr}}
@@ -698,7 +696,7 @@ section[aria-labelledby="h-out"]>.money b{font-size:2.3rem!important;line-height
           <div>
             <label for="sales">Totale sales<span class="lg"> (per week)</span></label>
             <div class="fu"><input id="sales" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" min="0" step="0.5" value="0,-"><label for="sales" aria-hidden="true">€</label></div>
-            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="10">+€10</button><button type="button" data-a="12">+€12</button><button type="button" data-a="15">+€15</button></div>
+            <div class="chips" role="group" aria-label="Sale toevoegen"><button type="button" data-a="6">+€6</button><button type="button" data-a="8">+€8</button><button type="button" data-a="10">+€10</button><button type="button" data-a="15">+€15</button></div>
           </div>
           <div class="mtm" id="mtm" data-s="idle" data-l="ok">
             <label for="mtmin">Extra beltijd (timer)</label>
@@ -1229,7 +1227,7 @@ var NAME="";(function(){var f=$("who"),ask=f.querySelector(".who-ask"),hi=f.quer
     if(!x)x=NM[0];if(STAT.indexOf(x)>=0)seen.push(x);try{localStorage.setItem("fr-wseen",JSON.stringify(seen));localStorage.setItem("fr-wcyc",String(cyc))}catch(e){}return x}
   function show(f){var x=pick();last=x;try{localStorage.setItem("fr-wist",x)}catch(e){}
     if(f){t.textContent=x;return}b.classList.add("sw");setTimeout(function(){t.textContent=x;b.classList.remove("sw")},280)}
-  b.addEventListener("click",function(){show(false)});show(true);
+  b.addEventListener("click",function(){show(false)});show(true);window.frWistPick=pick;
 })();
 
 /* 3 kolommen: rijen over de kolommen op elkaar afstemmen */
@@ -1859,14 +1857,14 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
   function chName(){var n="";try{n=(localStorage.getItem("fr-name")||"").trim()}catch(e){}if(!n){var m=$("nm");n=m&&m.value.trim()||""}return(n||(S&&S.email||"").split("@")[0]||"Iemand").slice(0,30)}
   function chMe(){try{return JSON.parse(atob(S.at.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub}catch(e){return""}}
   function chBuild(){
-    if(CH.box)return;var pv=document.querySelector(".privacy");if(!pv)return;
+    if(CH.box)return;try{CH.fold=!!localStorage.getItem("fr-chmin")}catch(e){}var pv=document.querySelector(".privacy");if(!pv)return;
     var b=el("section","chat");b.hidden=true;b.setAttribute("aria-label","Groepschat");
     var h=el("div","ch-h");h.appendChild(el("b",null,"\ud83d\udcac Groepschat"));h.appendChild(el("small",null,"voor iedereen met een account"));
     var l=el("div","ch-l");l.setAttribute("role","log");
     var f=el("form","ch-f"),i=el("input","ch-i");i.type="text";i.maxLength=500;i.placeholder="Schrijf een bericht";i.setAttribute("aria-label","Bericht");i.autocomplete="off";
     var sb=el("button","ch-s","Stuur");sb.type="submit";f.appendChild(i);f.appendChild(sb);
     f.addEventListener("submit",function(e){e.preventDefault();chSend()});
-    var cx=btn("\u2715","ch-c",function(){b.classList.remove("pop")});cx.setAttribute("aria-label","Sluiten");h.appendChild(cx);
+    var cx=btn("\u2715","ch-c",function(){if(b.classList.contains("mini"))b.classList.remove("pop");else chFold(1)});cx.setAttribute("aria-label","Chat minimaliseren");cx.title="Minimaliseren";h.appendChild(cx);
     b.appendChild(h);b.appendChild(l);b.appendChild(f);pv.parentNode.insertBefore(b,pv);CH.box=b;CH.list=l;CH.inp=i;
     var ob=el("button","wkopen","");ob.type="button";ob.id="ch-open";ob.hidden=true;ob.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span>';
     ob.addEventListener("click",function(){b.classList.toggle("pop");if(b.classList.contains("pop"))setTimeout(function(){CH.list.scrollTop=CH.list.scrollHeight;CH.inp.focus()},30)});
@@ -1875,7 +1873,14 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
     o2.addEventListener("click",function(){b.classList.add("pop");setTimeout(function(){CH.list.scrollTop=CH.list.scrollHeight;CH.inp.focus()},30)});
     b.parentNode.insertBefore(o2,b);CH.ob2=o2;
     window.addEventListener("resize",chMode)}
-  function chMode(){if(!CH.box)return;var mob=innerWidth<=600,mini=mob||innerHeight<820;CH.box.classList.toggle("mini",mini);if(!mini)CH.box.classList.remove("pop");CH.ob.hidden=!(mini&&!mob&&S&&!CH.dead);CH.ob2.hidden=!(mob&&S&&!CH.dead);if(window.fitPage)setTimeout(fitPage,30)}
+  function chFold(on){CH.fold=!!on;try{localStorage.setItem("fr-chmin",on?"1":"")}catch(e){}chMode()}
+  function chFill(){var w=CH.wx;if(!w)return;var c=w.querySelector(".wx-c");c.textContent="";if(w.hidden||!window.frWistPick)return;
+    for(var n=0;n<6;n++){var d=el("button","wist wx","");d.type="button";d.innerHTML="<small>\ud83d\udca1 Weetje</small>";var sp=el("span",null,window.frWistPick());d.appendChild(sp);
+      d.addEventListener("click",function(){var q=this.querySelector("span");if(q)q.textContent=window.frWistPick()});c.appendChild(d);
+      if(c.scrollHeight>c.clientHeight+1){c.removeChild(d);break}}}
+  function chMode(){if(!CH.box)return;var mob=innerWidth<=600,mini=mob||innerHeight<820;CH.box.classList.toggle("mini",mini);if(!mini)CH.box.classList.remove("pop");
+    var fo=!mini&&CH.fold&&S&&!CH.dead;if(!CH.wx){var w=el("div","wx-w");w.hidden=true;w.innerHTML='<button type="button" class="wx-o">\ud83d\udcac Groepschat openen</button><div class="wx-c"></div>';w.querySelector(".wx-o").addEventListener("click",function(){chFold(0)});CH.box.parentNode.insertBefore(w,CH.box);CH.wx=w}
+    var was=!CH.wx.hidden;CH.box.classList.toggle("fold",fo);CH.wx.hidden=!fo;if(fo&&!was)setTimeout(chFill,0);CH.ob.hidden=!(mini&&!mob&&S&&!CH.dead);CH.ob2.hidden=!(mob&&S&&!CH.dead);if(window.fitPage)setTimeout(fitPage,30)}
   function chRender(rows){
     var me=chMe(),l=CH.list,near=l.scrollHeight-l.scrollTop-l.clientHeight<60,sig=rows.map(function(r){return r.id}).join(",");if(sig===CH.ids)return;CH.ids=sig;l.textContent="";
     if(!rows.length){l.appendChild(el("p","ch-e","Nog geen berichten. Zeg als eerste hoi \ud83d\udc4b"));return}
