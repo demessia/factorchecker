@@ -554,7 +554,7 @@ html.wp-on{overflow:hidden}
 .wp-pills{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 5px}.wp-st{display:inline-block;margin:0;padding:2px 9px;line-height:1.25;border-radius:99px;font-size:.68rem;font-weight:700;vertical-align:middle}.wp-st.cl{background:color-mix(in srgb,#e8b53a 22%,var(--card));color:var(--warn)}.wp-st.pr{background:var(--accent-soft);color:var(--accent)}.dh-trial{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--accent-soft);color:var(--fg);font-size:.86rem;line-height:1.4}.dh-trial b{color:var(--accent)}.wp-st.fin{background:var(--accent-soft);color:var(--accent)}.wp-st.td{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
 #lg-open{position:relative}#lg-open.attn::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
 .wp-card.wp-wide{max-width:min(96vw,1240px);height:min(92vh,900px);max-height:none}
-.dh-t{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}.dh-c{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}.dh-c.now{background:var(--accent-soft);border-color:transparent}.dh-l{font-size:.72rem;color:var(--muted);font-weight:600}.dh-v{font:700 1.45rem var(--mono)}.dh-s{font-size:.74rem;color:var(--muted)}
+.dh-t{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}.dh-c{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}.dh-c.now{background:var(--accent-soft);border-color:transparent}.dh-k{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.dh-l{font-size:1.05rem;color:var(--fg);font-weight:800}.dh-c.todo{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.dh-c.todo .dh-v{color:var(--bad)}.dh-v{font:700 1.45rem var(--mono)}.dh-s{font-size:.74rem;color:var(--muted)}
 .dh-cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.dh-box{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}.dh-box h3{margin:0 0 6px;font-size:.95rem}.dh-box .wp-b{margin-top:12px}.dh-d{margin-top:12px}.dh-d summary{cursor:pointer;font-size:.82rem;font-weight:600;color:var(--accent)}.dh-d .iv-g{margin-top:8px}.iv-g.one{grid-template-columns:1fr}
 @media (max-width:900px){.dh-t{grid-template-columns:1fr 1fr}.dh-cols{grid-template-columns:1fr}}
 @media (max-width:600px){.wp-card.wp-wide{height:auto;max-height:94vh}.dh-v{font-size:1.15rem}}
@@ -1703,7 +1703,7 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       row.appendChild(act);list.appendChild(row)});
     if(!DASH){body.appendChild(list);return}
     var tl=el("div","dh-t");
-    function tile(lab,val,sub,cls){var t=el("div","dh-c"+(cls?" "+cls:""));t.appendChild(el("span","dh-l",lab));t.appendChild(el("b","dh-v",val));if(sub)t.appendChild(el("small","dh-s",sub));tl.appendChild(t)}
+    function tile(lab,val,sub,cls,tg){var t=el("div","dh-c"+(cls?" "+cls:""));if(tg)t.appendChild(el("span","dh-k",tg.k));t.appendChild(el("span","dh-l",lab));t.appendChild(el("b","dh-v",val));if(sub)t.appendChild(el("small","dh-s",sub));tl.appendChild(t)}
     var cw=Object.assign({uren:0,sales:0,factor:0,incl:0},WEEKS[cur]||{},WEEKS[cur]&&WEEKS[cur].closed?{}:snap()),mnd=0,tot=0,fact=0,factN=0,todo=0,todoN=0,thu=function(k){var d=pk(k);d.setDate(d.getDate()+3);return d},now=new Date(),LIVE0="2027-01-04";
     var keys2=Object.keys(WEEKS);if(keys2.indexOf(cur)<0)keys2.push(cur);
     keys2.forEach(function(k){var w=k===cur?cw:(WEEKS[k]||{}),inc=+w.incl||0,t=thu(k),wd=WEEKS[k]||{};
@@ -1711,10 +1711,11 @@ function invBase64(bin){return typeof btoa==="function"?btoa(bin):Buffer.from(bi
       if(k>=LIVE0)tot+=inc;
       if(wd.invoice||wd.invoiced){fact+=inc;factN++}else if(wd.closed){todo+=inc;todoN++}});
     var mn=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"][now.getMonth()];
-    tile("Deze week",money(cw.incl),hms(cw.uren)+" uur \u00b7 factor "+nf.format(cw.factor),"now");
-    tile("Deze maand",money(mnd),mn);
-    tile("Totaal",money(tot),"vanaf week 1, 2027");
-    tile("Facturen",money(fact+todo),"Gefactureerd "+money(fact)+" \u00b7 nog te factureren "+money(todo));
+    var wkn=isoWk(cur),mcap=mn.charAt(0).toUpperCase()+mn.slice(1);
+    tile("Week "+wkn,money(cw.incl),hms(cw.uren)+" uur \u00b7 factor "+nf.format(cw.factor),"now",{k:"Deze week"});
+    tile(mcap,money(mnd),"Deze maand",null,{k:"Deze maand"});
+    tile("2027",money(tot),"Totaal vanaf week 1",null,{k:"Totaal"});
+    tile("Te factureren",money(todo),(todoN?todoN+(todoN===1?" week":" weken")+" nog te factureren":"niets openstaand")+" \u00b7 gefactureerd "+money(fact),todo>0?"todo":null,{k:"Facturen"});
     body.appendChild(tl);
     (function(){var ks=keys2.slice().sort().filter(function(k){var w=k===cur?cw:(WEEKS[k]||{});return (+w.uren>0)||(+w.sales>0)}).slice(-12);if(ks.length<1){var eb2=el("div","st-w");var h2b=el("div","st-h");h2b.appendChild(el("h3",null,"Weekstatistieken"));eb2.appendChild(h2b);eb2.appendChild(el("p","wp-sub","Zodra je een week hebt ingevuld, zie je hier de grafieken van je uren, sales en factor per week. Heb je eerdere weken? Importeer ze hieronder met \u201cWeken importeren uit bestand\u201d."));body.appendChild(eb2);return}
       var data=ks.map(function(k){var w=k===cur?cw:(WEEKS[k]||{}),h=+w.uren||0,sa=+w.sales||0;return{k:k,wk:isoWk(k),h:h,s:sa,f:h>0?sa/h:(+w.factor||0),live:k===cur&&!w.closed}});
